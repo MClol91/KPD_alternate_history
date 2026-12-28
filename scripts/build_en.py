@@ -100,6 +100,7 @@ REPLACEMENTS = [
     ("Spiel starten", "Start game"),
     ("Wahlsimulation", "Election simulation"),
     ("Erfolge", "Achievements"),
+    ("Unterstützen / Spenden:", "Support / Donate:"),
     ("Start (Leicht)", "Start (Easy)"),
     ("Start (Normal)", "Start (Normal)"),
     ("Start (Schwer)", "Start (Hard)"),

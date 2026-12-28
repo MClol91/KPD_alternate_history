@@ -46,6 +46,7 @@
           'options-link': "Einstellungen",
           'music-quick-link': "♫ Musik",
           'lang-quick-link': "EN",
+          'donate-link': "☕ Spenden",
           // options
           "currently_playing_text": "Momentan spielt:",
           "music_header_text": "Musik",
@@ -102,6 +103,7 @@
           'options-link': "Options",
           'music-quick-link': "♫ Music",
           'lang-quick-link': "DE",
+          'donate-link': "☕ Donate",
           // options
           "currently_playing_text": "Currently playing:",
           "music_header_text": "Music",

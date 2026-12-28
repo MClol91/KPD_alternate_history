@@ -1,7 +1,8 @@
 # KPD: Eine alternative Geschichte
 
-*Made by Daniel Johr*  
-*Fork von „Social Democracy: An Alternate History“ – made by Autumn Chen*
+*Made by McLol*  
+*Fork von „Social Democracy: An Alternate History“ – made by Autumn Chen*  
+**Spenden / Unterstützen:** [Ko-fi.com/mclol](https://ko-fi.com/mclol)
 
 Ein historisches Strategiespiel auf Basis von **DendryNexus**, gespielt aus der Perspektive der **Kommunistischen Partei Deutschlands (KPD)** ab Januar 1928. Ziel ist es, den Aufstieg des Faschismus zu stoppen und die kapitalistische Ordnung durch Betriebszellen, den Rotfrontkämpferbund (RFB), Massenstreiks oder eine proletarische Einheitsfront zu überwinden.
 
