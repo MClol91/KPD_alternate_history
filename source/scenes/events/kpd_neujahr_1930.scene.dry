@@ -1,0 +1,35 @@
+title: Jahreswechsel 1930: Massenarbeitslosigkeit
+subtitle: Die Weltwirtschaftskrise erreicht die deutschen Fabriken mit voller Wucht
+new-page: true
+tags: kpd_event
+view-if: year = 1930 and month = 1
+max-visits: 1
+face-image: img/bankrun.jpg
+
+= Jahreswechsel 1930: Massenarbeitslosigkeit
+
+Der Winter 1929/30 bringt über drei Millionen Arbeitslose. Kurzarbeit, Lohnabbau und geschlossene Werkstore bestimmen den Alltag. Die NSDAP rüstet ihre SA-Stürme auf, während der Ruf nach einem Ausweg aus der Krise immer lauter wird.
+
+Worauf konzentriert sich die KPD zu Jahresbeginn 1930?
+
+- @winterhilfe_1930: Reichsweite Erwerbslosen-Demonstrationen für Winterhilfe und Arbeit.
+- @betriebsraete_1930: Wahlen zu den Betriebsräten mit offensiven RGO- oder Einheitslisten.
+- @rfb_untergrund: Den verbotenen oder bedrängten RFB als schlagkräftigen Selbstschutz ausbauen.
+
+@winterhilfe_1930
+subtitle: +6 Erwerbslose-KPD, +5 Streikbereitschaft
+on-arrival: unemployed_kpd += 6; streikbereitschaft += 5
+
+Vor den Wohlfahrtsämtern formieren sich kampfbereite Erwerbslosenkomitees.
+
+@betriebsraete_1930
+subtitle: +5 Arbeiter-KPD, +4 Streikbereitschaft, +5 RGO/ADGB
+on-arrival: workers_kpd += 5; streikbereitschaft += 4; rgo_adgb_verhaeltnis += 5
+
+In vielen Großbetrieben gewinnen kämpferische Kandidaten neue Sitze.
+
+@rfb_untergrund
+subtitle: +25 Tsd. RFB-Stärke, +0.05 Militanz
+on-arrival: rfb_strength += 25; rfb_militancy += 0.05
+
+Trotz polizeilicher Schikanen bleibt der rote Arbeiterschutz aktiv.

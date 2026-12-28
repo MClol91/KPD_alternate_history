@@ -1,0 +1,42 @@
+title: Hauptfeind bestimmen
+new-page: true
+is-card: true
+tags: kpd_party_affairs
+view-if: gegner_analyse_timer <= 0
+on-arrival: month_actions += 1; gegner_analyse_timer = 6;
+card-image: img/einheitsfront.jpg
+subtitle: Strategische Priorität im Kampf gegen NSDAP, Bürgerblock und SPD-Führung.
+
+= Hauptfeind bestimmen
+
+Gegen wen richtet die KPD ihre Hauptstoßrichtung in den kommenden Monaten?
+
+- @hauptfeind_nsdap: Alle Kräfte gegen die NSDAP und den Faschismus bündeln!
+- @hauptfeind_kapital: Kapital, Reichswehr und Großagrarier als Hauptfeind angreifen.
+- @hauptfeind_spd: „Sozialfaschismus“-Kurs – schärfster Kampf gegen die SPD-Führung.
+- @nothing: Keine Festlegung
+- @easy_discard
+
+@hauptfeind_nsdap
+subtitle: +8 SPD-Beziehung, +6 RGO/ADGB, -6 Komintern-Einfluss, -4 NSDAP
+on-arrival: spd_relation += 8; rgo_adgb_verhaeltnis += 6; komintern_einfluss -= 6; workers_nsdap -= 2; unemployed_nsdap -= 2; versoehnler_strength += 5
+
+Die Konzentration auf die faschistische Gefahr erleichtert Bündnisse mit sozialdemokratischen Arbeitern.
+
+@hauptfeind_kapital
+subtitle: +6 Streikbereitschaft, +4 Arbeiter-KPD, +4 Sozialismus
+on-arrival: streikbereitschaft += 6; workers_kpd += 4*(1 - dissent); socialism += 4
+
+Mit konkreten Kampagnen gegen Lohnraub und Konzernprofite gewinnen wir die Werkbänke.
+
+@hauptfeind_spd
+subtitle: +8 Thälmann-Linie, +8 Komintern-Einfluss, -10 SPD-Beziehung
+on-arrival: thaelmann_strength += 8; komintern_einfluss += 8; spd_relation -= 10; versoehnler_dissent += 6
+
+Die scharfe Abgrenzung zur SPD freut Moskau, erschwert aber jedes gemeinsame Abwehrbündnis.
+
+@nothing
+
+Wir behalten die bisherige Linie bei.
+
+- @return: Weiter...

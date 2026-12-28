@@ -1,0 +1,35 @@
+title: Ultimatum aus Moskau
+subtitle: Das EKKI greift in die deutsche Parteipolitik ein
+new-page: true
+tags: kpd_event
+view-if: komintern_einfluss <= 20 and year >= 1929
+max-visits: 1
+face-image: img/kpd_fuehrung.jpg
+
+= Ultimatum aus Moskau
+
+Der Einfluss der Komintern auf die deutsche Partei ist stark gesunken. Aus Moskau trifft ein scharfes Schreiben des Exekutivkomitees (EKKI) ein: Man wirft dem Zentralkomitee „Rechtsabweichung“ und „Versöhnlertum“ vor und verlangt die sofortige Rückkehr zur harten Linie.
+
+Wie reagiert die Parteiführung?
+
+- @unabhaengig_bleiben: Den eigenständigen deutschen Weg behaupten!
+- @teilweise_einlenken: Teilweise einlenken, um den Bruch mit Moskau zu vermeiden.
+- @unterordnung_ekki: Volle Unterordnung unter das EKKI und Kurswechsel.
+
+@unabhaengig_bleiben
+subtitle: Komintern-Einfluss auf 0, +10 SPD-Beziehung, +10 Versöhnler, +20 Thälmann-Dissent
+on-arrival: komintern_einfluss = 0; spd_relation += 10; versoehnler_strength += 10; thaelmann_dissent += 20
+
+Die Mehrheit des Zentralkomitees weist die Einmischung zurück. Die KPD wird zu einer unabhängigen deutschen Arbeiterpartei, was eine breite Einheitsfront deutlich erleichtert.
+
+@teilweise_einlenken
+subtitle: +20 Komintern-Einfluss, -6 SPD-Beziehung
+on-arrival: komintern_einfluss += 20; spd_relation -= 6
+
+Mit Zugeständnissen in der Rhetorik wird der offene Bruch vorerst abgewendet.
+
+@unterordnung_ekki
+subtitle: +35 Komintern-Einfluss, +2 Ressourcen, +20 Versöhnler-Dissent, -10 SPD-Beziehung
+on-arrival: komintern_einfluss += 35; resources += 2; versoehnler_dissent += 20; spd_relation -= 10
+
+Die Partei unterwirft sich der Moskauer Disziplin und erhält dafür neue finanzielle Mittel.

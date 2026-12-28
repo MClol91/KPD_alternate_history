@@ -1,0 +1,35 @@
+title: Jahreswechsel 1932: 6 Millionen Erwerbslose
+subtitle: Das Schicksalsjahr der Weimarer Republik beginnt
+new-page: true
+tags: kpd_event
+view-if: year = 1932 and month = 1
+max-visits: 1
+face-image: img/streikkassen.jpg
+
+= Jahreswechsel 1932: 6 Millionen Erwerbslose
+
+Über sechs Millionen Menschen sind ohne Arbeit. Die Wirtschaft liegt am Boden, die Notverordnungen treiben Millionen in die Verzweiflung. 1932 wird entscheiden, ob der Faschismus oder die Arbeiterklasse siegt.
+
+Wie stellt sich die KPD für dieses Entscheidungsjahr auf?
+
+- @antifa_offensive_1932: Alle Kräfte für die „Antifaschistische Aktion“ und Einheitsfront bündeln!
+- @generalstreik_vorbereiten: Betriebszellen und Streikkassen auf den großen Generalstreik trimmen.
+- @raete_vorbereiten: Den RFB maximal stärken für den revolutionären Entscheidungskampf.
+
+@antifa_offensive_1932
+subtitle: +8 SPD-Beziehung, +8 RGO/ADGB, +5 Streikbereitschaft
+on-arrival: spd_relation += 8; rgo_adgb_verhaeltnis += 8; streikbereitschaft += 5
+
+Unter dem Symbol der beiden roten Fahnen wächst die antifaschistische Abwehrbewegung.
+
+@generalstreik_vorbereiten
+subtitle: +10 Streikbereitschaft, +5 Arbeiter-KPD
+on-arrival: streikbereitschaft += 10; workers_kpd += 5
+
+In allen Schlüsselbetrieben werden geheime Streikleitungen benannt.
+
+@raete_vorbereiten
+subtitle: +35 Tsd. RFB-Stärke, +0.08 Militanz, +4 Erwerbslose-KPD
+on-arrival: rfb_strength += 35; rfb_militancy += 0.08; unemployed_kpd += 4
+
+Die proletarischen Hundertschaften stehen bereit.

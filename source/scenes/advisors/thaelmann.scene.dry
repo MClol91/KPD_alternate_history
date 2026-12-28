@@ -1,0 +1,42 @@
+title: Ernst Thälmann
+is-pinned-card: true
+tags: advisor
+card-image: img/portraits/ThaelmannErnst.jpg
+view-if: thaelmann_advisor = 1
+new-page: true
+
+= Ernst Thälmann
+
+Ernst Thälmann („Teddy“), Hamburger Transportarbeiter, Vorsitzender der KPD und Leiter des Rotfrontkämpferbundes, steht für die enge Bindung an die Komintern und eine kämpferische Massenpolitik.
+
+- @rfb_aufmarsch
+- @parteidisziplin
+- @komintern_ruecksprache
+- @root: Zurück zum Hauptmenü
+
+@rfb_aufmarsch
+title: RFB-Großaufmarsch
+subtitle: Stärkt RFB (+25 Tsd.) und Militanz (+0.04).
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : Nächste Berateraktion in [+ advisor_action_timer +] Monaten. ?]
+on-arrival: advisor_action_timer = 5; rfb_strength += 25; rfb_militancy += 0.04; workers_kpd += 2; sa_strength -= 5
+
+Der Rotfrontkämpferbund marschiert in geschlossenen Formationen durch die Arbeiterviertel und schreckt faschistische Schlägertrupps ab.
+
+@parteidisziplin
+title: Parteidisziplin durchsetzen
+subtitle: Senkt Fraktionsabweichung (-10 Dissent), stärkt Thälmann-Linie.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : Nächste Berateraktion in [+ advisor_action_timer +] Monaten. ?]
+on-arrival: advisor_action_timer = 5; thaelmann_dissent -= 10; versoehnler_dissent -= 5; kpo_dissent -= 5; linksopposition_dissent -= 5; thaelmann_strength += 5
+
+Mit Autorität und Appell an die proletarische Einheit wird die Disziplin in den Bezirksleitungen wiederhergestellt.
+
+@komintern_ruecksprache
+title: Komintern-Rücksprache
+subtitle: +1 Ressourcen, +8 Komintern-Einfluss, stärkt RGO-Kurs.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : Nächste Berateraktion in [+ advisor_action_timer +] Monaten. ?]
+on-arrival: advisor_action_timer = 5; resources += 1; komintern_einfluss += 8; rgo_adgb_verhaeltnis -= 5
+
+Moskau unterstützt unsere Kampagnen mit zusätzlichen Mitteln und drängt auf eine scharfe Abgrenzung zur Sozialdemokratie.

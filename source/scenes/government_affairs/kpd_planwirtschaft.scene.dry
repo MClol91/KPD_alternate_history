@@ -1,0 +1,35 @@
+title: Demokratische Planwirtschaft
+new-page: true
+is-card: true
+tags: kpd_govt_affairs
+view-if: (kpd_in_government = 1 or in_einheitsfront = 1) and kpd_planwirtschaft_timer <= 0
+on-arrival: month_actions += 1; kpd_planwirtschaft_timer = 5;
+card-image: img/betriebszellen.jpg
+subtitle: Aufbau einer sozialistischen Planwirtschaft und Vollbeschäftigung.
+
+= Demokratische Planwirtschaft
+
+Unsere Arbeiterregierung hat die Macht, die Wirtschaft aus den Klauen der Krise zu befreien und auf Bedarf statt Profit umzustellen.
+
+- @fuenfjahresplan: Öffentliche Investitionen, Wohnungsbau und Infrastrukturprogramm starten
+- @produktionskontrolle: Arbeiterkontrolle in allen Großbetrieben einführen
+- @nothing: Planungsarbeiten vertagen
+- @easy_discard
+
+@fuenfjahresplan
+subtitle: +1 Planwirtschaft, -3 Arbeitslosigkeit, +2 Wirtschaftswachstum, +6 Arbeiter-KPD
+on-arrival: planwirtschaft += 1; unemployed -= 3; economic_growth += 2; workers_kpd += 6; socialism += 5
+
+Stillgelegte Werke werden wieder angefahren, Millionen Erwerbslose finden Arbeit in öffentlichen Projekten.
+
+@produktionskontrolle
+subtitle: +1 Planwirtschaft, +8 Streikbereitschaft, +5 Sozialismus
+on-arrival: planwirtschaft += 1; streikbereitschaft += 8; socialism += 5; coup_progress += 1
+
+Betriebsräte übernehmen die Kontrolle über Preise, Bilanzen und Investitionen.
+
+@nothing
+
+Wir warten mit weiteren Eingriffen ab.
+
+- @return: Weiter...

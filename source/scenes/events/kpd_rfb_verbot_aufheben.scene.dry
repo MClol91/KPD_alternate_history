@@ -1,0 +1,28 @@
+title: Aufhebung des RFB-Verbots
+subtitle: Der Rotfrontkämpferbund kehrt aus der Illegalität zurück
+new-page: true
+tags: kpd_event
+view-if: rfb_banned = 1 and (kpd_in_government = 1 or spd_relation >= 55 or streikbereitschaft >= 60)
+max-visits: 1
+face-image: img/rfb_mobilisierung.jpg
+
+= Aufhebung des RFB-Verbots
+
+Angesichts des wachsenden faschistischen Straßenterrors und des Drucks aus den Betrieben ist das Verbot des Rotfrontkämpferbundes politisch nicht mehr zu halten.
+
+In welcher Form wird der proletarische Selbstschutz wiederaufgebaut?
+
+- @rfb_legalisieren: Den RFB offiziell wieder legalisieren und neu formieren!
+- @gemeinsamer_schutzbund: Einen gemeinsamen antifaschistischen Schutzbund mit dem Reichsbanner gründen!
+
+@rfb_legalisieren
+subtitle: RFB wieder legal, +40 Tsd. RFB-Stärke, +0.05 Militanz
+on-arrival: rfb_banned = 0; rfb_strength += 40; rfb_militancy += 0.05
+
+Tausende ehemalige Rotfrontkämpfer ziehen wieder ihre Uniformen an und sichern die Arbeiterviertel.
+
+@gemeinsamer_schutzbund
+subtitle: RFB legal, +30 Tsd. RFB-Stärke, +10 SPD-Beziehung, -15 Tsd. SA-Stärke
+on-arrival: rfb_banned = 0; rfb_strength += 30; spd_relation += 10; sa_strength -= 15
+
+RFB und Reichsbanner bilden gemeinsam eine schlagkräftige antifaschistische Abwehrfront.

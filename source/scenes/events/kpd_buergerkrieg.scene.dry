@@ -1,0 +1,40 @@
+title: Bürgerkrieg in Deutschland
+new-page: true
+tags: kpd_event
+view-if: 0 = 1
+on-arrival: {!
+Q.civil_war_seen = 1;
+Q.kpd_force = (Q.rfb_strength || 0) * (Q.rfb_militancy || 0.5) + (Q.streikbereitschaft || 0) * 1.5;
+if (Q.spd_relation >= 50) {
+    Q.kpd_force += (Q.rb_strength || 0) * (Q.rb_militancy || 0.05) * 0.5;
+}
+if (Q.prussian_police_loyalty >= 0.6) {
+    Q.kpd_force += (Q.prussian_police_strength || 0) * 0.8;
+}
+Q.right_force = (Q.sa_strength || 0) * (Q.sa_militancy || 0.5) + (Q.sh_strength || 0) * (Q.sh_militancy || 0.5) + (Q.reichswehr_strength || 0) * (Q.reichswehr_loyalty || 0.2) * 3;
+Q.kpd_victory = 0;
+Q.long_war = 0;
+Q.total_defeat = 0;
+if (Q.kpd_force >= Q.right_force * 1.15) {
+    Q.kpd_victory = 1;
+    Q.raeterepublik_sieg = 1;
+    Q.in_raeterepublik = 1;
+    Q.kpd_position = "Räterepublik";
+} else if (Q.kpd_force >= Q.right_force * 0.75) {
+    Q.long_war = 1;
+} else {
+    Q.total_defeat = 1;
+    Q.kpd_verboten = 1;
+}
+!}
+face-image: img/blutmai.jpg
+
+= Bürgerkrieg in Deutschland
+
+In Berlin, im Ruhrgebiet und in Sachsen entbrennt der offene Kampf zwischen dem Rotfrontkämpferbund und den vereinten Verbänden der Reaktion (SA, Stahlhelm und Teile der Reichswehr).
+
+[? if kpd_victory = 1 : Dank der Stärke des RFB, der hohen Streikbereitschaft in den Betrieben und der breiten Mobilisierung brechen die Linien der Reaktion binnen Tagen zusammen! Die Arbeiterräte übernehmen die Macht in der Deutschen Räterepublik. ?]
+[? if long_war = 1 : Keine Seite erringt einen schnellen Sieg. Deutschland versinkt in einem erbitterten Bürgerkrieg zwischen Arbeitermilizen und faschistischer Konterrevolution. ?]
+[? if total_defeat = 1 : Die militärische Übermacht von Reichswehr, SA und Stahlhelm erstickt den Aufstand im Blut. Die KPD wird zerschlagen und in die Illegalität getrieben. ?]
+
+- @game_over: Zum Spielende

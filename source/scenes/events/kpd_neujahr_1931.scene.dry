@@ -1,0 +1,35 @@
+title: Jahreswechsel 1931: Notverordnungen & Terror
+subtitle: Die NSDAP ist zweitstärkste Kraft – der Straßenkampf eskaliert
+new-page: true
+tags: kpd_event
+view-if: year = 1931 and month = 1
+max-visits: 1
+face-image: img/rfb_mobilisierung.jpg
+
+= Jahreswechsel 1931: Notverordnungen & Terror
+
+Nach den Reichstagswahlen vom September 1930 sitzt die NSDAP mit über 100 Abgeordneten im Parlament. Brünings Notverordnungen kürzen Löhne und Renten, während die SPD die Regierung „toleriert“, um Schlimmeres zu verhüten.
+
+Welche Antwort gibt die KPD zu Beginn des Krisenjahres 1931?
+
+- @volksaktion_1931: „Volksaktion für Arbeit, Brot und Freiheit“ – Streiks gegen Lohnraub!
+- @tolerierung_angreifen: Die SPD-Tolerierungspolitik als Verrat an den Arbeitern anprangern.
+- @selbstschutz_1931: Antifaschistische Schutzstaffeln in allen Industriezentren verdoppeln.
+
+@volksaktion_1931
+subtitle: +8 Streikbereitschaft, +4 Arbeiter-KPD, +4 Erwerbslose-KPD
+on-arrival: streikbereitschaft += 8; workers_kpd += 4; unemployed_kpd += 4
+
+In zahlreichen Betrieben formiert sich aktiver Widerstand gegen den Lohnabbau.
+
+@tolerierung_angreifen
+subtitle: +5 Arbeiter-KPD, -8 SPD-Beziehung, +5 Thälmann-Linie
+on-arrival: workers_kpd += 5; spd_relation -= 8; thaelmann_strength += 5
+
+Viele enttäuschte sozialdemokratische Arbeiter verstehen die Tolerierung Brünings nicht mehr und wechseln zur KPD.
+
+@selbstschutz_1931
+subtitle: +30 Tsd. RFB-Stärke, +0.06 Militanz, -15 Tsd. SA-Stärke
+on-arrival: rfb_strength += 30; rfb_militancy += 0.06; sa_strength -= 15
+
+Der proletarische Selbstschutz hält die Arbeiterviertel gegen SA-Überfälle.

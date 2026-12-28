@@ -1,0 +1,35 @@
+title: Sechsstundentag & Arbeiterrechte
+new-page: true
+is-card: true
+tags: kpd_govt_affairs
+view-if: (kpd_in_government = 1 or in_einheitsfront = 1) and kpd_arbeitsrecht_sozialismus_timer <= 0
+on-arrival: month_actions += 1; kpd_arbeitsrecht_sozialismus_timer = 5;
+card-image: img/streikkassen.jpg
+subtitle: Radikale Verbesserung von Arbeitszeit, Löhnen und Sozialstaat.
+
+= Sechsstundentag & Arbeiterrechte
+
+Unsere Regierung setzt die historischen Forderungen der Arbeiterbewegung sofort in geltendes Recht um.
+
+- @sechsstundentag: Gesetzlichen Sechsstundentag und Mindestlohn einführen!
+- @sozialstaat_ausbau: Volle Erwerbslosenhilfe, Renten und § 218-Abschaffung beschließen
+- @nothing: Vertagen
+- @easy_discard
+
+@sechsstundentag
+subtitle: -2 Arbeitslosigkeit, +6 Arbeiter-KPD, +5 Streikbereitschaft
+on-arrival: unemployed -= 2; workers_kpd += 6; streikbereitschaft += 5; welfare += 1
+
+Durch die Arbeitszeitverkürzung bei vollem Lohnausgleich steigt die Beschäftigung spürbar.
+
+@sozialstaat_ausbau
+subtitle: +6 Erwerbslose-KPD, +2 Frauenrechte, +2 Wohlfahrt
+on-arrival: unemployed_kpd += 6; womens_rights += 2; welfare += 2
+
+Armut und soziale Not werden durch die neue Sozialgesetzgebung drastisch zurückgedrängt.
+
+@nothing
+
+Keine arbeitsrechtlichen Dekrete in diesem Monat.
+
+- @return: Weiter...

@@ -1,0 +1,37 @@
+title: Rote Kommunalpolitik
+new-page: true
+is-card: true
+tags: kpd_govt_affairs
+view-if: kpd_kommunalpolitik_timer <= 0
+on-arrival: month_actions += 1; kpd_kommunalpolitik_timer = 4;
+card-image: img/kpd_fuehrung.jpg
+subtitle: Arbeit in Stadtparlamenten, Gemeindevorständen und Wohlfahrtsämtern.
+
+= Rote Kommunalpolitik
+
+In vielen Industriestädten und Arbeitervororten stellen kommunistische Stadtverordnete starke Fraktionen. Wie nutzen wir den Einfluss in den Rathäusern?
+
+- @winterhilfe: Kommunale Winterhilfe, Schulküchen und Wohlfahrt ausbauen
+- @tarife_stadtwerke: Höhere Löhne für städtische Arbeiter und Straßenbahner fordern
+- @nothing: Laufende Kommunalarbeit fortsetzen
+- @easy_discard
+
+@winterhilfe
+choose-if: resources > 0
+unavailable-subtitle: Nicht genügend Ressourcen.
+subtitle: -1 Ressourcen, +5 Erwerbslose-KPD, +3 Arbeiter-KPD
+on-arrival: resources -= 1; unemployed_kpd += 5*(1 - dissent); workers_kpd += 3*(1 - dissent)
+
+In „roten Gemeinden“ in Sachsen, Thüringen und dem Ruhrgebiet erhalten bedürftige Familien spürbare Hilfe.
+
+@tarife_stadtwerke
+subtitle: +5 Streikbereitschaft, +4 Arbeiter-KPD, +4 RGO/ADGB
+on-arrival: streikbereitschaft += 5; workers_kpd += 4*(1 - dissent); rgo_adgb_verhaeltnis += 4
+
+Kommunistische Stadtverordnete unterstützen die Forderungen der städtischen Belegschaften.
+
+@nothing
+
+Es werden keine neuen kommunalen Initiativen gestartet.
+
+- @return: Weiter...

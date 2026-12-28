@@ -1,0 +1,35 @@
+title: Der Berliner Sklarek-Skandal
+subtitle: Korruptionsaffäre erschüttert das Berliner Rathaus
+new-page: true
+tags: kpd_event
+view-if: year = 1929 and month = 11
+max-visits: 1
+face-image: img/kpd_fuehrung.jpg
+
+= Der Berliner Sklarek-Skandal
+
+In Berlin fliegt ein riesiger Korruptionsskandal um die Textil-Brüder Sklarek auf, in den prominente Stadtverordnete von SPD, Zentrum und DDP verwickelt sind.
+
+Wie nutzt die KPD diese Affäre im Berliner Wahlkampf?
+
+- @korruption_anprangern: Schonungslose Abrechnung mit der „Koalitions-Korruption“ im Rathaus!
+- @systemkritik_sachlich: Zeigen, dass nur Arbeiterkontrolle solche Geschäfte verhindert.
+- @zurueckhaltend_sklarek: Keine persönliche Schlammschlacht – Fokus auf soziale Not.
+
+@korruption_anprangern
+subtitle: +5 Arbeiter-KPD, +4 Erwerbslose-KPD, -6 SPD-Beziehung
+on-arrival: workers_kpd += 5; unemployed_kpd += 4; spd_relation -= 6
+
+Bei den Berliner Kommunalwahlen erzielt die KPD deutliche Gewinne auf Kosten der Regierungsparteien.
+
+@systemkritik_sachlich
+subtitle: +4 Arbeiter-KPD, +3 Neuer Mittelstand-KPD, +3 Sozialismus
+on-arrival: workers_kpd += 4; new_middle_kpd += 3; socialism += 3
+
+Auch viele Angestellte erkennen, wie eng Parteibürokratie und Geschäftswelt verfilzt sind.
+
+@zurueckhaltend_sklarek
+subtitle: +2 SPD-Beziehung, +2 Streikbereitschaft
+on-arrival: spd_relation += 2; streikbereitschaft += 2
+
+Sozialdemokratische Arbeiter schätzen den sachlichen Ton gegenüber der Basis.

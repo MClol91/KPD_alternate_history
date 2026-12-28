@@ -1,0 +1,35 @@
+title: Antimilitaristische Kampagne
+new-page: true
+is-card: true
+tags: kpd_govt_affairs
+view-if: kpd_antimilitarismus_timer <= 0
+on-arrival: month_actions += 1; kpd_antimilitarismus_timer = 5;
+card-image: img/rote_fahne.jpg
+subtitle: Kampf gegen geheime Aufrüstung, Reichswehr-Putschpläne und Kriegsgefahr.
+
+= Antimilitaristische Kampagne
+
+Hinter den Kulissen umgeht die Reichswehr den Versailler Vertrag und kooperiert mit rechten Wehrverbänden. Wie macht die KPD dagegen mobil?
+
+- @aufruestung_enthuellen: Geheime Rüstungsprojekte im Reichstag und der Presse enthüllen
+- @krieg_dem_kriege: Internationale Antikriegskundgebungen mit französischen und polnischen Genossen
+- @nothing: Keine Kampagne
+- @easy_discard
+
+@aufruestung_enthuellen
+subtitle: +1 Aufgedeckte Aufrüstung, -0.05 Reichswehr-Loyalität, +4 SPD-Beziehung
+on-arrival: rearmament_exposed += 1; reichswehr_loyalty -= 0.05; spd_relation += 4; new_middle_kpd += 3
+
+Die Enthüllungen lösen einen politischen Sturm aus und schwächen die reaktionäre Generalität.
+
+@krieg_dem_kriege
+subtitle: +3 Pazifismus, +4 Arbeiter-KPD, +4 Streikbereitschaft
+on-arrival: pacifism += 3; workers_kpd += 4*(1 - dissent); streikbereitschaft += 4
+
+„Nie wieder imperialistischen Krieg!“ – Tausende Arbeiter demonstrieren für Frieden und Völkerverständigung.
+
+@nothing
+
+Wir halten uns vorerst zurück.
+
+- @return: Weiter...

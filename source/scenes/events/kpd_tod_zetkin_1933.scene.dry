@@ -1,0 +1,29 @@
+title: Tod von Clara Zetkin
+subtitle: Abschied von einer großen Vorkämpferin der Arbeiterbewegung
+new-page: true
+tags: kpd_event
+view-if: year = 1933 and month = 6
+max-visits: 1
+on-arrival: zetkin_advisor = 0;
+face-image: img/portraits/ZetkinClara.jpg
+
+= Tod von Clara Zetkin
+
+Im Juni 1933 stirbt Clara Zetkin im Alter von 75 Jahren. Ihr Leben lang kämpfte sie für Frauenemanzipation, Frieden und die Einheit der Arbeiterklasse gegen Krieg und Faschismus.
+
+Wie ehrt die Partei ihr Vermächtnis?
+
+- @vermaechtnis_einheit: Ihr Vermächtnis der proletarischen Einheitsfront gegen den Faschismus hochhalten!
+- @vermaechtnis_kampf: Ihre unerschütterliche Treue zum Sozialismus würdigen.
+
+@vermaechtnis_einheit
+subtitle: +5 SPD-Beziehung, -6 Dissent, +3 Arbeiter-KPD
+on-arrival: spd_relation += 5; thaelmann_dissent -= 6; versoehnler_dissent -= 6; workers_kpd += 3
+
+Zetkins Mahnung zur Geschlossenheit bleibt Richtschnur für den weiteren Kampf.
+
+@vermaechtnis_kampf
+subtitle: +4 Arbeiter-KPD, +3 Sozialismus
+on-arrival: workers_kpd += 4; socialism += 3
+
+Zehntausende Arbeiterinnen und Arbeiter gedenken ihrer in den Betrieben.

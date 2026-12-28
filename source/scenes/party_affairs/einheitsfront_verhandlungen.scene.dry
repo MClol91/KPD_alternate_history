@@ -1,0 +1,42 @@
+title: Einheitsfront-Verhandlungen
+new-page: true
+is-card: true
+tags: kpd_party_affairs
+view-if: einheitsfront_verhandlungen_timer <= 0
+on-arrival: month_actions += 1; einheitsfront_verhandlungen_timer = 5;
+card-image: img/einheitsfront.jpg
+subtitle: Wie hält es die KPD mit der Sozialdemokratie?
+
+= Einheitsfront-Verhandlungen
+
+Die Spaltung der Arbeiterbewegung schwächt den Widerstand gegen Kapital und Faschismus. Welchen Kurs schlägt das Zentralkomitee gegenüber der SPD ein?
+
+- @von_unten: „Einheitsfront von unten“ – Appell direkt an die SPD-Basis
+- @spitzenverhandlung: Offizielle Verhandlungen mit SPD- und ADGB-Führung
+- @aktionsprogramm: Antifaschistisches Aktionsprogramm veröffentlichen
+- @nothing: Frage vertagen
+- @easy_discard
+
+@von_unten
+subtitle: +4 Arbeiter-KPD, -4 SPD-Beziehung, +5 Komintern-Einfluss
+on-arrival: workers_kpd += 4*(1 - dissent); spd_relation -= 4; komintern_einfluss += 5; thaelmann_strength += 4; versoehnler_dissent += 5
+
+Wir greifen den SPD-Vorstand scharf an und rufen die sozialdemokratischen Arbeiter auf, in unsere Reihen überzutreten.
+
+@spitzenverhandlung
+subtitle: +12 SPD-Beziehung, +8 RGO/ADGB, -8 Komintern-Einfluss
+on-arrival: spd_relation += 12; rgo_adgb_verhaeltnis += 8; komintern_einfluss -= 8; versoehnler_strength += 6; kpo_strength += 4; thaelmann_dissent += 8
+
+Trotz historischer Gräben setzen sich KPD- und SPD-Unterhändler an einen Tisch, um über gemeinsame Abwehr gegen rechts zu beraten.
+
+@aktionsprogramm
+subtitle: +5 Streikbereitschaft, +6 SPD-Beziehung, +3 Sozialismus
+on-arrival: streikbereitschaft += 5; spd_relation += 6; socialism += 3; workers_kpd += 2
+
+Ein konkretes Programm für Lohnschutz, Arbeitszeitverkürzung und Entwaffnung der SA findet breite Zustimmung in den Belegschaften.
+
+@nothing
+
+Vorerst gibt es keine neue Initiative gegenüber der SPD.
+
+- @return: Weiter...

@@ -1,0 +1,35 @@
+title: Kapitalstreik & Unternehmer-Sabotage
+subtitle: Großindustrielle ziehen Kapital ab und schließen Werke
+new-page: true
+tags: kpd_event
+view-if: capital_strike_progress >= 5 and (kpd_in_government = 1 or in_einheitsfront = 1)
+max-visits: 1
+face-image: img/bankrun.jpg
+
+= Kapitalstreik & Unternehmer-Sabotage
+
+Als Antwort auf die Politik der Arbeiterregierung legen Schwerindustrie und Großbanken Investitionen still, schließen Fabriken und verlagern Kapital ins Ausland.
+
+Wie antwortet die Arbeiterregierung auf die Wirtschaftssabotage?
+
+- @fabriken_besetzen: Betriebe unter Arbeiterkontrolle besetzen und vergesellschaften!
+- @staatliche_kredite: Staatliche Aufsicht und Notkredite gegen Produktionsverpflichtung.
+- @zugestaendnisse: Teilweise Zugeständnisse an die Unternehmerverbände machen.
+
+@fabriken_besetzen
+subtitle: +2 Betriebsübernahmen, +1 Enteignungen, +6 Streikbereitschaft, +2 Putschgefahr
+on-arrival: factory_takeovers += 2; enteignungen += 1; streikbereitschaft += 6; coup_progress += 2; workers_kpd += 6
+
+Die Belegschaften übernehmen die stillgelegten Werke in eigene Regie und halten die Produktion am Laufen.
+
+@staatliche_kredite
+subtitle: +1 Planwirtschaft, +1 Wirtschaftswachstum
+on-arrival: planwirtschaft += 1; economic_growth += 1
+
+Unter staatlicher Aufsicht wird die Versorgung gesichert.
+
+@zugestaendnisse
+subtitle: -2 Kapitalstreik, +10 Thälmann-Dissent
+on-arrival: capital_strike_progress -= 2; thaelmann_dissent += 10; linksopposition_dissent += 12
+
+Die Kompromisse beruhigen kurzfristig die Märkte, enttäuschen aber die eigene Basis.

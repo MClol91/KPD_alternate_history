@@ -1,0 +1,42 @@
+title: Reichstagsfraktion & Anträge
+new-page: true
+is-card: true
+tags: kpd_govt_affairs
+view-if: kpd_reichstagsfraktion_timer <= 0
+on-arrival: month_actions += 1; kpd_reichstagsfraktion_timer = 4;
+card-image: img/reichstag_2.jpg
+subtitle: Parlamentarische Tribüne für Klassenkampf und Arbeiteranträge nutzen.
+
+= Reichstagsfraktion & Anträge
+
+Für die KPD ist das Parlament kein Ziel an sich, sondern eine Tribüne, um die bürgerlichen Parteien und die SPD-Minister vor den Augen der Massen zu entlarven.
+
+- @kinderspeisung_antrag: Antrag auf kostenlose Schulspeisung und Rüstungsstopp einbringen
+- @amnestie_antrag: Amnestie für politische Gefangene und Aufhebung von Versammlungsverboten fordern
+- @misstrauen: Scharfe Generalabrechnung mit der Reichsregierung im Plenum
+- @nothing: Keine Sonderanträge
+- @easy_discard
+
+@kinderspeisung_antrag
+subtitle: +4 Arbeiter-KPD, +3 Erwerbslose-KPD, +3 Streikbereitschaft
+on-arrival: workers_kpd += 4*(1 - dissent); unemployed_kpd += 3*(1 - dissent); streikbereitschaft += 3
+
+Die Ablehnung unseres Antrags durch die Regierungsparteien sorgt in den Arbeitervierteln für Empörung.
+
+@amnestie_antrag
+subtitle: +4 SPD-Beziehung, -4 Dissent, +3 Arbeiter-KPD
+on-arrival: spd_relation += 4; thaelmann_dissent -= 4; versoehnler_dissent -= 4; workers_kpd += 3*(1 - dissent)
+
+Unsere Fraktion prangert die Klassenjustiz öffentlich an und findet Beifall bei linken Sozialdemokraten.
+
+@misstrauen
+subtitle: +5 Thälmann-Linie, -4 SPD-Beziehung, +4 Komintern-Einfluss
+on-arrival: thaelmann_strength += 5; spd_relation -= 4; komintern_einfluss += 4
+
+Mit schneidenden Reden rechnet die Fraktion mit den Notverordnungen und der Koalitionspolitik ab.
+
+@nothing
+
+Die Fraktion beschränkt sich auf die laufenden Ausschüsse.
+
+- @return: Weiter...

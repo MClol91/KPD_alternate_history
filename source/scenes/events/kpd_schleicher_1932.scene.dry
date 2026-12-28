@@ -1,0 +1,36 @@
+title: Kabinett Schleicher & Querfront-Pläne
+subtitle: General von Schleicher sucht die Spaltung der Arbeiterbewegung
+new-page: true
+tags: kpd_event
+view-if: year = 1932 and month = 12
+max-visits: 1
+on-arrival: chancellor = "Schleicher"; chancellor_party = "I";
+face-image: img/reichstag_2.jpg
+
+= Kabinett Schleicher & Querfront-Pläne
+
+Im Dezember 1932 ersetzt Reichswehrgeneral Kurt von Schleicher den verhassten Papen. Schleicher versucht, durch Gespräche mit dem ADGB und dem Strasser-Flügel der NSDAP eine „Querfront“ zu schmieden und Zeit zu gewinnen.
+
+Wie begegnet die KPD diesem letzten Manöver vor 1933?
+
+- @querfront_zerschmettern: Jede Zusammenarbeit mit dem „sozialen General“ ablehnen – Streikoffensive vorbereiten!
+- @adgb_warnen: Den ADGB vor Schleichers Fallen warnen und stattdessen das Einheitsfront-Angebot erneuern!
+- @revolution_vorbereiten: Letzte Vorbereitungen für Generalstreik und Räteaufstand treffen.
+
+@querfront_zerschmettern
+subtitle: +8 Streikbereitschaft, +5 Arbeiter-KPD
+on-arrival: streikbereitschaft += 8; workers_kpd += 5
+
+Unsere Betriebszellen verhindern, dass Teile der Gewerkschaftsspitze auf Schleichers Versprechungen hereinfallen.
+
+@adgb_warnen
+subtitle: +10 SPD-Beziehung, +10 RGO/ADGB, +5 Streikbereitschaft
+on-arrival: spd_relation += 10; rgo_adgb_verhaeltnis += 10; streikbereitschaft += 5
+
+Die Gewerkschaftsbasis zieht ein klares Bündnis mit den Betriebsräten dem General vor.
+
+@revolution_vorbereiten
+subtitle: +30 Tsd. RFB-Stärke, +8 Streikbereitschaft
+on-arrival: rfb_strength += 30; streikbereitschaft += 8
+
+Die Partei rüstet sich für die entscheidende Kraftprobe des Jahres 1933.

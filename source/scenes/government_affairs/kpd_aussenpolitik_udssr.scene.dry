@@ -1,0 +1,35 @@
+title: Bündnis mit der Sowjetunion
+new-page: true
+is-card: true
+tags: kpd_govt_affairs
+view-if: (kpd_in_government = 1 or in_einheitsfront = 1) and kpd_aussenpolitik_udssr_timer <= 0
+on-arrival: month_actions += 1; kpd_aussenpolitik_udssr_timer = 5;
+card-image: img/kpd_fuehrung.jpg
+subtitle: Wirtschaftspakt, Freundschaftsvertrag und Absicherung gegen Interventionen.
+
+= Bündnis mit der Sowjetunion
+
+Eine Arbeiterregierung in Deutschland steht außenpolitisch unter dem Druck der Westmächte. Ein enges Bündnis mit der UdSSR schafft wirtschaftliche und politische Rückendeckung.
+
+- @handelsvertrag_udssr: Großer Wirtschafts- und Rohstoffvertrag mit Moskau
+- @verteidigungspakt: Gegenseitiger Beistandspakt gegen faschistische Aggression
+- @nothing: Außenpolitik vertagen
+- @easy_discard
+
+@handelsvertrag_udssr
+subtitle: +2 Wirtschaftswachstum, -2 Arbeitslosigkeit, +2 Sowjet-Beziehung
+on-arrival: economic_growth += 2; unemployed -= 2; soviet_relation += 2; workers_kpd += 4
+
+Sowjetische Aufträge für deutsche Maschinen und Rohstofflieferungen beleben die Industrie.
+
+@verteidigungspakt
+subtitle: +3 Sowjet-Beziehung, +5 Komintern-Einfluss, +20 Tsd. RFB
+on-arrival: soviet_relation += 3; komintern_einfluss += 5; rfb_strength += 20; west_relation -= 1
+
+Der Pakt schreckt ausländische Interventionspläne wirksam ab.
+
+@nothing
+
+Keine außenpolitischen Verträge in diesem Monat.
+
+- @return: Weiter...

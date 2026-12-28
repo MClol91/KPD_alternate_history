@@ -1,0 +1,15 @@
+title: 1934: Ein neues Kapitel für Deutschland
+subtitle: Die Krisenjahre wurden überstanden – der Faschismus ist gestoppt
+new-page: true
+tags: kpd_event
+priority: 2
+view-if: year = 1934 and month >= 8
+max-visits: 1
+on-arrival: kpd_1934_ueberlebt = 1;
+face-image: img/rfb_mobilisierung.jpg
+
+= 1934: Ein neues Kapitel für Deutschland
+
+Das Jahr 1934 neigt sich dem Ende zu. Die schwersten Jahre der Weltwirtschaftskrise sind überstanden, ohne dass der Faschismus in Deutschland die Macht ergreifen konnte. Die Betriebe, der Rotfrontkämpferbund und die Arbeiterbewegung haben standgehalten.
+
+- @game_over: Zur Abschlussauswertung

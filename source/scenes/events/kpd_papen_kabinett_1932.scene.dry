@@ -1,0 +1,36 @@
+title: Kabinett der Barone (Franz von Papen)
+subtitle: Hindenburg entlässt Brüning und öffnet der Reaktion die Tür
+new-page: true
+tags: kpd_event
+view-if: year = 1932 and month = 6
+max-visits: 1
+on-arrival: chancellor = "Papen"; chancellor_party = "I"; sa_banned = 0; sa_strength += 60; next_election_year = 1932; next_election_month = 7;
+face-image: img/reichstag_2.jpg
+
+= Kabinett der Barone (Franz von Papen)
+
+Hindenburg entlässt Brüning und ernennt den erzreaktionären Franz von Papen zum Reichskanzler. Papen löst den Reichstag auf, hebt das SA-Verbot auf und regiert mit Adligen und Großindustriellen gegen das Volk.
+
+Wie reagiert die KPD auf das „Kabinett der Barone“?
+
+- @kampf_papen: Schärfster Kampf gegen Papen, SA-Terror und Lohnraub – Aufruf zur Antifaschistischen Aktion!
+- @einheitsfront_papen: SPD und ADGB sofort ein gemeinsames Abwehrbündnis vorschlagen.
+- @wahlkampf_juli: Alle Mittel auf die vorgezogene Juli-Wahl konzentrieren.
+
+@kampf_papen
+subtitle: +8 Streikbereitschaft, +5 Arbeiter-KPD, +25 Tsd. RFB
+on-arrival: streikbereitschaft += 8; workers_kpd += 5; rfb_strength += 25
+
+In den Industriegebieten schlägt der neue Rechtskurs auf erbitterten Widerstand der Arbeiterschaft.
+
+@einheitsfront_papen
+subtitle: +10 SPD-Beziehung, +8 RGO/ADGB, +5 Streikbereitschaft, -6 Komintern-Einfluss
+on-arrival: spd_relation += 10; rgo_adgb_verhaeltnis += 8; streikbereitschaft += 5; komintern_einfluss -= 6
+
+Angesichts der wieder legalisierten SA rücken Kommunisten und Sozialdemokraten zusammen.
+
+@wahlkampf_juli
+subtitle: +4 Arbeiter-KPD, +4 Erwerbslose-KPD
+on-arrival: workers_kpd += 4; unemployed_kpd += 4
+
+Die KPD mobilisiert für einen historischen Wahlerfolg im Juli 1932.

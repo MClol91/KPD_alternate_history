@@ -1,0 +1,44 @@
+title: Wahlkampf & Massenkundgebungen
+new-page: true
+is-card: true
+tags: kpd_party_affairs
+view-if: wahlkampf_kpd_timer <= 0
+on-arrival: month_actions += 1; wahlkampf_kpd_timer = 4;
+card-image: img/rfb_mobilisierung.jpg
+subtitle: Massenmobilisierung für die KPD in Betrieben, Vierteln und Sälen.
+
+= Wahlkampf & Massenkundgebungen
+
+Ob vor Wahlen oder im außerparlamentarischen Kampf: Die KPD muss auf den Straßen und Plätzen präsent sein. Wo setzen wir unsere Redner und Plakatkolonnen ein?
+
+- @arbeiterviertel: Schwerpunkt auf Industriearbeiter in den Großstädten
+- @erwerbslose_jugend: Kundgebungen für Erwerbslose und Arbeiterjugend
+- @sportpalast: Große Massenkundgebung im Berliner Sportpalast
+- @nothing: Keine Sonderkundgebung
+- @easy_discard
+
+@arbeiterviertel
+subtitle: +5 Arbeiter-KPD
+on-arrival: workers_kpd += 5*(1 - dissent)
+
+In Berlin-Wedding, im Ruhrgebiet und in Sachsen füllen Tausende Arbeiter die Versammlungssäle.
+
+@erwerbslose_jugend
+subtitle: +5 Erwerbslose-KPD, +15 Tsd. RFB-Stärke
+on-arrival: unemployed_kpd += 5*(1 - dissent); rfb_strength += 15
+
+Der Kommunistische Jugendverband (KJVD) und unsere Erwerbslosensprecher gewinnen viele junge Arbeiter.
+
+@sportpalast
+choose-if: resources > 0
+unavailable-subtitle: Nicht genügend Ressourcen.
+subtitle: -1 Ressourcen, +3 Arbeiter-KPD, +3 Neuer Mittelstand-KPD, +4 Streikbereitschaft
+on-arrival: resources -= 1; workers_kpd += 3*(1 - dissent); new_middle_kpd += 3*(1 - dissent); streikbereitschaft += 4
+
+Unter roten Fahnen und den Klängen der Internationale strömen Zehntausende in den Sportpalast.
+
+@nothing
+
+Wir sparen unsere Kräfte für den nächsten Monat.
+
+- @return: Weiter...

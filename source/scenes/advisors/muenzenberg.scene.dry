@@ -1,0 +1,42 @@
+title: Willi Münzenberg
+is-pinned-card: true
+tags: advisor
+card-image: img/portraits/MuenzenbergWilli.jpg
+view-if: muenzenberg_advisor = 1
+new-page: true
+
+= Willi Münzenberg
+
+Willi Münzenberg ist der geniale Medien- und Solidaritätsorganisator im Umfeld der KPD – Leiter der Internationalen Arbeiterhilfe (IAH) und Herausgeber der *Arbeiter-Illustrierten-Zeitung* (AIZ).
+
+- @aiz_offensive
+- @iah_sammlung
+- @kulturkongress
+- @root: Zurück zum Hauptmenü
+
+@aiz_offensive
+title: AIZ-Medienoffensive
+subtitle: +3 Arbeiter-KPD, +3 Neuer Mittelstand-KPD.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : Nächste Berateraktion in [+ advisor_action_timer +] Monaten. ?]
+on-arrival: advisor_action_timer = 5; workers_kpd += 3; new_middle_kpd += 3
+
+Reportagen, Fotomontagen von John Heartfield und günstige Arbeiterzeitungen erreichen Hunderttausende Haushalte weit über das Stammmilieu hinaus.
+
+@iah_sammlung
+title: IAH-Solidaritätssammlung
+subtitle: +2 Ressourcen, +3 Erwerbslose-KPD.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : Nächste Berateraktion in [+ advisor_action_timer +] Monaten. ?]
+on-arrival: advisor_action_timer = 5; resources += 2; unemployed_kpd += 3
+
+Die Internationale Arbeiterhilfe mobilisiert Spenden, Volksküchen und Kinderferienheime.
+
+@kulturkongress
+title: Antifaschistischer Kulturkongress
+subtitle: +5 SPD-Beziehung, +3 Sozialismus.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : Nächste Berateraktion in [+ advisor_action_timer +] Monaten. ?]
+on-arrival: advisor_action_timer = 5; spd_relation += 5; socialism += 3
+
+Schriftsteller, Künstler und Gewerkschafter schließen sich auf Münzenbergs Einladung gegen den braunen Terror zusammen.

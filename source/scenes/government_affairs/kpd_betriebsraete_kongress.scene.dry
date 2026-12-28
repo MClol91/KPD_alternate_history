@@ -1,0 +1,35 @@
+title: Reichsbetriebsräte-Kongress
+new-page: true
+is-card: true
+tags: kpd_govt_affairs
+view-if: kpd_betriebsraete_kongress_timer <= 0
+on-arrival: month_actions += 1; kpd_betriebsraete_kongress_timer = 5;
+card-image: img/betriebszellen.jpg
+subtitle: Koordinierung von Betriebsräten, Streikleitungen und Kontrollausschüssen.
+
+= Reichsbetriebsräte-Kongress
+
+Delegierte aus Bergbau, Metallindustrie, Chemie und Verkehr kommen zusammen, um gemeinsame Kampfmaßnahmen gegen Lohnabbau und Aussperrungen zu beschließen.
+
+- @einheits_betriebsraete: Gemeinsamer Kongress von RGO- und ADGB-Betriebsräten
+- @rgo_kongress: Eigenständiger RGO-Kampfkongress ohne ADGB-Bürokratie
+- @nothing: Kongress vertagen
+- @easy_discard
+
+@einheits_betriebsraete
+subtitle: +10 RGO/ADGB, +6 SPD-Beziehung, +8 Streikbereitschaft, -6 Komintern-Einfluss
+on-arrival: rgo_adgb_verhaeltnis += 10; spd_relation += 6; streikbereitschaft += 8; komintern_einfluss -= 6; versoehnler_strength += 5
+
+Zum ersten Mal koordinieren rote und sozialdemokratische Betriebsräte ihre Tarifkämpfe reichsweit.
+
+@rgo_kongress
+subtitle: +8 Streikbereitschaft, -8 RGO/ADGB, +6 Thälmann-Linie, +5 Komintern-Einfluss
+on-arrival: streikbereitschaft += 8; rgo_adgb_verhaeltnis -= 8; thaelmann_strength += 6; komintern_einfluss += 5
+
+Der Kongress ruft zu eigenständigen betrieblichen Streikleitungen auf.
+
+@nothing
+
+Der Kongress wird auf einen späteren Zeitpunkt verschoben.
+
+- @return: Weiter...

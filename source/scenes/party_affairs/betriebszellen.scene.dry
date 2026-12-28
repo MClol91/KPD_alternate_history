@@ -1,0 +1,44 @@
+title: Betriebszellen
+new-page: true
+is-card: true
+tags: kpd_party_affairs
+view-if: betriebszellen_timer <= 0
+on-arrival: month_actions += 1; betriebszellen_timer = 4;
+card-image: img/betriebszellen.jpg
+subtitle: Agitation und Organisation direkt in den Fabriken.
+
+= Betriebszellen
+
+Die Macht der Arbeiterklasse liegt in den Fabriken, Zechen und Verkehrsbetrieben. Wie sollen unsere Betriebszellen in diesem Monat vorgehen?
+
+- @grossbetriebe: Zellen in den Großbetrieben ausbauen
+- @rgo_kurs: Eigenständige RGO-Opposition im Betrieb organisieren
+- @adgb_einheit: Gemeinsame Betriebsräte mit ADGB-Kollegen bilden
+- @nothing: Keine besondere Betriebskampagne
+- @easy_discard
+
+@grossbetriebe
+choose-if: resources > 0
+unavailable-subtitle: Nicht genügend Ressourcen.
+subtitle: -1 Ressourcen, +5 Arbeiter-KPD, +6 Streikbereitschaft
+on-arrival: resources -= 1; workers_kpd += 5*(1 - dissent); streikbereitschaft += 6
+
+In Metallbetrieben, auf Werften und im Bergbau verteilen unsere Zellen Betriebszeitungen und werben neue Mitglieder.
+
+@rgo_kurs
+subtitle: +3 Arbeiter-KPD, -8 RGO/ADGB-Verhältnis, +5 Komintern-Einfluss
+on-arrival: workers_kpd += 3*(1 - dissent); rgo_adgb_verhaeltnis -= 8; komintern_einfluss += 5; thaelmann_strength += 5; kpo_dissent += 5
+
+Wir grenzen uns scharf von der reformistischen Gewerkschaftsbürokratie ab und bauen eigene rote Betriebsgruppen auf.
+
+@adgb_einheit
+subtitle: +10 RGO/ADGB-Verhältnis, +5 SPD-Beziehung, -5 Komintern-Einfluss
+on-arrival: rgo_adgb_verhaeltnis += 10; spd_relation += 5; komintern_einfluss -= 5; versoehnler_strength += 5; kpo_strength += 4; thaelmann_dissent += 5
+
+Auf der Werkbank zählen gemeinsame Lohnkämpfe mehr als Parteigrenzen. Unsere Kolleginnen und Kollegen ziehen mit den ADGB-Vertrauensleuten an einem Strang.
+
+@nothing
+
+Wir belassen die Betriebszellen bei ihrer Routinearbeit.
+
+- @return: Weiter...

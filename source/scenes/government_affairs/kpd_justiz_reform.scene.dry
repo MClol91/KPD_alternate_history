@@ -1,0 +1,35 @@
+title: Klassenjustiz brechen
+new-page: true
+is-card: true
+tags: kpd_govt_affairs
+view-if: (kpd_in_government = 1 or in_einheitsfront = 1) and kpd_justiz_reform_timer <= 0
+on-arrival: month_actions += 1; kpd_justiz_reform_timer = 5;
+card-image: img/reichstag_2.jpg
+subtitle: Demokratisierung der Gerichte und Befreiung politischer Gefangener.
+
+= Klassenjustiz brechen
+
+Die Weimarer Justiz war auf dem rechten Auge blind und verurteilte Linke zu drakonischen Zuchthausstrafen.
+
+- @amnestie_alle: Alle proletarischen politischen Gefangenen sofort freilassen
+- @volksgerichte: Laienrichter aus der Arbeiterschaft berufen und rechte Richter absetzen
+- @nothing: Justiz vorerst unangetastet lassen
+- @easy_discard
+
+@amnestie_alle
+subtitle: +5 Arbeiter-KPD, +5 Erwerbslose-KPD, -10 Dissent
+on-arrival: workers_kpd += 5; unemployed_kpd += 5; thaelmann_dissent -= 10; versoehnler_dissent -= 10
+
+Die Tore der Gefängnisse öffnen sich für Hunderte verurteilte Streikführer und Antifaschisten.
+
+@volksgerichte
+subtitle: +2 Justizreform, +4 Sozialismus, +4 SPD-Beziehung
+on-arrival: judicial_reform += 2; socialism += 4; spd_relation += 4
+
+Erstmals urteilen Gerichte konsequent gegen faschistische Gewalttäter und Putschisten.
+
+@nothing
+
+Keine Justizmaßnahmen in diesem Monat.
+
+- @return: Weiter...

@@ -1,0 +1,37 @@
+title: Reichserwerbslosen-Ausschuss
+new-page: true
+is-card: true
+tags: kpd_party_affairs
+view-if: erwerbslosen_kongress_timer <= 0
+on-arrival: month_actions += 1; erwerbslosen_kongress_timer = 4;
+card-image: img/streikkassen.jpg
+subtitle: Hungermärsche und Organisation der Arbeitslosen.
+
+= Reichserwerbslosen-Ausschuss
+
+Die Schlangen vor den Stempelstellen werden länger. Ohne Organisation drohen Erwerbslose als Streikbrecher missbraucht oder von der NSDAP geködert zu werden.
+
+- @hungermarsch: Hungermärsche und Demonstrationen vor den Rathäusern
+- @stempelstellen: Agitation direkt in den Arbeitsämtern und Volksküchen
+- @nothing: Keine Sonderaktion
+- @easy_discard
+
+@hungermarsch
+choose-if: resources > 0
+unavailable-subtitle: Nicht genügend Ressourcen.
+subtitle: -1 Ressourcen, +6 Erwerbslose-KPD, +6 Streikbereitschaft, -3 NSDAP-Erwerbslose
+on-arrival: resources -= 1; unemployed_kpd += 6*(1 - dissent); streikbereitschaft += 6; unemployed_nsdap -= 3
+
+Zehntausende Erwerbslose ziehen unter roten Fahnen vor die Stadtverwaltungen und fordern Winterhilfe und Arbeit.
+
+@stempelstellen
+subtitle: +4 Erwerbslose-KPD, +3 Arbeiter-KPD
+on-arrival: unemployed_kpd += 4*(1 - dissent); workers_kpd += 3*(1 - dissent)
+
+Erwerbslose und Beschäftigte bilden gemeinsame Solidaritätsausschüsse gegen Lohnabbau.
+
+@nothing
+
+Die Ausschüsse arbeiten im gewohnten Umfang weiter.
+
+- @return: Weiter...

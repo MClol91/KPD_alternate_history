@@ -1,10 +1,10 @@
-title: Election Simulation
+title: Wahlsimulation
 set-jump: post_election
 
 
-- @1928: 1928 historical scenario
-- @1930: 1930 historical scenario
-- @1932: 1932 (July) historical scenario
+- @1928: 1928 Historisches Szenario
+- @1930: 1930 Historisches Szenario
+- @1932: 1932 (Juli) Historisches Szenario
 
 @1928
 on-arrival: {!
@@ -279,41 +279,37 @@ Q.anti_democratic_coalition = Q.kpd_r + Q.nsdap_r;
 Q.neo_weimar_coalition = Q.spd_r + Q.ddp_r + Q.z_r + Q.dvp_r + Q.other_r;
 !}
 
-The electoral system is essentially proportional, with the proportion of Reichstag seats roughly equal to the proportion of votes.
- 
-**Election results:**
+Das deutsche Wahlsystem ist ein Verhältniswahlrecht ohne Sperrklausel.
 
-# 1928: 30, 1930: 25, 1932: 22
-SPD: [+ spd_r +]
+**Wahlergebnis (Simulation):**
 
-# 1928: 15, 1930: 15, 1932: 
-Z + BVP: [+ z_r +]
+**KPD:** [+ kpd_r +]%
 
-# 1928: 10, 1930: 13
-KPD: [+ kpd_r +]
+**SPD:** [+ spd_r +]%
 
-# 1928: 5, 1930: 4 (as DstP)
-DDP: [+ ddp_r +]
+Z + BVP: [+ z_r +]%
 
-# 1928: 9, 1930: 5
-DVP: [+ dvp_r +]
+DDP: [+ ddp_r +]%
 
-# 1928: 14, 1930: 7
-DNVP: [+ dnvp_r +]
+DVP: [+ dvp_r +]%
 
-# 1928: 3, 1930: 18
-NSDAP: [+ nsdap_r +]
+DNVP: [+ dnvp_r +]%
 
-# 1928: 9, 1930: 10
-Other: [+ other_r +]
+NSDAP: [+ nsdap_r +]%
 
-**Potential coalitions:**
+Sonstige: [+ other_r +]%
 
-Weimar Coalition (SPD + Z + DDP): [+ weimar_coalition +]
+**Mögliche Mehrheiten:**
 
-Grand Coalition (SPD + Z + BVP + DDP + DVP): [+ grand_coalition +]
+Arbeiter-Einheitsfront (KPD + SPD): [+ left_coalition +]%
 
-Bourgeois Coalition (Z + BVP + DDP + DVP + Others): [+ bourgeois_coalition +]
+Weimarer Koalition (SPD + Z + DDP): [+ weimar_coalition +]%
 
-Right-wing Coalition (Z + BVP + DVP + Others + DNVP): [+ right_coalition +]
+Große Koalition (SPD + Z + BVP + DDP + DVP): [+ grand_coalition +]%
+
+Rechtskoalition (Z + BVP + DVP + Sonstige + DNVP): [+ right_coalition +]%
+
+Rechtsradikale Mehrheit (NSDAP + DNVP): [+ far_right_coalition +]%
+
+- @root: Zurück zum Startmenü
 

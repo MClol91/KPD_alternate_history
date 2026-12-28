@@ -1,0 +1,35 @@
+title: 12. Parteitag in Berlin-Wedding
+subtitle: Richtungsentscheidung nach dem Blutmai
+new-page: true
+tags: kpd_event
+view-if: year = 1929 and month = 6
+max-visits: 1
+face-image: img/kpd_fuehrung.jpg
+
+= 12. Parteitag in Berlin-Wedding
+
+Im Juni 1929 tritt der 12. Parteitag der KPD im Berliner Arbeiterbezirk Wedding zusammen. Nach den Ereignissen des Blutmai steht die strategische Ausrichtung der nächsten Jahre auf der Tagesordnung.
+
+Welchen Kurs beschließt der Parteitag?
+
+- @rgo_beschluss: „Klasse gegen Klasse“ und Aufbau einer selbstständigen RGO-Gewerkschaftsbewegung!
+- @einheitsfront_korrektur: Kurskorrektur: Keine Spaltung der Gewerkschaften, Einheitsfront in den Betrieben!
+- @ausgleich_parteitag: Kompromissresolution zur Wahrung der Parteieinheit.
+
+@rgo_beschluss
+subtitle: +10 Thälmann-Linie, +10 Komintern-Einfluss, -10 RGO/ADGB, -8 SPD-Beziehung
+on-arrival: thaelmann_strength += 10; komintern_einfluss += 10; rgo_adgb_verhaeltnis -= 10; spd_relation -= 8; kpo_dissent += 12; versoehnler_dissent += 10
+
+Der Weddinger Parteitag schreibt die „Sozialfaschismus“-These und den Ausbau der RGO fest. Die innere Opposition wird an den Rand gedrängt.
+
+@einheitsfront_korrektur
+subtitle: +12 Versöhnler, +8 KPO, +10 RGO/ADGB, +8 SPD-Beziehung, -12 Komintern-Einfluss
+on-arrival: versoehnler_strength += 12; kpo_strength += 8; rgo_adgb_verhaeltnis += 10; spd_relation += 8; komintern_einfluss -= 12; thaelmann_dissent += 15
+
+Gegen den Druck des EKKI setzen die Delegierten auf gemeinsame Kampfausschüsse mit der SPD-Basis und Verbleib im ADGB.
+
+@ausgleich_parteitag
+subtitle: -6 Dissent in allen Fraktionen, +3 Streikbereitschaft
+on-arrival: thaelmann_dissent -= 6; versoehnler_dissent -= 6; kpo_dissent -= 6; linksopposition_dissent -= 6; streikbereitschaft += 3
+
+Der Parteitag vermeidet Ausschlüsse und ruft alle Strömungen zur gemeinsamen Arbeit in den Fabriken auf.

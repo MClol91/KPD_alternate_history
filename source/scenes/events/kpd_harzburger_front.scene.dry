@@ -1,0 +1,35 @@
+title: Die Harzburger Front
+subtitle: NSDAP, DNVP und Stahlhelm schließen ihr Bündnis
+new-page: true
+tags: kpd_event
+view-if: year = 1931 and month = 10
+max-visits: 1
+face-image: img/einheitsfront.jpg
+
+= Die Harzburger Front
+
+In Bad Harzburg verbünden sich Hitler, Hugenberg (DNVP) und der Stahlhelm offen gegen die Republik und die gesamte Arbeiterbewegung. Die Gefahr einer faschistischen Machtübernahme rückt in greifbare Nähe.
+
+Wie antwortet die KPD auf diesen Aufmarsch der Reaktion?
+
+- @antifa_bund: Alle Arbeiterorganisationen zum gemeinsamen Abwehrbündnis aufrufen!
+- @rfb_aufruesten: Den RFB (auch illegal) maximal verstärken und Streiks vorbereiten.
+- @bruening_angreifen: Weiterhin Brüning und die SPD als Hauptfeinde bekämpfen.
+
+@antifa_bund
+subtitle: +10 SPD-Beziehung, +8 RGO/ADGB, +6 Streikbereitschaft, -6 Komintern-Einfluss
+on-arrival: spd_relation += 10; rgo_adgb_verhaeltnis += 8; streikbereitschaft += 6; komintern_einfluss -= 6; versoehnler_strength += 6
+
+Angesichts der Harzburger Front wächst in Betrieben und Gewerkschaftshäusern der Ruf nach einer geschlossenen antifaschistischen Abwehrfront.
+
+@rfb_aufruesten
+subtitle: +30 Tsd. RFB-Stärke, +0.08 RFB-Militanz, +6 Streikbereitschaft
+on-arrival: rfb_strength += 30; rfb_militancy += 0.08; streikbereitschaft += 6; sa_strength -= 10
+
+Hundertschaften des Selbstschutzes bereiten sich in den Arbeitervierteln auf den Ernstfall vor.
+
+@bruening_angreifen
+subtitle: +6 Thälmann-Linie, -8 SPD-Beziehung, +5 Komintern-Einfluss
+on-arrival: thaelmann_strength += 6; spd_relation -= 8; komintern_einfluss += 5; versoehnler_dissent += 8
+
+Die Partei verpasst eine Chance zur Einigung der Arbeiterbewegung im Angesicht des rechten Bündnisses.

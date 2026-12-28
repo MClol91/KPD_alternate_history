@@ -1,0 +1,44 @@
+title: Häuser- & Versammlungsschutz
+new-page: true
+is-card: true
+tags: kpd_party_affairs
+view-if: strassenkampf_taktik_timer <= 0
+on-arrival: month_actions += 1; strassenkampf_taktik_timer = 4;
+card-image: img/rfb_mobilisierung.jpg
+subtitle: Schutz von Parteilokalen, Druckereien und Arbeitervierteln.
+
+= Häuser- & Versammlungsschutz
+
+SA-Rollkommandos überfallen Arbeiterkneipen und Druckereien. Wie organisiert der RFB bzw. der proletarische Selbstschutz die Verteidigung?
+
+- @bezirksschutz: Feste Schutzstaffeln für Parteilokale und Arbeiterviertel
+- @gegenoffensive: Gezielte Räumung faschistischer Sturmlokale aus Arbeiterbezirken
+- @polizei_druck: Öffentlicher Druck auf die Polizei, gegen SA-Terror vorzugehen
+- @nothing: Keine Aktion
+- @easy_discard
+
+@bezirksschutz
+choose-if: resources > 0
+unavailable-subtitle: Nicht genügend Ressourcen.
+subtitle: -1 Ressourcen, +20 Tsd. RFB-Stärke, -15 Tsd. SA-Stärke
+on-arrival: resources -= 1; rfb_strength += 20; sa_strength -= 15
+
+Arbeiterlokale und Druckereien sind ab sofort rund um die Uhr gesichert.
+
+@gegenoffensive
+subtitle: +0.06 RFB-Militanz, -20 Tsd. SA-Stärke, +3 Erwerbslose-KPD
+on-arrival: rfb_militancy += 0.06; sa_strength -= 20; unemployed_kpd += 3*(1 - dissent)
+
+Entschlossene Gegenwehr zwingt die SA zum Rückzug aus den Arbeiterkiezen.
+
+@polizei_druck
+subtitle: +4 SPD-Beziehung, -10 Tsd. SA-Stärke
+on-arrival: spd_relation += 4; sa_strength -= 10
+
+Öffentliche Dokumentationen von SA-Überfällen erhöhen den Druck auf Behörden und Reichsbanner.
+
+@nothing
+
+Wir belassen es bei den bisherigen Wachen.
+
+- @return: Weiter...

@@ -1,0 +1,36 @@
+title: Bruch der Großen Koalition
+subtitle: Streit um die Arbeitslosenversicherung stürzt die Regierung Müller
+new-page: true
+tags: kpd_event
+view-if: year = 1930 and month = 3
+max-visits: 1
+on-arrival: spd_in_government = 0; in_grand_coalition = 0; chancellor = "Brüning"; chancellor_party = "Z"; z_in_government = 1;
+face-image: img/reichstag_2.jpg
+
+= Bruch der Großen Koalition
+
+Im März 1930 zerbricht die Große Koalition unter Hermann Müller (SPD) am Streit um ein halbes Prozent Beitragserhöhung für die Arbeitslosenversicherung. Reichspräsident Hindenburg ernennt Heinrich Brüning (Zentrum) zum Kanzler eines Präsidialkabinetts.
+
+Wie reagiert die KPD auf das Ende der parlamentarischen Mehrheitsregierung?
+
+- @kampf_gegen_bruening: Sofortiger Massenprotest gegen das neue „Hungerkabinett“ Brüning!
+- @spd_entlarven: Die SPD für ihre bisherige Tolerierungs- und Koalitionspolitik scharf angreifen.
+- @einheitsfront_gegen_rechts: Der gestürzten SPD ein Bündnis gegen das Präsidialregime anbieten.
+
+@kampf_gegen_bruening
+subtitle: +6 Streikbereitschaft, +4 Arbeiter-KPD, +4 Erwerbslose-KPD
+on-arrival: streikbereitschaft += 6; workers_kpd += 4; unemployed_kpd += 4
+
+In zahlreichen Städten protestieren Arbeiter gegen die neue Rechtswende in Berlin.
+
+@spd_entlarven
+subtitle: +6 Thälmann-Linie, -6 SPD-Beziehung, +5 Komintern-Einfluss
+on-arrival: thaelmann_strength += 6; spd_relation -= 6; komintern_einfluss += 5
+
+Die Enttäuschung über das Scheitern der SPD-Regierung treibt klassenbewusste Arbeiter zur KPD.
+
+@einheitsfront_gegen_rechts
+subtitle: +10 SPD-Beziehung, +8 RGO/ADGB, -6 Komintern-Einfluss, +6 Versöhnler
+on-arrival: spd_relation += 10; rgo_adgb_verhaeltnis += 8; komintern_einfluss -= 6; versoehnler_strength += 6
+
+Erstmals seit Langem nähern sich KPD und SPD angesichts der drohenden Präsidialdiktatur an.

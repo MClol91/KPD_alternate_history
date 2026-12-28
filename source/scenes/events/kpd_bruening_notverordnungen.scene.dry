@@ -1,0 +1,36 @@
+title: Brünings Notverordnungen & Reichstagsauflösung
+subtitle: Beginn der Präsidialdiktatur per Artikel 48
+new-page: true
+tags: kpd_event
+view-if: year = 1930 and month = 7
+max-visits: 1
+on-arrival: chancellor = "Brüning"; chancellor_party = "Z"; spd_in_government = 0; in_grand_coalition = 0; z_in_government = 1; next_election_year = 1930; next_election_month = 9;
+face-image: img/reichstag_2.jpg
+
+= Brünings Notverordnungen & Reichstagsauflösung
+
+Reichskanzler Heinrich Brüning (Zentrum) regiert ohne parlamentarische Mehrheit mit Notverordnungen des Reichspräsidenten Hindenburg. Als der Reichstag die Aufhebung der harten Spar- und Steuerverordnungen verlangt, löst Brüning das Parlament auf. Für September 1930 werden Neuwahlen angesetzt.
+
+Wie antwortet die KPD auf die „Hunger-Notverordnungen“?
+
+- @massenprotest_bruening: Massenproteste und Demonstrationen gegen Sozialabbau und Notverordnungspolitik!
+- @einheitsfront_praesidial: Gemeinsamer Appell an SPD und Gewerkschaften gegen die Ausschaltung des Parlaments.
+- @wahlmobilisierung_1930: Alle Kräfte auf den September-Wahlkampf gegen Brüning und NSDAP werfen.
+
+@massenprotest_bruening
+subtitle: +6 Streikbereitschaft, +5 Erwerbslose-KPD, +4 Arbeiter-KPD
+on-arrival: streikbereitschaft += 6; unemployed_kpd += 5; workers_kpd += 4; crisis_urgency += 1
+
+In den Industriezentren und vor den Arbeitsämtern demonstrieren Hunderttausende gegen Lohnraub und Leistungskürzungen.
+
+@einheitsfront_praesidial
+subtitle: +8 SPD-Beziehung, +6 RGO/ADGB, +4 Streikbereitschaft, -6 Komintern-Einfluss
+on-arrival: spd_relation += 8; rgo_adgb_verhaeltnis += 6; streikbereitschaft += 4; komintern_einfluss -= 6; versoehnler_strength += 5
+
+Unsere Genossen schlagen den Sozialdemokraten gemeinsame Abwehraktionen gegen die autoritäre Aushöhlung der Republik vor.
+
+@wahlmobilisierung_1930
+subtitle: +5 Arbeiter-KPD, +4 Erwerbslose-KPD, +20 Tsd. RFB-Stärke
+on-arrival: workers_kpd += 5; unemployed_kpd += 4; rfb_strength += 20
+
+Die KPD geht mit klaren sozialen Forderungen in die vorgezogene Reichstagswahl.

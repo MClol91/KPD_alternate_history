@@ -1,17 +1,17 @@
-title: Cabinet
+title: Kabinett
 is-pinned-card: true
 tags: advisor
-card-image: img/muller_cabinet.jpg
-view-if: (difficulty < 0 or cabinet_enabled = 1) and spd_in_government and chancellor_party = "SPD"
+card-image: img/reichstag_2.jpg
+view-if: (difficulty < 0 or cabinet_enabled = 1) and kpd_in_government = 1
 on-arrival: last_cabinet_action = 1
 new-page: true 
 
-= Cabinet
+= Kabinett
 
-With an SPD chancellor and SPD cabinet members, we can direct the affairs of the national government.
+Mit einer KPD-Regierungsbeteiligung können wir direkt in die Regierungsgeschäfte eingreifen.
 
 - #cabinet
-- @back: Return to main
+- @back: Zurück zum Hauptmenü
 
 @back
 on-arrival: last_cabinet_action = 0

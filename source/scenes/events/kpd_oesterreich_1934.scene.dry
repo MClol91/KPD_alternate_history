@@ -1,0 +1,30 @@
+title: Februarkämpfe in Österreich 1934
+subtitle: Der bewaffnete Aufstand der österreichischen Arbeiterbewegung
+new-page: true
+tags: kpd_event
+view-if: year = 1934 and month = 2
+max-visits: 1
+face-image: img/blutmai.jpg
+
+= Februarkämpfe in Österreich 1934
+
+In Wien und den österreichischen Industriezentren erhebt sich der Republikanische Schutzbund gemeinsam mit Kommunisten im bewaffneten Aufstand gegen die Austrofaschismus-Diktatur von Engelbert Dollfuß.
+
+Wie unterstützt die deutsche Arbeiterbewegung den Kampf in Österreich?
+
+- @oesterreich_hilfe: Solidarität, Spenden und Flüchtlingshilfe für die Wiener Arbeiterkämpfer!
+- @lehren_wien: Aus den Wiener Kämpfen die Lehre für die Einheit von KPD und SPD ziehen.
+
+@oesterreich_hilfe
+subtitle: -1 Ressourcen, +5 Arbeiter-KPD, +5 Streikbereitschaft
+choose-if: resources >= 1
+unavailable-subtitle: Nicht genügend Ressourcen.
+on-arrival: resources -= 1; workers_kpd += 5; streikbereitschaft += 5
+
+Die Internationale Arbeiterhilfe und der RFB organisieren rasche Unterstützung für die bedrängten Genossen.
+
+@lehren_wien
+subtitle: +8 SPD-Beziehung, +4 Streikbereitschaft
+on-arrival: spd_relation += 8; streikbereitschaft += 4
+
+Kommunisten und Sozialdemokraten erkennen, dass Zögern im entscheidenden Moment tödlich ist.

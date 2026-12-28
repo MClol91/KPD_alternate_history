@@ -114,13 +114,13 @@ if ((Q.welfare > 0 && Q.judicial_reform >= 2 && Q.womens_work >= 1 && Q.family_l
 }
 !}
 
-= End
+= Spielende
 
 
 @eg_menu
 
-- #endings
-- @end_game: End game.
+- #kpd_endings
+- @end_game: Spiel beenden.
 
 
 @hitler_wins
@@ -230,6 +230,54 @@ go-to: eg_menu
 
 The SPD is still in government, under Chancellor [+ chancellor +]. Given the circumstances, this is a substantial accomplishment.
 
+@kpd_einheitsfront_sieg
+title: Sieg der Einheitsfront-Regierung: Planwirtschaft und Enteignungen
+view-if: einheitsfront_sieg = 1
+tags: kpd_endings
+go-to: eg_menu
+
+Durch die Überwindung der Spaltung in der Arbeiterbewegung haben KPD, SPD und Gewerkschaften eine Einheitsfront-Regierung gebildet. Großbanken, Konzerne und Junker-Güter wurden enteignet, eine demokratische Planwirtschaft aufgebaut und der Faschismus dauerhaft besiegt.
+
+@kpd_generalstreik_sieg
+title: Triumph des Generalstreiks: Faschismus gestoppt
+view-if: generalstreik_sieg = 1
+tags: kpd_endings
+go-to: eg_menu
+
+Ein geschlossener Generalstreik von RGO, ADGB und den Betriebszellen hat die faschistische Machtergreifung im Keim erstickt. Die organisierte Arbeiterklasse hat ihre Macht bewiesen und den Weg für tiefgreifende soziale Umwälzungen geöffnet.
+
+@kpd_raeterepublik_sieg
+title: Die Deutsche Räterepublik
+view-if: raeterepublik_sieg = 1
+tags: kpd_endings
+go-to: eg_menu
+
+Arbeiter- und Soldatenräte sowie der Rotfrontkämpferbund haben die alte Ordnung gestürzt und die Deutsche Räterepublik ausgerufen. Kapitalismus und Faschismus gehören der Vergangenheit an.
+
+@kpd_buergerkrieg_lang
+title: Langanhaltender Bürgerkrieg gegen den Faschismus
+view-if: long_war = 1
+tags: kpd_endings
+go-to: eg_menu
+
+RFB, Arbeiterwehren und antifaschistische Kräfte leisten der faschistischen Reaktion erbitterten bewaffneten Widerstand. Der Ausgang des Bürgerkriegs in Deutschland ist noch offen.
+
+@kpd_1934_ueberlebt
+title: 1934: Der Faschismus wurde aufgehalten
+view-if: kpd_1934_ueberlebt = 1 and kpd_verboten = 0
+tags: kpd_endings
+go-to: eg_menu
+
+Die kritischen Krisenjahre 1929–1934 sind überstanden, ohne dass Hitler die Macht ergreifen konnte. Die Arbeiterbewegung behauptet ihre Stärke in Betrieben und Städten.
+
+@kpd_niederlage
+title: Faschistische Diktatur und Verbot der KPD
+view-if: (kpd_verboten = 1 or chancellor == "Hitler" or president == "Hitler") and einheitsfront_sieg = 0 and generalstreik_sieg = 0 and raeterepublik_sieg = 0 and long_war = 0
+tags: kpd_endings
+go-to: eg_menu
+
+Die Arbeiterbewegung konnte sich nicht rechtzeitig einigen. Nach dem Verbot der KPD beginnt die blutige Herrschaft des Faschismus in Deutschland.
+
 @communist_victory
 title: Communist victory
 view-if: chancellor_party == "KPD" or president == "Thälmann" and total_defeat == 0 and long_war == 0
@@ -314,10 +362,19 @@ go-to: eg_menu
 We have helped to form a European Union to bring peace and prosperity to the continent. Time will tell how effective it will be.
 
 @achievements
-title: Achievements
+title: Erfolge (KPD-Edition)
 view-if: achievement_game_completed == 1
-tags: endings
+tags: kpd_endings
 go-to: eg_menu if started == 1; root.start_menu_2 if started == 0
+
+= KPD-Erfolge
+
+* **Einheitsfront-Regierung**: Bilde mit SPD und Gewerkschaften eine Arbeiterregierung mit Planwirtschaft und Enteignungen.
+* **Triumph des Generalstreiks**: Stoppe den Faschismus durch einen landesweiten Generalstreik.
+* **Die Deutsche Räterepublik**: Errichte durch RFB und Arbeiterräte die Deutsche Räterepublik.
+* **Antifaschistische Aktion**: Halte den Faschismus bis 1934 erfolgreich auf.
+
+= Abgeschlossene Erfolge (aktueller Lauf)
 
 = Completed Achievements in this Playthrough
 

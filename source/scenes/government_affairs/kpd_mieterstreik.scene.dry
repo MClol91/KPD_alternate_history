@@ -1,0 +1,35 @@
+title: Mieterstreiks & Wohnungsnot
+new-page: true
+is-card: true
+tags: kpd_govt_affairs
+view-if: kpd_mieterstreik_timer <= 0
+on-arrival: month_actions += 1; kpd_mieterstreik_timer = 4;
+card-image: img/streikkassen.jpg
+subtitle: Kampf gegen Wuchermieten, Zwangsräumungen und Obdachlosigkeit.
+
+= Mieterstreiks & Wohnungsnot
+
+In den Hinterhöfen Berlins und der Industriestädte können viele Familien die Miete nicht mehr zahlen. Die Hausbesitzer drohen mit dem Gerichtsvollzieher.
+
+- @mieterstreik_ausrufen: Mieterstreik in den großen Arbeiterblocks organisieren!
+- @wohnungsbau_antrag: Zwangsabgabe auf Luxusvillen für sozialen Wohnungsbau fordern
+- @nothing: Keine Aktion
+- @easy_discard
+
+@mieterstreik_ausrufen
+subtitle: +5 Erwerbslose-KPD, +4 Arbeiter-KPD, +5 Streikbereitschaft
+on-arrival: unemployed_kpd += 5*(1 - dissent); workers_kpd += 4*(1 - dissent); streikbereitschaft += 5
+
+Rote Fahnen hängen aus den Fenstern der Mietskasernen – Gerichtsvollzieher müssen unverrichteter Dinge abziehen.
+
+@wohnungsbau_antrag
+subtitle: +3 Arbeiter-KPD, +3 Neuer Mittelstand-KPD, +3 SPD-Beziehung
+on-arrival: workers_kpd += 3*(1 - dissent); new_middle_kpd += 3*(1 - dissent); spd_relation += 3
+
+Unser Antrag für Mieterschutz findet breite Zustimmung bei Arbeitern und kleinen Angestellten.
+
+@nothing
+
+Wir konzentrieren uns auf andere Kampagnen.
+
+- @return: Weiter...

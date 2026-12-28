@@ -1,42 +1,37 @@
-title: Wittorf Affair
-subtitle: A crisis in the KPD?
+title: Wittorf-Affäre
+subtitle: Krise in der Parteispitze der KPD
 new-page: true
-view-if: kpd_relation >= 30 and comintern_seen and year = 1928 and month >= 8 and month <= 10
+view-if: year = 1928 and month >= 9 and month <= 11
 max-visits: 1
 on-arrival: wittorf_affair_seen = 1
-tags: event
+tags: kpd_event
 
-= Wittorf Affair
+= Die Wittorf-Affäre
 
-Our spies and contacts amongst the communists have brought news of a scandal engulfing the KPD leadership. An associate of KPD chairman Ernst Thälmann, a KPD official named John Wittorf, is accused of embezzling campaign funds, diverting thousands of Reichsmarks for personal use, and Thälmann is accused of covering up the affair. The party's central committee considers this charge serious.
+Im Herbst 1928 erschüttert ein schwerer Skandal das Zentralkomitee: In Hamburg hat der Parteifunktionär John Wittorf Wahlkampfgelder veruntreut, und Ernst Thälmann wird vorgeworfen, die Angelegenheit zunächst gedeckt zu haben.
 
-The Conciliators in the KPD, a faction opposed to the party's present hard-line policy, are said to have leaked this information to aid them in the intra-party struggle. Dissident communists in the Leninbund also have information about this affair, and are planning to publish it.
+Die Versöhnler und die Rechte Opposition um Brandler verlangen Konsequenzen und eine Öffnung der Parteilinie. Gleichzeitig drängt die Komintern unter Stalin darauf, Thälmann als Garanten des „Klasse-gegen-Klasse“-Kurses im Amt zu halten. Wie reagiert das Zentralkomitee?
 
-What should we do with this information?
+- @thaelmann_halten: Thälmann mit Rückendeckung der Komintern im Amt halten.
+- @versoehnler_kurs: Affäre schonungslos aufklären und den Versöhnler-Kurs stärken.
+- @kompromiss: Kompromiss im ZK: Öffentliche Rüge für Thälmann, aber keine Spaltung.
 
-- @publicize
-- @nothing
-- @secret
+@thaelmann_halten
+subtitle: +15 Komintern-Einfluss, +10 Thälmann-Linie, +20 Versöhnler/KPO-Dissent, -8 SPD-Beziehung
+on-arrival: komintern_einfluss += 15; thaelmann_strength += 10; versoehnler_dissent += 20; kpo_dissent += 20; spd_relation -= 8
 
-@publicize
-title: We will publicize the scandal to damage the KPD and Thälmann.
-on-arrival: kpd_relation -= 10; workers_kpd -= 4; unemployed_kpd -= 4
+Mit einem Machtwort aus Moskau wird Thälmann rehabilitiert. Die innerparteiliche Opposition gerät unter schweren Druck, doch die KPD verhärtet ihren Kurs gegenüber der Sozialdemokratie.
 
-Our newspapers are among the first to publicize the affair, bringing a torment of criticism to the hypocrisy of the communists. We have damaged the KPD's standing among the workers, but also perhaps closed the door on further cooperation.
+@versoehnler_kurs
+subtitle: -20 Komintern-Einfluss, +15 Versöhnler, +10 KPO, +12 SPD-Beziehung, +10 RGO/ADGB
+on-arrival: komintern_einfluss -= 20; versoehnler_strength += 15; kpo_strength += 10; thaelmann_dissent += 20; spd_relation += 12; rgo_adgb_verhaeltnis += 10
 
-In the end, Stalin's pressure helps to keep Thälmann from facing much in the way of consequences.
+Das ZK setzt auf Transparenz und entzieht der Moskauer Bevormundung die Grundlage. Die Versöhnler übernehmen die Initiative für eine breite Einheitsfront mit SPD und Gewerkschaften.
 
-@nothing
-title: Do nothing with the information.
-on-arrival: workers_kpd -= 2; unemployed_kpd -= 2
+@kompromiss
+subtitle: -1 Ressourcen, -5 Komintern-Einfluss, +5 Versöhnler-Dissent, +8 Thälmann-Dissent
+choose-if: resources >= 1
+unavailable-subtitle: Nicht genügend Ressourcen für eine interne Schlichtungskonferenz.
+on-arrival: resources -= 1; komintern_einfluss -= 5; versoehnler_dissent += 5; thaelmann_dissent += 8
 
-The information spreads without our help, leading to some loss of KPD support among the workers.
-
-
-@secret
-title: It is best to keep this information secret. Prevent the Leninbund and dissident KPD members from spreading this.
-choose-if: levi_advisor or rosenfeld_advisor
-unavailable-subtitle: We do not have contacts among the dissident communists.
-on-arrival: wittorf_secret = 1; reformist_dissent += 5; left_dissent += 5
-
-Some among our leadership consider it unsavory to engage in cloak-and-dagger scheming. However, keeping this secret might be necessary to work with the KPD, and the information might become useful later.
+Eine außerordentliche ZK-Sitzung rügt das Verhalten in Hamburg, verhindert aber den offenen Bruch zwischen den Fraktionen.

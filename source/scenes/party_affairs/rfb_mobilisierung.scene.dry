@@ -1,0 +1,48 @@
+title: RFB-Mobilisierung
+new-page: true
+is-card: true
+tags: kpd_party_affairs
+view-if: rfb_mobilisierung_timer <= 0
+on-arrival: month_actions += 1; rfb_mobilisierung_timer = 4;
+card-image: img/rfb_mobilisierung.jpg
+subtitle: Der Rotfrontkämpferbund schützt Versammlungen und Arbeiterviertel.
+
+= RFB-Mobilisierung
+
+SA und Stahlhelm treten immer aggressiver auf. Wie soll der Rotfrontkämpferbund (RFB) reagieren?
+
+- @rekrutierung: Rekrutierung und Ausbildung verstärken
+- @strassenschutz: Antifaschistischer Straßenschutz gegen die SA
+- @einheitsschutz: Gemeinsamer Selbstschutz mit dem Reichsbanner
+- @nothing: Keine Mobilisierung
+- @easy_discard
+
+@rekrutierung
+choose-if: resources > 0 and rfb_banned == 0
+unavailable-subtitle: [? if rfb_banned > 0 : Der RFB ist verboten. ?][? if resources <= 0 : Nicht genügend Ressourcen. ?]
+subtitle: -1 Ressourcen, +35 Tsd. RFB-Stärke, +0.05 Militanz
+on-arrival: resources -= 1; rfb_strength += 35; rfb_militancy += 0.05
+
+Neue Ortsgruppen entstehen in den Arbeiterstädten; Uniformierte schützen unsere Kundgebungen und Zeitungsverkäufer.
+
+@strassenschutz
+choose-if: rfb_banned == 0
+unavailable-subtitle: Der RFB ist verboten.
+subtitle: -15 Tsd. SA-Stärke, +3 Arbeiter/Erwerbslose-KPD, +0.04 Militanz
+on-arrival: sa_strength -= 15; rfb_militancy += 0.04; workers_kpd += 3*(1 - dissent); unemployed_kpd += 3*(1 - dissent)
+
+Entschlossene RFB-Abteilungen vertreiben SA-Schlägertrupps aus den Arbeiterbezirken und sichern Streikposten.
+
+@einheitsschutz
+choose-if: spd_relation >= 35 and rfb_banned == 0
+unavailable-subtitle: [? if rfb_banned > 0 : Der RFB ist verboten. ?][? if spd_relation < 35 : SPD-Beziehung zu schlecht (mind. 35 nötig). ?]
+subtitle: +20 Tsd. RFB, +8 SPD-Beziehung, -25 Tsd. SA-Stärke, -5 Komintern
+on-arrival: rfb_strength += 20; spd_relation += 8; sa_strength -= 25; komintern_einfluss -= 5; versoehnler_strength += 5
+
+Zum ersten Mal patrouillieren RFB und Reichsbanner gemeinsam gegen faschistische Übergriffe – ein starkes Signal an die Reaktion.
+
+@nothing
+
+Der RFB bleibt in Bereitschaft, ohne neue Aktionen zu starten.
+
+- @return: Weiter...

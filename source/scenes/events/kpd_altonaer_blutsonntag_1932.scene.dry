@@ -1,0 +1,35 @@
+title: Altonaer Blutsonntag
+subtitle: Bewaffneter SA-Aufmarsch durch das rote Arbeiterviertel
+new-page: true
+tags: kpd_event
+view-if: year = 1932 and month = 7
+max-visits: 1
+face-image: img/blutmai.jpg
+
+= Altonaer Blutsonntag
+
+Im Juli 1932 genehmigen Behörden einen provokativen SA-Aufmarsch mitten durch das „rote“ Arbeiterviertel von Altona. Es kommt zu Schießereien; 18 Menschen sterben, darunter überwiegend Anwohner und Arbeiter. Papen nutzt die Toten als Vorwand für seinen Schlag gegen Preußen.
+
+Wie reagiert die KPD in Hamburg und im Reich?
+
+- @altona_trauer_protest: Gewaltige Protestdemonstrationen gegen SA-Provokationen und Polizeigewalt!
+- @altona_gegenwehr: Proletarischen Selbstschutz in allen Arbeitervierteln in Alarmbereitschaft versetzen.
+- @altona_appell: Gemeinsame Trauerkundgebung mit dem Hamburger Reichsbanner organisieren.
+
+@altona_trauer_protest
+subtitle: +6 Streikbereitschaft, +5 Arbeiter-KPD, -10 Tsd. SA-Stärke
+on-arrival: streikbereitschaft += 6; workers_kpd += 5; sa_strength -= 10
+
+Hunderttausende erweisen den Ermordeten die letzte Ehre und fordern das Verbot der SA.
+
+@altona_gegenwehr
+subtitle: +25 Tsd. RFB-Stärke, +0.06 Militanz
+on-arrival: rfb_strength += 25; rfb_militancy += 0.06
+
+Die Arbeiterviertel werden konsequent gegen weitere SA-Aufmärsche abgeriegelt.
+
+@altona_appell
+subtitle: +8 SPD-Beziehung, +6 RGO/ADGB, -5 Komintern-Einfluss
+on-arrival: spd_relation += 8; rgo_adgb_verhaeltnis += 6; komintern_einfluss -= 5
+
+An der Seite des Reichsbanners demonstrieren Kommunisten gemeinsam gegen den braunen Mordterror.

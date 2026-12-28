@@ -1,33 +1,48 @@
-title: Hitler takes power.
-subtitle: The beginning of the end.
+title: Hitler ergreift die Macht
+subtitle: Der Kampf um alles oder nichts
 view-if: chancellor == "Hitler" or president == "Hitler" or chancellor_party == "NSDAP"
-on-arrival: spd_in_government = 0
-tags: event
+on-arrival: spd_in_government = 0; kpd_in_government = 0
+tags: kpd_event
 new-page: true
 
-[? if hitler_deported and president != "Hitler" and chancellor != "Hitler": The first act that Chancellor [+ chancellor +] takes upon assuming office is bringing Adolf Hitler back to Germany, and giving him citizenship and an official cabinet position. ?]
+[? if hitler_deported and president != "Hitler" and chancellor != "Hitler": Als ersten Akt holt Reichskanzler [+ chancellor +] Adolf Hitler nach Deutschland zurück. ?]
 
-Hitler has promised a campaign of revenge against the socialists, and the Nazis have already spilled much blood on the streets. In his published manifesto, he promises a campaign of unspeakable horror against our Jews, and endless wars of violent expansion that will ruin all of Europe.
+Hitler und die NSDAP stehen an den Schalthebeln der Staatsmacht. Der Terror gegen Kommunisten, Sozialdemokraten und Gewerkschafter beginnt unmittelbar. Was setzt die KPD dem entgegen?
 
-What are we to do now?
+- @kpd_generalstreik: Landesweiten Generalstreik ausrufen!
+- @kpd_aufstand: Bewaffneter Aufstand des RFB für die Räterepublik!
+- @fight: Auf der Straße kämpfen (Bürgerkrieg).
+- @give_up: Die Partei geht in die Illegalität – der Widerstand wird zerschlagen.
 
-- @fight: We will fight on the streets to prevent Hitler from taking power.
-- @give_up: We will vote against the nazis in the Reichstag.
+@kpd_generalstreik
+choose-if: streikbereitschaft >= 70
+unavailable-subtitle: Streikbereitschaft zu niedrig (mind. 70% benötigt).
+on-arrival: generalstreik_sieg = 1
+go-to: game_over
 
+Trotz des faschistischen Machtantritts legen Millionen Arbeiterinnen und Arbeiter die Arbeit nieder. Der Generalstreik legt Verkehr, Energie und Industrie lahm – Hitlers Kabinett stürzt binnen Tagen.
+
+@kpd_aufstand
+choose-if: rfb_strength >= 260
+unavailable-subtitle: RFB zu schwach (mind. 260 Tsd. benötigt).
+on-arrival: in_raeterepublik = 1; raeterepublik_sieg = 1; kpd_position = "Räterepublik"
+go-to: game_over
+
+Der Rotfrontkämpferbund tritt zum bewaffneten Gegenstoß an und besetzt gemeinsam mit den Betriebsräten die Zentren der Republik. Die faschistische Machtergreifung scheitert im Feuer der Revolution.
 
 @fight
 
-Do we realize that this means civil war, against the full force of the state?
+Uns ist bewusst, dass dies den offenen Bürgerkrieg gegen Staatsapparat und SA bedeutet.
 
-- @civil_war: Yes.
-- @give_up: We are not ready for war. Instead, we will vote against the nazis in the Reichstag.
+- @kpd_buergerkrieg: Ja – zu den Waffen!
+- @give_up: Wir sind nicht stark genug.
+
+@kpd_buergerkrieg
+go-to: kpd_buergerkrieg
 
 @give_up
+on-arrival: kpd_verboten = 1
 
-Speeches are made. Votes are held. Bullets fly in the streets. Some socialists are killed or jailed. Others flee the country. What can votes even do at this juncture?
+Der Reichstag brennt. Mit Notverordnungen wird die KPD verboten, Tausende Genossinnen und Genossen werden verhaftet oder in den Untergrund getrieben. Der Faschismus hat gesiegt.
 
-The Reichstag is burned, ostensibly by a foreign communist. In the wake, the Nazis pass decrees giving them unlimited power. They, combined with the DNVP, will win a majority at the next elections.
-
-Germany is lost.
-
-- @game_over: Game over.
+- @game_over: Spielende.

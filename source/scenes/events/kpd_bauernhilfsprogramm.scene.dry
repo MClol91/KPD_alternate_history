@@ -1,0 +1,37 @@
+title: Das Bauernhilfsprogramm
+subtitle: Kampf um das Land gegen die NSDAP
+new-page: true
+tags: kpd_event
+view-if: year = 1931 and month = 5
+max-visits: 1
+face-image: img/betriebszellen.jpg
+
+= Das Bauernhilfsprogramm
+
+Die NSDAP gewinnt auf dem Land rasant an Boden. Mit dem Fall des ehemaligen Reichswehroffiziers Richard Scheringer, der zur KPD übergetreten ist, eröffnet sich die Chance, verschuldete Kleinbauern und Landarbeiter direkt anzusprechen.
+
+Wie geht die Partei vor?
+
+- @bauernprogramm_gross: Großoffensive mit dem Bauernhilfsprogramm: Schuldenerlass und Junker-Enteignung!
+- @landarbeiter_fokus: Fokus auf klassische Landarbeiterstreiks und Gutshöfe.
+- @ablehnen: Keine Kompromisse mit bäuerlichem Eigentum.
+
+@bauernprogramm_gross
+choose-if: resources >= 1
+unavailable-subtitle: Nicht genügend Ressourcen.
+subtitle: -1 Ressourcen, +7 Landbevölkerung-KPD, -5 Landbevölkerung-NSDAP
+on-arrival: resources -= 1; rural_kpd += 7; rural_nsdap -= 5; new_middle_kpd += 2
+
+Bauernkomitees protestieren gemeinsam mit Kommunisten gegen Zwangsversteigerungen – der NSDAP-Vormarsch auf dem Land wird spürbar gebremst.
+
+@landarbeiter_fokus
+subtitle: +5 Streikbereitschaft, +4 Landbevölkerung-KPD
+on-arrival: streikbereitschaft += 5; rural_kpd += 4
+
+Auf zahlreichen Gütern in Brandenburg und Mecklenburg legen Landarbeiter für bessere Löhne die Arbeit nieder.
+
+@ablehnen
+subtitle: +4 Linksopposition, -3 Landbevölkerung-KPD
+on-arrival: linksopposition_strength += 4; rural_kpd -= 3
+
+Die KPD bleibt auf dem Land weitgehend isoliert.

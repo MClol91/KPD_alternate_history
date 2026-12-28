@@ -1,0 +1,37 @@
+title: Bauern- & Landarbeiter-Agitation
+new-page: true
+is-card: true
+tags: kpd_party_affairs
+view-if: landagitation_timer <= 0
+on-arrival: month_actions += 1; landagitation_timer = 5;
+card-image: img/betriebszellen.jpg
+subtitle: Kampf um Kleinbauern und Landarbeiter gegen Junker und NSDAP.
+
+= Bauern- & Landarbeiter-Agitation
+
+Auf dem Land treiben Agrarkrise und Verschuldung viele Kleinbauern in die Arme der NSDAP. Gleichzeitig schuften Landarbeiter unter elenden Bedingungen auf den Gütern der Junker.
+
+- @bauernhilfe: Bauernhilfsprogramm gegen Zwangsversteigerungen propagieren
+- @landarbeiterstreik: Landarbeiterstreiks und Deputatkämpfe auf Großgütern organisieren
+- @nothing: Keine Landkampagne
+- @easy_discard
+
+@bauernhilfe
+choose-if: resources > 0
+unavailable-subtitle: Nicht genügend Ressourcen.
+subtitle: -1 Ressourcen, +5 Landbevölkerung-KPD, -3 Landbevölkerung-NSDAP
+on-arrival: resources -= 1; rural_kpd += 5*(1 - dissent); rural_nsdap -= 3
+
+Mit Forderungen nach Schuldenerlass, Bodenreform und Enteignung der Großagrarier gewinnen wir Gehör in den Dörfern.
+
+@landarbeiterstreik
+subtitle: +5 Streikbereitschaft, +3 Landbevölkerung-KPD, +2 Arbeiter-KPD
+on-arrival: streikbereitschaft += 5; rural_kpd += 3*(1 - dissent); workers_kpd += 2*(1 - dissent)
+
+Auch auf den ostelbischen Gütern regt sich organisierter Widerstand gegen Lohnraub und Gutsherrschaft.
+
+@nothing
+
+Unsere Kräfte bleiben vorerst auf die Industriestädte konzentriert.
+
+- @return: Weiter...

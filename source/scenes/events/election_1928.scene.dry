@@ -1,27 +1,25 @@
-title: Reichstag Elections
+title: Reichstagswahlen
 new-page: true
-tags: event
+tags: kpd_event
 priority: -1
 view-if: (year = next_election_year and month >= next_election_month) or (year > next_election_year)
 on-departure: month_actions += 1; in_election = 0; next_election_year = next_election_year + 4; n_elections += 1; next_election_time = time + 48; papen_chancellor_timer = 4; hindenburg_dismissal_timer = 6;
 set-jump: post_election_1928
-face-image: img/Rothe_Wahlen_1903.jpg
-
-# TODO: should there be an image?
+face-image: img/reichstag_2.jpg
 
 # the low priority means that this event is only seen after all other events are resolved for the month.
 
-= Elections, [+ month : month +] [+ year +]
+= Reichstagswahlen, [+ month : month +] [+ year +]
 
-The Reichstag elections are to be held now.
+Die Reichstagswahlen finden statt.
 
-- @election_algorithm: May we do our best...
+- @election_algorithm: Ergebnisse auszählen...
 - @cancel_elections
 
 @cancel_elections
-title: We cannot hold the elections now. Cancel the elections.
-subtitle: This is an anti-democratic move that may backfire.
-view-if: in_emergency_government == 1 and president == "Braun" and not presidential_powers
+title: Die Wahlen jetzt absagen.
+subtitle: Ein autoritärer Schritt, der nach hinten losgehen kann.
+view-if: in_emergency_government == 1 and kpd_in_government == 1 and not presidential_powers
 
 Since we are currently ruling as part of an emergency government, we may use quasi-constitutional trickery to significantly delay these elections, and continue governing via Article 48. This is likely to be extremely unpopular both with our base and with the other parties. However, this may be necessary to prevent the extremists from gaining power.
 
@@ -287,21 +285,21 @@ if (window && d3) {
     d3.select("#reichstag").datum(data).call(parliament);
 }
 !}
-go-to: coalition_menu
+go-to: kpd_coalition_menu
 
-= Election results
+= Wahlergebnis
 
 {!<svg id="reichstag" style="width: 500px; height: 250px;"> </svg>!}
 
 {!<table>!} 
-{!<tr><td>Party</td><td>Vote share</td><td>% Change</td></tr>!}
-{!<tr><td><div class="box" style='background-color:#E3000F; outline: 2px; outline-style: solid;'> </div> !} **SPD:** {!</td><td>!} **[+ spd_r +]%** {!</td><td>!} **[+ str_change_spd +]** {!</td></tr>!}
+{!<tr><td>Partei</td><td>Stimmenanteil</td><td>Veränderung</td></tr>!}
+{!<tr><td><div class="box" style='background-color:#8B0000; outline: 2px; outline-style: solid;'> </div> !} **KPD:** {!</td><td>!} **[+ kpd_r +]%** {!</td><td>!} **[+ str_change_kpd +]** {!</td></tr>!}
+
+{!<tr><td><div class="box" style='background-color:#E3000F'> </div> !}SPD: {!</td><td>!} [+ spd_r +]% {!</td><td>!} [+ str_change_spd +] {!</td></tr>!}
 
 [? if sapd_formed : {!<tr><td><div class="box" style='background-color:#C40000'> </div> !}SAPD: {!</td><td>!} [+ sapd_r +]% {!</td><td>!} [+ str_change_sapd +] {!</td></tr>!} ?]
 
 [? if srpd_formed : {!<tr><td><div class="box" style='background-color:#F4A460'> </div> !}SRPD: {!</td><td>!} [+ srpd_r +]% {!</td><td>!} [+ str_change_srpd +] {!</td></tr>!} ?]
-
-{!<tr><td><div class="box" style='background-color:#8B0000'> </div> !}KPD: {!</td><td>!} [+ kpd_r +]% {!</td><td>!} [+ str_change_kpd +] {!</td></tr>!}
 
 {!<tr><td><div class="box" style='background-color:#DCCA4A'> </div> !} [+ ddp_name +]: {!</td><td>!} [+ ddp_r +]% {!</td><td>!} [+ str_change_ddp +] {!</td></tr>!}
 
@@ -311,28 +309,90 @@ go-to: coalition_menu
 
 {!<tr><td><div class="box" style='background-color:#D5AC27'> </div> !} DVP: {!</td><td>!} [+ dvp_r +]% {!</td><td>!} [+ str_change_dvp +] {!</td></tr>!}
  
-{!<tr><td><div class="box" style='background-color:#a0a0a0'> </div> !} Others: {!</td><td>!} [+ other_r +] % {!</td><td>!} [+ str_change_other +] {!</td></tr>!}
+{!<tr><td><div class="box" style='background-color:#a0a0a0'> </div> !} Sonstige: {!</td><td>!} [+ other_r +]% {!</td><td>!} [+ str_change_other +] {!</td></tr>!}
 
 {!<tr><td><div class="box" style='background-color:#3f7bc1'> </div> !} DNVP: {!</td><td>!} [+ dnvp_r +]% {!</td><td>!} [+ str_change_dnvp +] {!</td></tr>!}
 
 {!<tr><td><div class="box" style='background-color:#954B00'> </div> !} NSDAP: {!</td><td>!} [+ nsdap_r +]% {!</td><td>!} [+ str_change_nsdap +] {!</td></tr>!}
 {!</table>!}
 
-**Potential coalitions:**
+**Mögliche Mehrheiten:**
 
-Weimar Coalition (SPD + Z + [+ ddp_name +]): [+ weimar_coalition +]%
+Arbeiter-Einheitsfront (KPD + SPD): [+ left_coalition +]%
 
-Grand Coalition (SPD + Z + BVP + [+ ddp_name +] + DVP): [+ grand_coalition +]%
+Große Koalition (SPD + Z + BVP + [+ ddp_name +] + DVP): [+ grand_coalition +]%
 
-Bourgeois Coalition (Z + BVP + [+ ddp_name +] + DVP + Others): [+ bourgeois_coalition +]%
+Rechtskoalition (Z + BVP + DVP + DNVP + Sonstige): [+ right_coalition +]%
 
-Right-wing Coalition (Z + BVP + DVP + Others + DNVP): [+ right_coalition +]%
+Faschistisch-reaktionärer Block (NSDAP + DNVP): [+ far_right_coalition +]%
 
-[? if nazi_urgency <= 1 and nsdap_r >= 15 : The rapid rise in NSDAP votes is extremely worrying. Many had believed that the party was moribund; now, some of us consider it to be the greatest threat to democracy in Germany. ?]
+[? if nazi_urgency <= 1 and nsdap_r >= 15 : Der rasante Aufstieg der NSDAP ist alarmierend. Die faschistische Gefahr wächst in Stadt und Land. ?]
 
-[? if anti_democratic_coalition >= 50 : Together, the anti-democratic KPD, DNVP, and NSDAP have a majority in the Reichstag. A stable governing majority will be almost impossible. ?]
+@kpd_coalition_menu
 
-There are some potential coalition arrangements.
+- @kpd_alleinmehrheit
+- @kpd_einheitsfront_angebot
+- @kpd_opposition_hart
+- @kpd_opposition_basisdruck
+
+@kpd_alleinmehrheit
+title: Die KPD gewinnt die absolute Mehrheit im Reichstag!
+subtitle: KPD ([+ kpd_r +]%) übernimmt allein die Regierung.
+view-if: kpd_r >= 50
+on-arrival: kpd_in_government = 1; in_einheitsfront = 1; chancellor = "Thälmann"; chancellor_party = "KPD"; kpd_position = "Einheitsfront-Regierung"; spd_in_government = 0;
+
+Die KPD hat eine historische Mehrheit errungen! Ernst Thälmann wird zum Reichskanzler ernannt, um die Arbeiterregierung durchzusetzen.
+
+@kpd_einheitsfront_angebot
+title: Der SPD eine Arbeiter-Einheitsfront-Regierung (KPD + SPD) anbieten.
+subtitle: KPD + SPD ([+ left_coalition +]%)
+view-if: left_coalition >= 50 and kpd_r < 50
+choose-if: spd_relation >= 45
+unavailable-subtitle: SPD-Beziehung zu niedrig (mind. 45 benötigt, aktuell [+ spd_relation +]).
+on-arrival: kpd_in_government = 1; in_einheitsfront = 1; spd_in_government = 1; chancellor = "Thälmann"; chancellor_party = "KPD"; kpd_position = "Einheitsfront-Regierung";
+
+Auf Druck der Betriebe und nach intensiven Verhandlungen bilden KPD und SPD eine gemeinsame Arbeiter-Einheitsfront-Regierung unter Kanzler Ernst Thälmann.
+
+@kpd_opposition_hart
+title: In kompromissloser Opposition bleiben – die bürgerlichen Parteien und die SPD bilden die Regierung.
+subtitle: Die KPD lehnt jede Beteiligung an einer bürgerlichen Koalition ab (+3 Streikbereitschaft, +2 Arbeiter-KPD).
+on-arrival: {!
+Q.kpd_in_government = 0;
+Q.in_einheitsfront = 0;
+Q.kpd_position = "Opposition";
+Q.streikbereitschaft += 3;
+Q.workers_kpd += 2;
+if (Q.far_right_coalition >= 50) {
+    Q.chancellor = "Hitler";
+    Q.chancellor_party = "NSDAP";
+    Q.nsdap_in_government = 1;
+} else if (Q.grand_coalition >= 50) {
+    Q.chancellor = "Müller";
+    Q.chancellor_party = "SPD";
+    Q.spd_in_government = 1;
+    Q.in_grand_coalition = 1;
+} else if (Q.right_coalition >= 50) {
+    Q.chancellor = "Brüning";
+    Q.chancellor_party = "Z";
+    Q.z_in_government = 1;
+    Q.in_right_coalition = 1;
+} else {
+    Q.chancellor = "Brüning";
+    Q.chancellor_party = "Z";
+    Q.z_in_government = 1;
+    Q.minority_government = 1;
+}
+!}
+
+[? if chancellor == "Müller" : Die SPD unter Hermann Müller bildet eine Große Koalition mit Zentrum, DDP und DVP. Die KPD geht in scharfe Opposition und mobilisiert die Betriebe gegen die bürgerliche Regierungspolitik. ?][? if chancellor == "Brüning" : Heinrich Brüning (Zentrum) bildet eine bürgerlich-rechte Regierung. Die KPD bereitet außerparlamentarischen Widerstand vor. ?][? if chancellor == "Hitler" : Die Rechtsradikalen übernehmen die Regierung – die Stunde des antifaschistischen Widerstands hat geschlagen! ?]
+
+@kpd_opposition_basisdruck
+title: Aus der Opposition heraus Einheitsfront-Druck auf die SPD-Basis ausüben.
+subtitle: SPD bildet Große Koalition; KPD wirbt um sozialdemokratische Arbeiter (+5 SPD-Beziehung, +5 RGO/ADGB, +4 Versöhnler).
+view-if: grand_coalition >= 50 and left_coalition < 50
+on-arrival: chancellor = "Müller"; chancellor_party = "SPD"; spd_in_government = 1; in_grand_coalition = 1; kpd_in_government = 0; in_einheitsfront = 0; kpd_position = "Opposition"; spd_relation += 5; rgo_adgb_verhaeltnis += 5; versoehnler_strength += 4;
+
+Hermann Müller (SPD) führt eine Große Koalition mit den bürgerlichen Parteien. Unsere Genossen kritisieren den Koalitionskurs, halten aber die Tür für gemeinsame Aktionen mit der SPD-Basis offen.
 
 @coalition_menu
 

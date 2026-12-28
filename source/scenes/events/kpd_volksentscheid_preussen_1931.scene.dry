@@ -1,0 +1,35 @@
+title: Volksentscheid in Preußen 1931
+subtitle: Der „Rote Volksentscheid“ gegen die preußische SPD-Regierung?
+new-page: true
+tags: kpd_event
+view-if: year = 1931 and month = 8
+max-visits: 1
+face-image: img/einheitsfront.jpg
+
+= Volksentscheid in Preußen 1931
+
+Im August 1931 findet in Preußen ein von Stahlhelm, DNVP und NSDAP initiierter Volksentscheid zur Auflösung des Landtags und zum Sturz der Regierung Otto Braun (SPD) statt. Stalin und das EKKI drängen darauf, dass sich die KPD als „Roter Volksentscheid“ daran beteiligt!
+
+Ein schweres historisches Dilemma: Wie entscheidet die KPD?
+
+- @ablehnen_preussen: Nein! Niemals gemeinsam mit NSDAP und Stahlhelm abstimmen – Volksentscheid boykottieren!
+- @mitmachen_preussen: Dem Druck der Komintern folgen und für die Auflösung stimmen („Roter Volksentscheid“).
+- @eigene_forderung: Den Sturz durch außerparlamentarische Arbeiterforderungen ersetzen, statt mit Rechts zu stimmen.
+
+@ablehnen_preussen
+subtitle: +15 SPD-Beziehung, +10 RGO/ADGB, -15 Komintern-Einfluss, +12 Versöhnler
+on-arrival: spd_relation += 15; rgo_adgb_verhaeltnis += 10; komintern_einfluss -= 15; versoehnler_strength += 12; thaelmann_dissent += 12
+
+Die KPD verweigert die verhängnisvolle Stimmengemeinschaft mit den Nazis. Der Volksentscheid scheitert krachend, und zwischen KPD und SPD wächst neues Vertrauen.
+
+@mitmachen_preussen
+subtitle: +10 Komintern-Einfluss, -20 SPD-Beziehung, -10 RGO/ADGB, +10 Versöhnler/KPO-Dissent
+on-arrival: komintern_einfluss += 10; spd_relation -= 20; rgo_adgb_verhaeltnis -= 10; versoehnler_dissent += 10; kpo_dissent += 10
+
+Die KPD ruft zur Zustimmung auf. Der Volksentscheid scheitert zwar dennoch, aber das Bild von Kommunisten und Nazis auf derselben Seite vergiftet das Verhältnis zur SPD auf Jahre.
+
+@eigene_forderung
+subtitle: +6 Streikbereitschaft, +5 SPD-Beziehung, -5 Komintern-Einfluss
+on-arrival: streikbereitschaft += 6; spd_relation += 5; komintern_einfluss -= 5
+
+Die Partei ruft zu Protestversammlungen für soziale Rechte auf und hält Abstand zur rechten Kampagne.

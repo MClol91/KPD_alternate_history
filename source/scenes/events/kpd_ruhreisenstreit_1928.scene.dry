@@ -1,0 +1,35 @@
+title: Der Ruhreisenstreit
+subtitle: Aussperrung von 213.000 Metallarbeitern im Ruhrgebiet
+new-page: true
+tags: kpd_event
+view-if: year = 1928 and month = 11
+max-visits: 1
+face-image: img/betriebszellen.jpg
+
+= Der Ruhreisenstreit
+
+Im November 1928 sperren die Stahlbarone im Ruhrgebiet über 200.000 Eisen- und Metallarbeiter aus, um einen staatlichen Schiedsspruch für höhere Löhne zu sabotieren. Der Arbeitskampf wird zur Machtprobe zwischen Kapital und Arbeiterschaft.
+
+Wie greift die KPD in den Ruhreisenstreit ein?
+
+- @rgo_fuehrung_ruhr: Eigenständige RGO-Streikkomitees bilden und gegen ADGB-Kompromisse kämpfen.
+- @einheitsfront_ruhr: Gemeinsame Solidaritätskassen und Streikposten mit ADGB und SPD-Kollegen!
+- @reichstag_hilfe: Im Reichstag staatliche Lebensmittelhilfe für alle Ausgesperrten durchsetzen.
+
+@rgo_fuehrung_ruhr
+subtitle: +6 Streikbereitschaft, -6 RGO/ADGB, +5 Arbeiter-KPD, +5 Thälmann-Linie
+on-arrival: streikbereitschaft += 6; rgo_adgb_verhaeltnis -= 6; workers_kpd += 5; thaelmann_strength += 5
+
+Unsere Genossen stehen in vorderster Reihe an den Werkstoren von Krupp und Thyssen, geraten aber in Konflikt mit der Gewerkschaftsleitung.
+
+@einheitsfront_ruhr
+subtitle: +8 Streikbereitschaft, +10 RGO/ADGB, +6 SPD-Beziehung, +5 KPO
+on-arrival: streikbereitschaft += 8; rgo_adgb_verhaeltnis += 10; spd_relation += 6; kpo_strength += 5; komintern_einfluss -= 5
+
+An der Ruhr halten KPD- und ADGB-Metaller wochenlang geschlossen stand und zwingen die Unternehmer an den Verhandlungstisch.
+
+@reichstag_hilfe
+subtitle: +4 Arbeiter-KPD, +3 Erwerbslose-KPD
+on-arrival: workers_kpd += 4; unemployed_kpd += 3
+
+Die KPD-Anträge auf Nothilfe für die Familien der Ausgesperrten finden großen Widerhall im Revier.

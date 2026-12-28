@@ -1,0 +1,39 @@
+title: Putsch der Reaktion!
+subtitle: Reichswehr, Stahlhelm und SA versuchen den Sturz der Arbeiterregierung
+new-page: true
+tags: kpd_event
+view-if: coup_progress >= 8 and (kpd_in_government = 1 or in_einheitsfront = 1)
+max-visits: 1
+face-image: img/blutmai.jpg
+
+= Putsch der Reaktion!
+
+Die Enteignungen und Reformen der Arbeiterregierung haben Großindustrie, Junker und rechte Militärs zum äußersten Schritt getrieben: Teile der Reichswehr, Stahlhelm und SA versuchen in Berlin den bewaffneten Staatsstreich!
+
+Kann die Arbeiterbewegung den Putsch niederschlagen?
+
+- @putsch_generalstreik: Generalstreik & RFB-Gegenschlag!
+- @putsch_polizei: Verteidigung mit loyaler Polizei und Arbeitermilizen!
+- @putsch_niederlage: Die Putschisten überwältigen die Regierung.
+
+@putsch_generalstreik
+choose-if: streikbereitschaft >= 60 or rfb_strength >= 220
+unavailable-subtitle: Weder Streikbereitschaft (>= 60%) noch RFB (>= 220 Tsd.) sind stark genug.
+on-arrival: einheitsfront_sieg = 1
+go-to: game_over
+
+Wie beim Kapp-Putsch 1920 legen Millionen Arbeiter sofort die Arbeit nieder, während der RFB die strategischen Punkte sichert. Der Putsch bricht zusammen – die Arbeiterregierung sitzt fester im Sattel als je zuvor!
+
+@putsch_polizei
+choose-if: prussian_police_loyalty >= 0.6
+unavailable-subtitle: Polizei ist nicht loyal genug (mind. 0.6 benötigt).
+on-arrival: einheitsfront_sieg = 1
+go-to: game_over
+
+Die reformierte Schutzpolizei verhaftet die Putschistenführer noch in der ersten Nacht. Die Republik der Werktätigen ist gerettet!
+
+@putsch_niederlage
+on-arrival: kpd_verboten = 1; kpd_in_government = 0; in_einheitsfront = 0
+go-to: game_over
+
+Die militärische Übermacht der Reaktion zerschlägt die Regierung und verbietet die Arbeiterparteien.

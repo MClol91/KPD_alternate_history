@@ -1,0 +1,35 @@
+title: Die Boxheimer Dokumente
+subtitle: Enthüllte Terror- und Putschpläne der NSDAP
+new-page: true
+tags: kpd_event
+view-if: year = 1931 and month = 11
+max-visits: 1
+face-image: img/einheitsfront.jpg
+
+= Die Boxheimer Dokumente
+
+Geheime Umsturzpläne der hessischen NSDAP – die „Boxheimer Dokumente“ – werden öffentlich. Sie sehen Standgerichte, Erschießungen und Zwangsarbeit gegen jede Opposition vor. Die Justiz spielt den Fund jedoch herunter.
+
+Wie reagiert die KPD auf diese akute Putschdrohung?
+
+- @einheitsfront_boxheim: Sofortige Bewaffnung des Selbstschutzes und Einheitsfront-Appell an Reichsbanner & SPD!
+- @massenstreik_boxheim: Warnstreiks in den Großbetrieben gegen den faschistischen Terror auslösen.
+- @presse_enthuellung: Sonderdrucke der Roten Fahne mit den Dokumenten verteilen.
+
+@einheitsfront_boxheim
+subtitle: +10 SPD-Beziehung, +25 Tsd. RFB-Stärke, +6 Streikbereitschaft
+on-arrival: spd_relation += 10; rfb_strength += 25; streikbereitschaft += 6; sa_strength -= 10
+
+Angesichts der offenen Mordlisten schließen sich Arbeiterwehren vielerorts enger zusammen.
+
+@massenstreik_boxheim
+subtitle: +10 Streikbereitschaft, +5 Arbeiter-KPD
+on-arrival: streikbereitschaft += 10; workers_kpd += 5
+
+Kurze Warnstreiks zeigen den Putschisten, dass die Betriebe kampfbereit sind.
+
+@presse_enthuellung
+subtitle: +4 Arbeiter-KPD, +3 Neuer Mittelstand-KPD, -4 NSDAP
+on-arrival: workers_kpd += 4; new_middle_kpd += 3; new_middle_nsdap -= 2; workers_nsdap -= 2
+
+Die Enthüllungen schrecken viele bürgerliche Mitläufer von der NSDAP ab.

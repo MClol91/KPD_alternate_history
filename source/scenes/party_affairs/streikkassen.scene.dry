@@ -1,0 +1,46 @@
+title: Streikkassen & Erwerbslose
+new-page: true
+is-card: true
+tags: kpd_party_affairs
+view-if: streikkassen_timer <= 0
+on-arrival: month_actions += 1; streikkassen_timer = 4;
+card-image: img/streikkassen.jpg
+subtitle: Materielle Basis für Arbeitskämpfe und Solidarität mit Arbeitslosen.
+
+= Streikkassen & Erwerbslosenausschüsse
+
+Ohne gefüllte Streikkassen verhungert jeder Arbeitskampf nach wenigen Tagen. Gleichzeitig wächst die Zahl der Erwerbslosen in den Stempelstellen.
+
+- @streikkasse: Streikkassen für kommende Arbeitskämpfe füllen
+- @erwerbslose: Erwerbslosenausschüsse und Rote Hilfe stärken
+- @beitraege: Beiträge, Rote-Hilfe-Marken und Basar organisieren
+- @nothing: Keine Sonderaktion
+- @easy_discard
+
+@streikkasse
+choose-if: resources > 0
+unavailable-subtitle: Nicht genügend Ressourcen.
+subtitle: -1 Ressourcen, +10 Streikbereitschaft, +4 Arbeiter-KPD
+on-arrival: resources -= 1; streikbereitschaft += 10; workers_kpd += 4*(1 - dissent)
+
+Mit gefüllten Unterstützungskassen wächst der Mut der Belegschaften, Lohnkürzungen mit Streik zu beantworten.
+
+@erwerbslose
+choose-if: resources > 0
+unavailable-subtitle: Nicht genügend Ressourcen.
+subtitle: -1 Ressourcen, +6 Erwerbslose-KPD, +5 Streikbereitschaft
+on-arrival: resources -= 1; unemployed_kpd += 6*(1 - dissent); streikbereitschaft += 5
+
+Vor den Arbeitsämtern organisieren unsere Genossen Protestmärsche gegen Leistungskürzungen und verhindern Streikbruch.
+
+@beitraege
+subtitle: +2 Ressourcen, leichte Unruhe in den Fraktionen (+3 Dissent)
+on-arrival: resources += 2; thaelmann_dissent += 3; versoehnler_dissent += 3
+
+Durch Sonderbeiträge und Sammlungen in den Betrieben füllen wir die Parteikasse auf.
+
+@nothing
+
+Wir sparen unsere Mittel für später auf.
+
+- @return: Weiter...

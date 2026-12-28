@@ -1,0 +1,32 @@
+title: Wilhelm Pieck
+is-pinned-card: true
+tags: advisor
+card-image: img/portraits/PieckWilhelm.jpg
+view-if: pieck_advisor = 1
+new-page: true
+
+= Wilhelm Pieck
+
+Wilhelm Pieck ist der erfahrene Organisator des zentralen Parteiapparats, verantwortlich für Finanzen, Rote Hilfe und den Aufbau straffer Betriebszellen.
+
+- @apparat_straffen
+- @rote_hilfe_finanzen
+- @root: Zurück zum Hauptmenü
+
+@apparat_straffen
+title: Zellenapparat straffen
+subtitle: Senkt Dissent (-8) und stärkt ZK-Kontrolle.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : Nächste Berateraktion in [+ advisor_action_timer +] Monaten. ?]
+on-arrival: advisor_action_timer = 5; thaelmann_dissent -= 8; versoehnler_dissent -= 4; workers_kpd += 3
+
+Die Umstellung auf schlagkräftige Betriebszellen schreitet in den Industriebezirken zügig voran.
+
+@rote_hilfe_finanzen
+title: Rote Hilfe & Parteifinanzen
+subtitle: +2 Ressourcen, +10 Tsd. RFB-Stärke.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : Nächste Berateraktion in [+ advisor_action_timer +] Monaten. ?]
+on-arrival: advisor_action_timer = 5; resources += 2; rfb_strength += 10
+
+Rechtshilfe und Unterstützung für verfolgte Genossen stärken das Vertrauen in die Organisation.

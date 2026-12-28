@@ -1,0 +1,35 @@
+title: Reichspräsidentenwahl 1932
+subtitle: Hindenburg, Hitler und Thälmann im Kampf um das höchste Staatsamt
+new-page: true
+tags: kpd_event
+view-if: year = 1932 and month = 3
+max-visits: 1
+face-image: img/portraits/ThaelmannErnst.jpg
+
+= Reichspräsidentenwahl 1932
+
+Im März 1932 läuft die Amtszeit Paul von Hindenburgs ab. Während die bürgerlichen Parteien und die SPD-Führung Hindenburg als „kleineres Übel“ gegen Adolf Hitler unterstützen, stellt die KPD ihren Vorsitzenden Ernst Thälmann als Arbeiterkandidaten auf.
+
+Wie führt die KPD diesen Wahlkampf?
+
+- @thaelmann_offensive: „Wer Hindenburg wählt, wählt Hitler!“ – volle Wahlkampfoffensive für Ernst Thälmann.
+- @linkes_buendnis_1932: Antifaschistisches Gesprächsangebot an linke Demokraten und die SPD-Basis.
+- @generalstreik_mobilisierung: Den Wahlkampf zur Vorbereitung des antifaschistischen Generalstreiks nutzen.
+
+@thaelmann_offensive
+subtitle: +6 Arbeiter-KPD, +5 Erwerbslose-KPD, +8 Komintern-Einfluss, -8 SPD-Beziehung
+on-arrival: workers_kpd += 6; unemployed_kpd += 5; komintern_einfluss += 8; spd_relation -= 8; thaelmann_strength += 6
+
+Thälmann erhält knapp fünf Millionen Stimmen und verweist auf die historische Warnung vor Hindenburg und Hitler.
+
+@linkes_buendnis_1932
+subtitle: +8 SPD-Beziehung, +5 Neuer Mittelstand-KPD, -8 Komintern-Einfluss
+on-arrival: spd_relation += 8; new_middle_kpd += 5; komintern_einfluss -= 8; versoehnler_strength += 6
+
+Auch viele enttäuschte Sozialdemokraten und Intellektuelle wie Carl von Ossietzky unterstützen Thälmanns Kandidatur als Signal gegen rechts.
+
+@generalstreik_mobilisierung
+subtitle: +10 Streikbereitschaft, +25 Tsd. RFB-Stärke, +4 Arbeiter-KPD
+on-arrival: streikbereitschaft += 10; rfb_strength += 25; workers_kpd += 4
+
+Die Betriebszellen nutzen jede Wahlversammlung, um die Belegschaften auf den außerparlamentarischen Abwehrkampf einzustimmen.

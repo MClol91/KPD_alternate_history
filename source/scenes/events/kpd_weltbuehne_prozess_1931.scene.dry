@@ -1,0 +1,35 @@
+title: Der Weltbühne-Prozess
+subtitle: Landesverratsprozess gegen Carl von Ossietzky
+new-page: true
+tags: kpd_event
+view-if: year = 1931 and month = 11
+max-visits: 1
+face-image: img/portraits/OssietzkyCarl.jpg
+
+= Der Weltbühne-Prozess
+
+Das Reichsgericht in Leipzig verurteilt den Publizisten Carl von Ossietzky wegen der Enthüllung geheimer Reichswehr-Aufrüstung zu 18 Monaten Gefängnis wegen „Landesverrats“.
+
+Wie reagiert die KPD auf dieses Skandalurteil?
+
+- @solidaritaet_ossietzky: Große Solidaritätskampagne von Roter Hilfe und KPD-Presse für Ossietzky!
+- @reichstag_justiz: Im Reichstag das Verbot der geheimen Rüstung und Freilassung fordern.
+- @zurueckhaltend_weltbuehne: Auf die eigene Parteiarbeit konzentrieren.
+
+@solidaritaet_ossietzky
+subtitle: +5 Neuer Mittelstand-KPD, +5 SPD-Beziehung, -0.05 Reichswehr-Loyalität
+on-arrival: new_middle_kpd += 5; spd_relation += 5; reichswehr_loyalty -= 0.05; workers_kpd += 2
+
+Die KPD gewinnt hohes Ansehen bei linken Intellektuellen, Künstlern und Demokraten.
+
+@reichstag_justiz
+subtitle: +3 Arbeiter-KPD, +3 Pazifismus
+on-arrival: workers_kpd += 3; pacifism += 3
+
+Die Anklage gegen die Klassenjustiz findet breite Zustimmung.
+
+@zurueckhaltend_weltbuehne
+subtitle: +2 Thälmann-Linie
+on-arrival: thaelmann_strength += 2
+
+Der Prozess bleibt ein Thema der bürgerlich-linken Presse.

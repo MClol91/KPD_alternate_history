@@ -1,0 +1,36 @@
+title: Deutsche Bankenkrise 1931
+subtitle: Zusammenbruch der Danat-Bank verschärft die Krise
+new-page: true
+tags: kpd_event
+view-if: year = 1931 and month = 7
+max-visits: 1
+on-arrival: unemployed += 4; economic_growth -= 2; workers_kpd += 4; unemployed_kpd += 5;
+face-image: img/bankrun.jpg
+
+= Deutsche Bankenkrise 1931
+
+Im Juli 1931 bricht die Darmstädter und Nationalbank (Danat-Bank) zusammen. Vor den Schaltern bilden sich lange Schlangen, Bankfeiertage werden verhängt, und weitere Fabriken müssen schließen. Die Erwerbslosigkeit steigt sprunghaft an.
+
+Welche Forderung stellt die KPD ins Zentrum?
+
+- @banken_verstaatlichen: Sofortige Enteignung und Verstaatlichung aller Großbanken fordern!
+- @mieter_erwerbslose: Erwerbslosen- und Mieterkomitees gegen Zwangsräumungen aufbauen.
+- @adgb_krisenprogramm: Mit dem ADGB ein gemeinsames Arbeitsbeschaffungs- und Krisenprogramm beraten.
+
+@banken_verstaatlichen
+subtitle: +6 Streikbereitschaft, +5 Arbeiter-KPD, +4 Sozialismus
+on-arrival: streikbereitschaft += 6; workers_kpd += 5; socialism += 4
+
+„Schluss mit der Rettung der Bankiers auf Kosten der Arbeiter!“ – unsere Losung trifft den Nerv der Bevölkerung.
+
+@mieter_erwerbslose
+subtitle: +6 Erwerbslose-KPD, +4 Streikbereitschaft, +15 Tsd. RFB-Stärke
+on-arrival: unemployed_kpd += 6; streikbereitschaft += 4; rfb_strength += 15
+
+In den Arbeitervierteln verhindern solidarische Mieterkomitees zahlreiche Zwangsräumungen.
+
+@adgb_krisenprogramm
+subtitle: +8 SPD-Beziehung, +10 RGO/ADGB, +5 Streikbereitschaft, -6 Komintern-Einfluss
+on-arrival: spd_relation += 8; rgo_adgb_verhaeltnis += 10; streikbereitschaft += 5; komintern_einfluss -= 6; kpo_strength += 4
+
+Gewerkschafter und Kommunisten erarbeiten gemeinsam konkrete Notmaßnahmen gegen das Massenelend.

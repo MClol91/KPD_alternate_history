@@ -1,0 +1,49 @@
+title: Arthur Ewert
+is-pinned-card: true
+tags: advisor
+card-image: img/portraits/EwertArthur.jpg
+view-if: ewert_advisor = 1
+new-page: true
+
+= Arthur Ewert
+
+Arthur Ewert zählt zu den führenden Köpfen der „Versöhnler“. Er warnt vor einer Selbstisolation der KPD und sucht nach Wegen zu einer breiten proletarischen Einheitsfront.
+
+- @einheitsfront_sondierung
+- @gewerkschafts_bruecke
+- @tagesordnung_bereinigen
+- @root: Zurück zum Hauptmenü
+
+@einheitsfront_sondierung
+title: Einheitsfront-Sondierung
+subtitle: Verbessert SPD-Beziehung (+8) und stärkt Versöhnler.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : Nächste Berateraktion in [+ advisor_action_timer +] Monaten. ?]
+on-arrival: advisor_action_timer = 5; spd_relation += 8; versoehnler_strength += 5; komintern_einfluss -= 5; thaelmann_dissent += 4
+
+In vertraulichen Gesprächen mit linken Sozialdemokraten lotet Ewert gemeinsame Abwehrmaßnahmen gegen die Reaktion aus.
+
+@gewerkschafts_bruecke
+title: Gewerkschafts-Brückenschlag
+subtitle: Verbessert RGO/ADGB-Verhältnis (+10) und Streikbereitschaft (+4).
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : Nächste Berateraktion in [+ advisor_action_timer +] Monaten. ?]
+on-arrival: advisor_action_timer = 5; rgo_adgb_verhaeltnis += 10; streikbereitschaft += 4; workers_kpd += 2
+
+Statt parallele Spaltergewerkschaften zu forcieren, arbeiten unsere Betriebsräte wieder enger mit den ADGB-Kollegen zusammen.
+
+@tagesordnung_bereinigen
+title: Tagesordnung bereinigen
+subtitle: Entfernt alle aktuellen Karten aus der Hand.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : Nächste Berateraktion in [+ advisor_action_timer +] Monaten. ?]
+on-arrival: {!
+Q.advisor_action_timer = 5;
+if (Q.difficulty >= 0) {
+    window.dendryUI.dendryEngine.state.currentHands['main'] = [];
+} else {
+    window.dendryUI.dendryEngine.state.currentHands['main.main_easy'] = [];
+}
+!}
+
+Alle bisherigen Tagesordnungspunkte wurden von der Hand entfernt.

@@ -1,0 +1,35 @@
+title: Fraktionskämpfe schlichten
+new-page: true
+is-card: true
+tags: kpd_party_affairs
+view-if: partei_spaltung_abwehren_timer <= 0
+on-arrival: month_actions += 1; partei_spaltung_abwehren_timer = 5;
+card-image: img/kpd_fuehrung.jpg
+subtitle: Innerparteiliche Spannungen abbauen und Ausschlüsse verhindern.
+
+= Fraktionskämpfe schlichten
+
+Zwischen Thälmann-Linie, Versöhnlern, KPO und Linksopposition drohen Ausschlüsse und Abspaltungen, die unsere Schlagkraft im Betrieb lähmen würden.
+
+- @schlichtung: Offene Aussprache im ZK und Amnestie für Kritiker
+- @straffe_disziplin: Parteidisziplin durchsetzen und Abweichler verwarnen
+- @nothing: Laufen lassen
+- @easy_discard
+
+@schlichtung
+subtitle: -12 Dissent in allen Fraktionen, -4 Komintern-Einfluss
+on-arrival: thaelmann_dissent -= 12; versoehnler_dissent -= 12; kpo_dissent -= 12; linksopposition_dissent -= 12; komintern_einfluss -= 4
+
+Durch solidarische Debatten wird die drohende Spaltung abgewendet und die Partei tritt geschlossen auf.
+
+@straffe_disziplin
+subtitle: +8 Thälmann-Linie, -10 Thälmann-Dissent, +6 Versöhnler/KPO-Dissent
+on-arrival: thaelmann_strength += 8; thaelmann_dissent -= 10; versoehnler_dissent += 6; kpo_dissent += 6
+
+Die Mehrheitslinie setzt sich organisatorisch durch, hinterlässt aber Verbitterung bei der Opposition.
+
+@nothing
+
+Die Spannungen bleiben ungelöst.
+
+- @return: Weiter...

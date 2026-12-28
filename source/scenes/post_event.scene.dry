@@ -75,21 +75,21 @@ if (Q.unemployed <= 1) {
     Q.unemployed = 1;
 }
 
-// re-calculate dissent.
-var total_strength = Q.left_strength + Q.center_strength + Q.labor_strength + Q.reformist_strength + Q.neorevisionist_strength;
+// re-calculate dissent (KPD factions).
+var total_strength = Q.thaelmann_strength + Q.versoehnler_strength + Q.kpo_strength + Q.linksopposition_strength;
 
-// normalize strength for the different factions
-Q.left_strength = 100*Q.left_strength/total_strength;
-Q.center_strength = 100*Q.center_strength/total_strength;
-Q.labor_strength = 100*Q.labor_strength/total_strength;
-Q.reformist_strength = 100*Q.reformist_strength/total_strength;
-Q.neorevisionist_strength = 100*Q.neorevisionist_strength/total_strength;
+if (total_strength > 0) {
+    Q.thaelmann_strength = 100*Q.thaelmann_strength/total_strength;
+    Q.versoehnler_strength = 100*Q.versoehnler_strength/total_strength;
+    Q.kpo_strength = 100*Q.kpo_strength/total_strength;
+    Q.linksopposition_strength = 100*Q.linksopposition_strength/total_strength;
 
-var total_dissent = Q.left_strength*Q.left_dissent + Q.center_strength*Q.center_dissent + Q.labor_strength*Q.labor_dissent + Q.reformist_strength*Q.reformist_dissent + Q.neorevisionist_strength*Q.neorevisionist_dissent;
-
-
-Q.dissent = 0.01*total_dissent/total_strength;
-Q.dissent_percent = Q.dissent*100;
+    var total_dissent = Q.thaelmann_strength*Q.thaelmann_dissent + Q.versoehnler_strength*Q.versoehnler_dissent + Q.kpo_strength*Q.kpo_dissent + Q.linksopposition_strength*Q.linksopposition_dissent;
+    Q.dissent = 0.01*total_dissent/100;
+} else {
+    Q.dissent = 0.1;
+}
+Q.dissent_percent = Math.round(Q.dissent*100);
 console.log('new dissent: ' + Q.dissent);
 
 if (Q.dissent < 0) {
@@ -98,7 +98,26 @@ if (Q.dissent < 0) {
     Q.dissent = 0.95;
 }
 
-// 1. update dates
+// Clamp KPD core variables
+if (Q.komintern_einfluss < 0) Q.komintern_einfluss = 0;
+if (Q.komintern_einfluss > 100) Q.komintern_einfluss = 100;
+if (Q.streikbereitschaft < 0) Q.streikbereitschaft = 0;
+if (Q.streikbereitschaft > 100) Q.streikbereitschaft = 100;
+if (Q.rgo_adgb_verhaeltnis < -50) Q.rgo_adgb_verhaeltnis = -50;
+if (Q.rgo_adgb_verhaeltnis > 50) Q.rgo_adgb_verhaeltnis = 50;
+if (Q.spd_relation < 0) Q.spd_relation = 0;
+if (Q.spd_relation > 100) Q.spd_relation = 100;
+Q.kpd_relation = Q.spd_relation;
+if (Q.rfb_strength < 0) Q.rfb_strength = 0;
+
+if (Q.in_raeterepublik) {
+    Q.kpd_position = "Räterepublik";
+} else if (Q.in_einheitsfront || Q.kpd_in_government) {
+    Q.kpd_position = "Einheitsfront-Regierung";
+} else {
+    Q.kpd_position = "Opposition";
+}
+
 if (Q.month_actions >= 1) {
     Q.time += 1;
     Q.month_actions = 0;
@@ -108,8 +127,83 @@ if (Q.month_actions >= 1) {
         Q.year += 1;
         if (Q.annual_income > 0) {
             Q.resources += Q.annual_income;
+        } else if (Q.year >= 1929) {
+            Q.resources += (Q.difficulty < 0 ? 2 : 1);
         }
     }
+    // KPD-spezifisches Monats-Balancing (wird am Ende jedes Monats ausgeführt)
+    if (!Q.kpd_verboten) {
+        // 1. Komintern-Einfluss: Hohe Moskau-Treue bringt Halbjahres-Zuschüsse, belastet aber SPD/ADGB & Opposition
+        if (Q.komintern_einfluss >= 80) {
+            Q.spd_relation -= 1;
+            Q.rgo_adgb_verhaeltnis -= 1;
+            Q.versoehnler_dissent += 0.5;
+            Q.kpo_dissent += 0.5;
+            if (Q.month == 1 || Q.month == 7) {
+                Q.resources += 1;
+            }
+        } else if (Q.komintern_einfluss <= 25) {
+            // Zu starke Abkopplung von Moskau verärgert die Thälmann-Linie
+            Q.thaelmann_dissent += 1;
+        }
+
+        // 2. Streikbereitschaft: Sinkt bei niedriger Arbeitslosigkeit (je nach Schwierigkeit) und steigt in der Krise
+        if (Q.unemployed < 12 && Q.streikbereitschaft > 25) {
+            if (Q.difficulty < 0) {
+                Q.streikbereitschaft -= 0.5;
+            } else if (Q.difficulty >= 1) {
+                Q.streikbereitschaft -= 1.2;
+            } else {
+                Q.streikbereitschaft -= 1;
+            }
+        } else if (Q.unemployed >= 20) {
+            Q.streikbereitschaft += 0.8;
+            if (Q.unemployed >= 30) {
+                Q.streikbereitschaft += 0.5;
+            }
+        }
+
+        // 3. RFB-Verbot: Illegalität zehrt monatlich an der RFB-Stärke (stärker auf Schwer/Historisch)
+        if (Q.rfb_banned == 1 && Q.rfb_strength > 40) {
+            if (Q.difficulty < 0) {
+                Q.rfb_strength -= 1;
+            } else if (Q.difficulty >= 1) {
+                Q.rfb_strength -= 3;
+            } else {
+                Q.rfb_strength -= 2;
+            }
+        }
+
+        // 4. Fraktions-Dissent: Ab der Schwierigkeitsschwelle sinken Streikbereitschaft und Arbeiter-Rückhalt
+        var dissent_threshold = (Q.difficulty < 0) ? 0.45 : (Q.difficulty >= 1 ? 0.30 : 0.35);
+        if (Q.dissent >= dissent_threshold) {
+            Q.streikbereitschaft -= 1;
+            Q.workers_kpd = Math.max(0, Q.workers_kpd - 0.4);
+        }
+
+        // 5. Schwer / Historisch: Zusätzliches SA-Wachstum ab 1930 (solange SA nicht verboten ist)
+        if (Q.difficulty >= 1 && Q.year >= 1930 && !Q.sa_banned) {
+            Q.sa_strength += 4;
+        }
+
+        // 6. Straßendruck: Ist die SA mehr als doppelt so stark wie der RFB (>=400 Tsd.), verliert die KPD Basis
+        if (Q.sa_strength >= 400 && Q.sa_strength > Q.rfb_strength * 2) {
+            Q.workers_kpd = Math.max(0, Q.workers_kpd - 0.4);
+            Q.streikbereitschaft -= 0.5;
+        }
+    }
+    // Erneutes Clamping nach Monats-Balancing
+    if (Q.komintern_einfluss < 0) Q.komintern_einfluss = 0;
+    if (Q.komintern_einfluss > 100) Q.komintern_einfluss = 100;
+    if (Q.streikbereitschaft < 0) Q.streikbereitschaft = 0;
+    if (Q.streikbereitschaft > 100) Q.streikbereitschaft = 100;
+    if (Q.rgo_adgb_verhaeltnis < -50) Q.rgo_adgb_verhaeltnis = -50;
+    if (Q.rgo_adgb_verhaeltnis > 50) Q.rgo_adgb_verhaeltnis = 50;
+    if (Q.spd_relation < 0) Q.spd_relation = 0;
+    if (Q.spd_relation > 100) Q.spd_relation = 100;
+    Q.kpd_relation = Q.spd_relation;
+    if (Q.rfb_strength < 0) Q.rfb_strength = 0;
+    if (Q.sa_strength < 0) Q.sa_strength = 0;
     // decrement timers
     for (timer of Q.timers) {
         if (Q[timer+'_timer'] && Q[timer+'_timer'] > 0) {
@@ -490,6 +584,6 @@ go-to: events_choice if has_event = 1; main if has_event = 0 and (difficulty = 0
 
 @events_choice
 
-- #event
+- #kpd_event
 
 # This scene is solely for updating numbers after events, and routing to special events.

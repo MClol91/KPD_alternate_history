@@ -1,0 +1,198 @@
+title: ZK-Führung umbilden
+new-page: true
+is-card: true
+tags: kpd_party_affairs
+view-if: kpd_fuehrung_timer <= 0
+on-arrival: month_actions += 1; kpd_fuehrung_timer = 6;
+card-image: img/kpd_fuehrung.jpg
+subtitle: Zusammensetzung der KPD-Berater im Zentralkomitee anpassen.
+
+= ZK-Führung umbilden
+
+Die politische Lage erfordert eine Anpassung unserer Führungsspitze. Du kannst KPD- und KPD-nahe Führungskräfte berufen oder abberufen (max. 3 aktive Berater).
+
+- @add_brandler: Heinrich Brandler (KPO) berufen
+- @add_pieck: Wilhelm Pieck (Apparat) berufen
+- @add_muenzenberg: Willi Münzenberg (Medien & IAH) berufen
+- @add_neumann: Heinz Neumann (Ultralinke) berufen
+- @add_ulbricht: Walter Ulbricht (Berlin / Zellen) berufen
+- @add_fischer: Ruth Fischer (Linksopposition) berufen
+- @add_ossietzky: Carl von Ossietzky (Weltbühne / KPD-nah) berufen
+- @add_thaelmann: Ernst Thälmann berufen
+- @add_ewert: Arthur Ewert berufen
+- @add_zetkin: Clara Zetkin berufen
+- @rm_thaelmann: Ernst Thälmann abberufen
+- @rm_ewert: Arthur Ewert abberufen
+- @rm_zetkin: Clara Zetkin abberufen
+- @rm_brandler: Heinrich Brandler abberufen
+- @rm_pieck: Wilhelm Pieck abberufen
+- @rm_muenzenberg: Willi Münzenberg abberufen
+- @rm_neumann: Heinz Neumann abberufen
+- @rm_ulbricht: Walter Ulbricht abberufen
+- @rm_fischer: Ruth Fischer abberufen
+- @rm_ossietzky: Carl von Ossietzky abberufen
+- @done: Umbildung abschließen
+- @easy_discard
+
+@add_brandler
+view-if: brandler_advisor = 0
+choose-if: (thaelmann_advisor + ewert_advisor + zetkin_advisor + brandler_advisor + pieck_advisor + muenzenberg_advisor + neumann_advisor + ulbricht_advisor + fischer_advisor + ossietzky_advisor) < 3
+unavailable-subtitle: Bereits 3 Berater aktiv – erst jemanden abberufen.
+on-arrival: brandler_advisor = 1; kpo_strength += 5; komintern_einfluss -= 5; thaelmann_dissent += 5
+go-to: kpd_fuehrung
+
+Heinrich Brandler kehrt in die Führung zurück und stärkt den gewerkschaftsorientierten Flügel.
+
+@add_pieck
+view-if: pieck_advisor = 0
+choose-if: (thaelmann_advisor + ewert_advisor + zetkin_advisor + brandler_advisor + pieck_advisor + muenzenberg_advisor + neumann_advisor + ulbricht_advisor + fischer_advisor + ossietzky_advisor) < 3
+unavailable-subtitle: Bereits 3 Berater aktiv – erst jemanden abberufen.
+on-arrival: pieck_advisor = 1; thaelmann_strength += 4
+go-to: kpd_fuehrung
+
+Wilhelm Pieck übernimmt die organisatorische Leitung des Apparats.
+
+@add_muenzenberg
+view-if: muenzenberg_advisor = 0
+choose-if: (thaelmann_advisor + ewert_advisor + zetkin_advisor + brandler_advisor + pieck_advisor + muenzenberg_advisor + neumann_advisor + ulbricht_advisor + fischer_advisor + ossietzky_advisor) < 3
+unavailable-subtitle: Bereits 3 Berater aktiv – erst jemanden abberufen.
+on-arrival: muenzenberg_advisor = 1; versoehnler_strength += 3
+go-to: kpd_fuehrung
+
+Willi Münzenberg bringt seinen gesamten Medien- und Solidaritätsapparat (AIZ, IAH) ein.
+
+@add_neumann
+view-if: neumann_advisor = 0
+choose-if: (thaelmann_advisor + ewert_advisor + zetkin_advisor + brandler_advisor + pieck_advisor + muenzenberg_advisor + neumann_advisor + ulbricht_advisor + fischer_advisor + ossietzky_advisor) < 3
+unavailable-subtitle: Bereits 3 Berater aktiv – erst jemanden abberufen.
+on-arrival: neumann_advisor = 1; thaelmann_strength += 5; komintern_einfluss += 4; versoehnler_dissent += 5
+go-to: kpd_fuehrung
+
+Heinz Neumann zieht ins Politbüro ein und verschärft den Kampf gegen Rechts und SPD.
+
+@add_ulbricht
+view-if: ulbricht_advisor = 0
+choose-if: (thaelmann_advisor + ewert_advisor + zetkin_advisor + brandler_advisor + pieck_advisor + muenzenberg_advisor + neumann_advisor + ulbricht_advisor + fischer_advisor + ossietzky_advisor) < 3
+unavailable-subtitle: Bereits 3 Berater aktiv – erst jemanden abberufen.
+on-arrival: ulbricht_advisor = 1; thaelmann_strength += 4; komintern_einfluss += 4
+go-to: kpd_fuehrung
+
+Walter Ulbricht übernimmt die Steuerung der Berliner Betriebszellen und der RGO.
+
+@add_fischer
+view-if: fischer_advisor = 0
+choose-if: (thaelmann_advisor + ewert_advisor + zetkin_advisor + brandler_advisor + pieck_advisor + muenzenberg_advisor + neumann_advisor + ulbricht_advisor + fischer_advisor + ossietzky_advisor) < 3
+unavailable-subtitle: Bereits 3 Berater aktiv – erst jemanden abberufen.
+on-arrival: fischer_advisor = 1; linksopposition_strength += 6; komintern_einfluss -= 6; thaelmann_dissent += 6
+go-to: kpd_fuehrung
+
+Ruth Fischer kehrt für die Linksopposition in die Parteiführung zurück.
+
+@add_ossietzky
+view-if: ossietzky_advisor = 0
+choose-if: (thaelmann_advisor + ewert_advisor + zetkin_advisor + brandler_advisor + pieck_advisor + muenzenberg_advisor + neumann_advisor + ulbricht_advisor + fischer_advisor + ossietzky_advisor) < 3
+unavailable-subtitle: Bereits 3 Berater aktiv – erst jemanden abberufen.
+on-arrival: ossietzky_advisor = 1; spd_relation += 5; komintern_einfluss -= 4
+go-to: kpd_fuehrung
+
+Carl von Ossietzky berät die Partei als unabhängiger antifaschistischer Publizist (*Die Weltbühne*).
+
+@add_thaelmann
+view-if: thaelmann_advisor = 0
+choose-if: (thaelmann_advisor + ewert_advisor + zetkin_advisor + brandler_advisor + pieck_advisor + muenzenberg_advisor + neumann_advisor + ulbricht_advisor + fischer_advisor + ossietzky_advisor) < 3
+unavailable-subtitle: Bereits 3 Berater aktiv – erst jemanden abberufen.
+on-arrival: thaelmann_advisor = 1; thaelmann_strength += 5
+go-to: kpd_fuehrung
+
+Ernst Thälmann übernimmt wieder den Vorsitz.
+
+@add_ewert
+view-if: ewert_advisor = 0
+choose-if: (thaelmann_advisor + ewert_advisor + zetkin_advisor + brandler_advisor + pieck_advisor + muenzenberg_advisor + neumann_advisor + ulbricht_advisor + fischer_advisor + ossietzky_advisor) < 3
+unavailable-subtitle: Bereits 3 Berater aktiv – erst jemanden abberufen.
+on-arrival: ewert_advisor = 1; versoehnler_strength += 5
+go-to: kpd_fuehrung
+
+Arthur Ewert verstärkt die Versöhnler im ZK.
+
+@add_zetkin
+view-if: zetkin_advisor = 0
+choose-if: (thaelmann_advisor + ewert_advisor + zetkin_advisor + brandler_advisor + pieck_advisor + muenzenberg_advisor + neumann_advisor + ulbricht_advisor + fischer_advisor + ossietzky_advisor) < 3
+unavailable-subtitle: Bereits 3 Berater aktiv – erst jemanden abberufen.
+on-arrival: zetkin_advisor = 1
+go-to: kpd_fuehrung
+
+Clara Zetkin steht dem ZK wieder beratend zur Seite.
+
+@rm_thaelmann
+view-if: thaelmann_advisor = 1
+on-arrival: thaelmann_advisor = 0; thaelmann_dissent += 8
+go-to: kpd_fuehrung
+
+Ernst Thälmann wurde abberufen.
+
+@rm_ewert
+view-if: ewert_advisor = 1
+on-arrival: ewert_advisor = 0; versoehnler_dissent += 8
+go-to: kpd_fuehrung
+
+Arthur Ewert wurde abberufen.
+
+@rm_zetkin
+view-if: zetkin_advisor = 1
+on-arrival: zetkin_advisor = 0; versoehnler_dissent += 4; thaelmann_dissent += 4
+go-to: kpd_fuehrung
+
+Clara Zetkin wurde abberufen.
+
+@rm_brandler
+view-if: brandler_advisor = 1
+on-arrival: brandler_advisor = 0; kpo_dissent += 8
+go-to: kpd_fuehrung
+
+Heinrich Brandler wurde abberufen.
+
+@rm_pieck
+view-if: pieck_advisor = 1
+on-arrival: pieck_advisor = 0; thaelmann_dissent += 5
+go-to: kpd_fuehrung
+
+Wilhelm Pieck wurde abberufen.
+
+@rm_muenzenberg
+view-if: muenzenberg_advisor = 1
+on-arrival: muenzenberg_advisor = 0; versoehnler_dissent += 4
+go-to: kpd_fuehrung
+
+Willi Münzenberg wurde abberufen.
+
+@rm_neumann
+view-if: neumann_advisor = 1
+on-arrival: neumann_advisor = 0; thaelmann_dissent += 6
+go-to: kpd_fuehrung
+
+Heinz Neumann wurde abberufen.
+
+@rm_ulbricht
+view-if: ulbricht_advisor = 1
+on-arrival: ulbricht_advisor = 0; thaelmann_dissent += 5
+go-to: kpd_fuehrung
+
+Walter Ulbricht wurde abberufen.
+
+@rm_fischer
+view-if: fischer_advisor = 1
+on-arrival: fischer_advisor = 0; linksopposition_dissent += 8
+go-to: kpd_fuehrung
+
+Ruth Fischer wurde abberufen.
+
+@rm_ossietzky
+view-if: ossietzky_advisor = 1
+on-arrival: ossietzky_advisor = 0; versoehnler_dissent += 3
+go-to: kpd_fuehrung
+
+Carl von Ossietzky schied aus dem Beraterkreis aus.
+
+@done
+go-to: root

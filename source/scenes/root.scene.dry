@@ -6,12 +6,12 @@ go-to: post_event if started = 1; start_menu if started = 0
 new-page: true
 go-to: start_menu_2
 
-= Social Democracy: An Alternate History
+= KPD: An Alternate History
 
 @start_menu_2
 
-- @start: Start game
-- @election_simulation: Election simulation
+- @start: Spiel starten
+- @election_simulation: Wahlsimulation
 - @credits: Credits
 - @game_over.achievements
 
@@ -61,9 +61,18 @@ Q.dues = 2;
 Q.dissent = 0.05;
 Q.dissent_percent = 5;
 
-// factions
-Q.factions = ['left', 'center', 'labor', 'reformist', 'neorevisionist'];
-// should this be normalized to 100%?
+// KPD-Fraktionen (Stärke 0..100, Abweichung/Dissent 0..100; Summe der Stärken wird monatlich auf 100% normiert)
+Q.factions = ['thaelmann', 'versoehnler', 'kpo', 'linksopposition'];
+Q.thaelmann_strength = 45;         // Thälmann-Linie (Zentrum/Mehrheit)
+Q.thaelmann_dissent = 5;
+Q.versoehnler_strength = 25;       // Versöhnler (Einheitsfront-orientiert)
+Q.versoehnler_dissent = 15;
+Q.kpo_strength = 20;               // KPO / Rechte Opposition (Brandler/Thalheimer)
+Q.kpo_dissent = 25;
+Q.linksopposition_strength = 10;   // Linksopposition (Urbahns/Leninbund)
+Q.linksopposition_dissent = 30;
+
+// Legacy-SPD-Fraktionen (Fallback für unmodifizierte Events)
 Q.left_strength = 15;
 Q.left_dissent = 20;
 Q.center_strength = 30;
@@ -74,6 +83,22 @@ Q.reformist_strength = 25;
 Q.reformist_dissent = 5;
 Q.neorevisionist_strength = 5;
 Q.neorevisionist_dissent = 10;
+
+// KPD-Kernvariablen (steuern Events, Karten-Verfügbarkeit und Endings)
+Q.komintern_einfluss = 65;      // 0..100: Einfluss Moskaus/der Komintern (>=80: jährl. Gelder, aber SPD/ADGB-Malus)
+Q.streikbereitschaft = 25;      // 0..100: Mobilisierungsgrad in den Betrieben (wichtig für Generalstreik/Räterepublik)
+Q.rgo_adgb_verhaeltnis = -15;   // -50..+50: Negativ = RGO-Spaltungskurs, Positiv = Einheitsfront mit ADGB
+Q.spd_relation = 25;            // KPD-Sicht auf SPD (0..100; nötig für Einheitsfront-Regierung)
+Q.kpd_position = "Opposition";  // Aktuelle Rolle: "Opposition", "Einheitsfront-Regierung" oder "Räterepublik"
+Q.in_einheitsfront = 0;         // 1 = KPD beteiligt sich an Einheitsfront-Regierung
+Q.in_raeterepublik = 0;         // 1 = Räterepublik ausgerufen
+Q.planwirtschaft = 0;           // 1 = Planwirtschaft eingeleitet
+Q.enteignungen = 0;             // 1 = Großindustrie/Banken/Junker enteignet
+Q.generalstreik_bereit = 0;
+Q.generalstreik_sieg = 0;       // Ending-Flags
+Q.raeterepublik_sieg = 0;
+Q.einheitsfront_sieg = 0;
+Q.kpd_verboten = 0;             // 1 = KPD in Illegalität gedrängt
 
 // secret events...
 Q.unions_independent = 0;
@@ -568,8 +593,57 @@ Q.timers = ['advisor_action', 'confronting_nazis', 'crisis_program',
             'kpd_policy', 'kpd_ultimatum', 'popular_front_dispute',
             'high_inflation', 'banking_crisis', 'march_on_berlin',
             'understanding_enemy', 'schleichers_schemes',
-            'hindenburg_dismissal'];
+            'hindenburg_dismissal',
+            // KPD party affairs
+            'betriebszellen', 'rfb_mobilisierung',
+            'einheitsfront_verhandlungen', 'streikkassen', 'kpd_fuehrung',
+            'rote_fahne_presse', 'antifa_aktion', 'landagitation',
+            'komintern_kongress', 'wahlkampf_kpd',
+            'rote_hilfe', 'kjvd_jugend', 'frauenarbeit_kpd',
+            'arbeiterkultur', 'ideologie_linie', 'partei_spaltung_abwehren',
+            'strassenkampf_taktik', 'erwerbslosen_kongress',
+            'gegner_analyse', 'reichswehr_agitation',
+            'kpd_reichstagsfraktion', 'kpd_kommunalpolitik',
+            'kpd_betriebsraete_kongress', 'kpd_mieterstreik',
+            'kpd_antimilitarismus', 'kpd_sozialpolitik_antraege',
+            'kpd_planwirtschaft', 'kpd_enteignungen',
+            'kpd_polizei_saeuberung', 'kpd_justiz_reform',
+            'kpd_aussenpolitik_udssr', 'kpd_arbeitsrecht_sozialismus',
+            'kpd_entscheidung'];
+Q.kpd_entscheidung_timer = 0;
 Q.advisor_action_timer = 0;
+Q.betriebszellen_timer = 0;
+Q.rfb_mobilisierung_timer = 0;
+Q.einheitsfront_verhandlungen_timer = 0;
+Q.streikkassen_timer = 0;
+Q.kpd_fuehrung_timer = 0;
+Q.rote_fahne_presse_timer = 0;
+Q.antifa_aktion_timer = 0;
+Q.landagitation_timer = 0;
+Q.komintern_kongress_timer = 0;
+Q.wahlkampf_kpd_timer = 0;
+Q.rote_hilfe_timer = 0;
+Q.kjvd_jugend_timer = 0;
+Q.frauenarbeit_kpd_timer = 0;
+Q.arbeiterkultur_timer = 0;
+Q.ideologie_linie_timer = 0;
+Q.partei_spaltung_abwehren_timer = 0;
+Q.strassenkampf_taktik_timer = 0;
+Q.erwerbslosen_kongress_timer = 0;
+Q.gegner_analyse_timer = 0;
+Q.reichswehr_agitation_timer = 0;
+Q.kpd_reichstagsfraktion_timer = 0;
+Q.kpd_kommunalpolitik_timer = 0;
+Q.kpd_betriebsraete_kongress_timer = 0;
+Q.kpd_mieterstreik_timer = 0;
+Q.kpd_antimilitarismus_timer = 0;
+Q.kpd_sozialpolitik_antraege_timer = 0;
+Q.kpd_planwirtschaft_timer = 0;
+Q.kpd_enteignungen_timer = 0;
+Q.kpd_polizei_saeuberung_timer = 0;
+Q.kpd_justiz_reform_timer = 0;
+Q.kpd_aussenpolitik_udssr_timer = 0;
+Q.kpd_arbeitsrecht_sozialismus_timer = 0;
 // party affairs timers
 Q.confronting_nazis_timer = 0;
 Q.crisis_program_timer = 0;
@@ -623,13 +697,24 @@ Q.march_on_berlin_timer = 0;
 Q.hindenburg_dismissal_timer = 0;
 
 
-// all the initial advisors are centrists.
-Q.wels_advisor = 1; // Otto Wels
-Q.muller_advisor = 1; // Hermann Müller
+// Start-Berater: KPD-Führung 1928
+Q.thaelmann_advisor = 1; // Ernst Thälmann (Thälmann-Linie)
+Q.ewert_advisor = 1;     // Arthur Ewert (Versöhnler)
+Q.zetkin_advisor = 1;    // Clara Zetkin (Einheitsfront / Massenarbeit)
+Q.brandler_advisor = 0;  // Heinrich Brandler (KPO / Rechte Opposition)
+Q.pieck_advisor = 0;     // Wilhelm Pieck (Apparat / Organisation)
+Q.muenzenberg_advisor = 0; // Willi Münzenberg (Medien & IAH)
+Q.neumann_advisor = 0;     // Heinz Neumann (Ultralinke)
+Q.ulbricht_advisor = 0;    // Walter Ulbricht (Berlin / Betriebszellen)
+Q.fischer_advisor = 0;     // Ruth Fischer (Linksopposition)
+Q.ossietzky_advisor = 0;   // Carl von Ossietzky (KPD-nah / Weltbühne)
+
+// Legacy-SPD-Berater deaktiviert
+Q.wels_advisor = 0; // Otto Wels
+Q.muller_advisor = 0; // Hermann Müller
 Q.muller_dead = 0;
-// okay I know Arthur Crispien was a leader irl but i couldn't find much interesting about him...
 Q.crispien_advisor = 0; // Arthur Crispien
-Q.hilferding_advisor = 1; // Rudolf Hilferding
+Q.hilferding_advisor = 0; // Rudolf Hilferding
 
 // left advisors
 Q.sender_advisor = 0; // Toni Sender
@@ -668,47 +753,60 @@ Q.stampfer_advisor = 0; // Friedrich Stampfer
 set-bg: img/map_2.jpg
 new-page: true
 
-> *"Such a general development cannot be attributed to the false tactics of any single party or to the mistakes of individual leaders. On the contrary, the conduct of individual leaders is determined largely by the sentiments of the people as a whole. It would be erroneous, however, to regard the sentiments of the moment as reflecting the natural make-up and character of the people. They are merely the consequence of the special circumstances which have brought about this profound degradation of the entire nation."*
+> *"Die Geschichte aller bisherigen Gesellschaft ist die Geschichte von Klassenkämpfen."*
 
- - Karl Kautsky, *Hitlerism and Social Democracy*, 1934
+ - Karl Marx & Friedrich Engels
 
-This is a game of alternate history. While historical accuracy is a major concern, keep in mind that this is a *game*, and that any divergence from actual events will necessarily have to involve some element of make-believe. Nevertheless, please let the author know if there are any glaring mistakes.
+Dies ist ein Alternate-History-Spiel aus der Perspektive der Kommunistischen Partei Deutschlands (KPD) ab Januar 1928. Dein Ziel ist es, den Aufstieg des Faschismus zu verhindern und die kapitalistische Ordnung zu überwinden – durch Betriebszellen, den Rotfrontkämpferbund (RFB), Massenstreiks oder den Kampf um eine proletarische Einheitsfront.
 
-For more information on the politics and government of the German Republic, see the "Library" page on the top left. If this is your first time playing the game, it is strongly recommended that you read at least some of this information.
+Weitere Informationen zur Politik der Weimarer Republik findest du oben links im „Archiv“.
 
-- @1928_easy: Begin (easy difficulty)
-- @1928_main: Begin (normal difficulty)
-- @1928_hard: Begin (hard difficulty)
-- @1928_historical: Begin (historical mode)
-- @1928_custom: Customize difficulty settings
+- @1928_easy: Start (Leicht)
+- @1928_main: Start (Normal)
+- @1928_hard: Start (Schwer)
+- @1928_historical: Start (Historischer Modus)
+- @1928_custom: Eigene Schwierigkeit anpassen
 
 @1928_easy
-on-arrival: difficulty = -1; resources = 4; dues = 3; starting_rb_strength = 2500; rb_strength = 2500; left_dissent = 10; kpd_relation = 29; z_relation = 54; dvp_relation = 49; starting_budget = 5; budget = 5; hand_size = 4; starting_dissent = 0; starting_relations = 0;
+subtitle: Mehr Ressourcen, 4 Handkarten, geringerer Fraktionsdruck und stärkerer RFB.
+on-arrival: difficulty = -1; resources = 4; dues = 3; annual_income = 2; starting_rb_strength = 2500; rb_strength = 2500; rfb_strength = 180; rfb_militancy = 0.55; streikbereitschaft = 35; spd_relation = 35; kpd_relation = 35; rgo_adgb_verhaeltnis = -5; komintern_einfluss = 55; thaelmann_dissent = 0; versoehnler_dissent = 5; kpo_dissent = 10; linksopposition_dissent = 10; left_dissent = 10; z_relation = 54; dvp_relation = 49; starting_budget = 5; budget = 5; hand_size = 4; discard_disabled = 0; starting_dissent = 0; starting_relations = 0;
 go-to: 1928_main
 
 @1928_hard
-on-arrival: difficulty = 1; resources = 0; starting_resources = 0; dues = 1; starting_rb_strength = 1000; rb_strength = 1000; reformist_dissent = 25; left_dissent = 30; labor_dissent = 25; center_dissent = 25; z_relation = 41; kpd_relation = 16; dvp_relation = 31; starting_budget = 3; budget = 3; discard_disabled = 1; starting_dissent = 2; starting_relations = 2;
+subtitle: Knappe Mittel, stärkere SA, höherer Fraktions- und Moskau-Druck, kein Zurücklegen von Karten.
+on-arrival: difficulty = 1; resources = 1; starting_resources = 1; dues = 1; annual_income = 0; starting_rb_strength = 1000; rb_strength = 1000; rfb_strength = 100; rfb_militancy = 0.45; sa_strength = 100; streikbereitschaft = 15; spd_relation = 15; kpd_relation = 15; rgo_adgb_verhaeltnis = -25; komintern_einfluss = 75; thaelmann_dissent = 15; versoehnler_dissent = 25; kpo_dissent = 35; linksopposition_dissent = 35; reformist_dissent = 25; left_dissent = 30; labor_dissent = 25; center_dissent = 25; z_relation = 41; dvp_relation = 31; starting_budget = 3; budget = 3; hand_size = 3; discard_disabled = 1; starting_dissent = 2; starting_relations = 2;
 go-to: 1928_main
 
 @1928_historical
-subtitle: Saving, loading, and polls will be disabled. [? if not achievement_game_completed: Not recommended for a first playthrough. ?]
+subtitle: Speichern, Laden und Umfragen deaktiviert. [? if not achievement_game_completed: Für den ersten Durchlauf nicht empfohlen. ?]
 on-arrival: {!
 Q.hand_size = 3;
 Q.difficulty = 2;
 Q.discard_disabled = 1;
 Q.historical_mode = 1;
-Q.annual_income = 2;
+Q.annual_income = 1;
 Q.resources = 2;
 Q.dues = 1;
 Q.rb_strength = 2000;
+Q.rfb_strength = 120;
+Q.rfb_militancy = 0.45;
+Q.sa_strength = 100;
+Q.streikbereitschaft = 20;
+Q.spd_relation = 16;
+Q.kpd_relation = 16;
+Q.rgo_adgb_verhaeltnis = -25;
+Q.komintern_einfluss = 80;
 Q.starting_dissent = 2;
+Q.thaelmann_dissent = 15;
+Q.versoehnler_dissent = 25;
+Q.kpo_dissent = 35;
+Q.linksopposition_dissent = 35;
 Q.reformist_dissent = 25;
 Q.left_dissent = 30;
 Q.labor_dissent = 25;
 Q.center_dissent = 25;
 Q.starting_relations = 2;
 Q.z_relation = 41;
-Q.kpd_relation = 16;
 Q.dvp_relation = 31;
 Q.budget = 2;
 Q.fundraising_disabled = 1;
@@ -721,14 +819,15 @@ go-to: 1928_main
 go-to: custom_difficulty
 
 @1928_main
-audio: shuffle music/1928_1930/FruhlingsliedMendelssohn.mp3 music/1928_1930/AUF_HOHEN_BERGEN_noise_reduced.mp3 music/1928_1930/MarekWeber.mp3 music/1928_1930/BAUERNKAPELLE.mp3 music/1928_1933/DERLINDENBAUM_normalized.mp3 music/1928_1933/ZurSonne_zurFreiheit.mp3 music/1928_1933/arbeiter_marseille.mp3 music/1928_1933/Wann_wir_schreiten_Seit_an_Seit.mp3 music/1930_1933/Internationale-de_normalized.ogg music/1928_1930/LiedDerPompadour.mp3 music/1928_1933/SozialistenMarsch.mp3
+subtitle: Ausgewogene historische Herausforderung (empfohlen).
+audio: shuffle music/kpd/Warszawianka_1928.mp3 music/kpd/Zur_Sonne_zur_Freiheit_1928.mp3 music/kpd/Arbeiter_von_Wien.mp3 music/kpd/Internationale_de.ogg music/kpd/A_las_barricadas.ogg
 new-page: true
 go-to: main if hand_size == 3; main.main_easy if hand_size == 4
 
 = 1928
 
-It is a bright time for German democracy. After a period of struggle, inflation is finally under control, and the economy is expanding steadily. In foreign policy, we have reached agreements with the Western powers and the Soviet Union that might make genuine peace a reality. 
+Die scheinbare Stabilisierung der Weimarer Republik täuscht über tiefe Klassengegensätze hinweg. Im Reichstag regiert der Bürgerblock unter Wilhelm Marx, während in den Fabriken die Rationalisierung den Druck auf die Arbeiterschaft erhöht und der Rechtsradikalismus im Verborgenen wächst.
 
-Now, the task of Social Democracy is to prepare for the next election. The bourgeois-right government of Wilhelm Marx is unpopular, and we stand to gain. Perhaps the next government will have a socialist majority.
+Die Aufgabe der KPD ist es, die Arbeiterklasse in den Betrieben und auf der Straße zu organisieren, den Rotfrontkämpferbund zu stärken und die Richtung der Partei zwischen Moskauer Linie, Einheitsfront und Opposition zu bestimmen. Bis zu den Reichstagswahlen im Mai bleibt wenig Zeit.
 
 

@@ -1,0 +1,42 @@
+title: Clara Zetkin
+is-pinned-card: true
+tags: advisor
+card-image: img/portraits/ZetkinClara.jpg
+view-if: zetkin_advisor = 1
+new-page: true
+
+= Clara Zetkin
+
+Die Alterspräsidentin des Reichstags und Veteranin der deutschen Arbeiterbewegung genießt über alle Fraktionsgrenzen hinweg höchstes Ansehen. Ihre Stimme erreicht auch sozialdemokratische Arbeiterinnen und Arbeiter.
+
+- @antifaschistischer_appell
+- @solidaritaetskampagne
+- @sondersammlung
+- @root: Zurück zum Hauptmenü
+
+@antifaschistischer_appell
+title: Antifaschistischer Massenappell
+subtitle: +5 Streikbereitschaft, +5 SPD-Beziehung, +3 Arbeiter-Zustimmung.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : Nächste Berateraktion in [+ advisor_action_timer +] Monaten. ?]
+on-arrival: advisor_action_timer = 5; streikbereitschaft += 5; spd_relation += 5; workers_kpd += 3; versoehnler_dissent -= 5; thaelmann_dissent -= 5
+
+Zetkins leidenschaftlicher Aufruf zur proletarischen Einheit gegen den Faschismus findet in Versammlungen und Betrieben breiten Widerhall.
+
+@solidaritaetskampagne
+title: Frauen- & Solidaritätskampagne
+subtitle: Stärkt Erwerbslose (+4) und senkt allgemeinen Dissent (-6).
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : Nächste Berateraktion in [+ advisor_action_timer +] Monaten. ?]
+on-arrival: advisor_action_timer = 5; unemployed_kpd += 4; workers_kpd += 2; thaelmann_dissent -= 6; versoehnler_dissent -= 6; kpo_dissent -= 6; linksopposition_dissent -= 6
+
+Durch Solidaritätsküchen, Frauenkonferenzen und Mieterkomitees wächst die Verankerung der Partei in den Arbeiterfamilien.
+
+@sondersammlung
+title: Sondersammlung für die Parteikasse
+subtitle: +2 Ressourcen für die Parteiarbeit.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : Nächste Berateraktion in [+ advisor_action_timer +] Monaten. ?]
+on-arrival: advisor_action_timer = 5; resources += 2
+
+Die Spendenkampagne übertrifft alle Erwartungen und füllt die Kasse der Roten Hilfe und der Parteipresse.

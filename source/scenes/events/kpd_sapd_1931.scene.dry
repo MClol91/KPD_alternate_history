@@ -1,0 +1,36 @@
+title: Gründung der SAPD
+subtitle: Linke Sozialdemokraten gründen die Sozialistische Arbeiterpartei
+new-page: true
+tags: kpd_event
+view-if: year = 1931 and month = 10
+max-visits: 1
+on-arrival: sapd_formed = 1; sapd_r = 2; workers_spd -= 3;
+face-image: img/einheitsfront.jpg
+
+= Gründung der SAPD
+
+Aus Protest gegen die Tolerierungspolitik der SPD-Führung spaltet sich der linke Flügel ab und gründet die Sozialistische Arbeiterpartei Deutschlands (SAPD). Sie sucht das Bündnis zwischen SPD-Basis und KPD gegen den Faschismus.
+
+Wie begegnet die KPD der neuen Partei?
+
+- @sapd_buendnis: Die SAPD als Bündnispartner für die antifaschistische Einheitsfront gewinnen!
+- @sapd_abwerben: Die SAPD scharf kritisieren und ihre Mitglieder direkt für die KPD abwerben.
+- @sapd_neutral: Abwartend beobachten.
+
+@sapd_buendnis
+subtitle: +6 SPD-Beziehung, +5 RGO/ADGB, +4 Versöhnler
+on-arrival: spd_relation += 6; rgo_adgb_verhaeltnis += 5; versoehnler_strength += 4
+
+Gemeinsame Kundgebungen von KPD und SAPD stärken die Einheitsfrontbewegung.
+
+@sapd_abwerben
+subtitle: +4 Arbeiter-KPD, +4 Thälmann-Linie, -4 SPD-Beziehung
+on-arrival: workers_kpd += 4; thaelmann_strength += 4; spd_relation -= 4
+
+Ein Teil der enttäuschten linken Sozialdemokraten tritt direkt zur KPD über.
+
+@sapd_neutral
+subtitle: +2 Streikbereitschaft
+on-arrival: streikbereitschaft += 2
+
+Die KPD konzentriert sich auf die laufende Betriebsarbeit.

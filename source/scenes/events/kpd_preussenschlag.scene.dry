@@ -1,0 +1,38 @@
+title: Der Preußenschlag
+subtitle: Papens Staatsstreich gegen die preußische Regierung
+new-page: true
+tags: kpd_event
+view-if: year = 1932 and month = 7
+max-visits: 1
+face-image: img/rfb_mobilisierung.jpg
+
+= Der Preußenschlag
+
+Am 20. Juli 1932 setzt Reichskanzler Franz von Papen per Notverordnung die geschäftsführende preußische Regierung (SPD/Zentrum) ab und übernimmt die Kontrolle über Preußen und seine 90.000 Polizisten.
+
+Die KPD bietet SPD und ADGB sofort den Generalstreik an. Kommt die Arbeiterbewegung zum gemeinsamen Gegenschlag zusammen?
+
+- @generalstreik_preussen: Gemeinsamen Generalstreik mit SPD und ADGB auslösen!
+- @allein_streiken: Eigenständigen Proteststreik und Massendemonstrationen der KPD ausrufen.
+- @abwarten: Dem Verfassungsgericht und dem Zögern der SPD-Führung zusehen.
+
+@generalstreik_preussen
+choose-if: streikbereitschaft >= 65 and spd_relation >= 50 and rgo_adgb_verhaeltnis >= 5
+unavailable-subtitle: Benötigt Streikbereitschaft >= 65% (aktuell [+ streikbereitschaft +]%), SPD-Beziehung >= 50 (aktuell [+ spd_relation +]) und RGO/ADGB >= 5.
+subtitle: Löst das Generalstreiks-Sieg-Ending aus!
+on-arrival: generalstreik_sieg = 1
+go-to: game_over
+
+Entgegen dem Zögern der Reformisten schließen sich SPD-Basis, ADGB-Gewerkschaften und KPD-Betriebszellen zum sofortigen Generalstreik zusammen. Preußen steht still, Papens Staatsstreich bricht zusammen – die Arbeiterklasse stoppt die Konterrevolution!
+
+@allein_streiken
+subtitle: +8 Streikbereitschaft, +5 Arbeiter-KPD, +5 Erwerbslose-KPD, -15 Tsd. RFB
+on-arrival: streikbereitschaft += 8; workers_kpd += 5; unemployed_kpd += 5; rfb_strength -= 15
+
+Allein ohne den ADGB reicht es nicht zum Umsturz, doch unsere mutigen Proteste stärken das Ansehen der KPD in den Betrieben.
+
+@abwarten
+subtitle: -5 Streikbereitschaft, +10 Dissent in der Partei
+on-arrival: streikbereitschaft -= 5; thaelmann_dissent += 10; versoehnler_dissent += 10; prussian_police_loyalty -= 0.1
+
+Papen übernimmt kampflos die preußische Polizei. Ein schwerer Schlag für die gesamte Arbeiterbewegung.

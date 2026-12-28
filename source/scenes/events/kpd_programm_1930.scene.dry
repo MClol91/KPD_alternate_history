@@ -1,0 +1,35 @@
+title: Programm zur nationalen und sozialen Befreiung
+subtitle: Wahlkampf-Offensive gegen NSDAP und Young-Plan
+new-page: true
+tags: kpd_event
+view-if: year = 1930 and month = 8
+max-visits: 1
+face-image: img/rote_fahne.jpg
+
+= Programm zur nationalen und sozialen Befreiung
+
+Vor den Reichstagswahlen im September 1930 versucht die NSDAP, mit sozialer Demagogie und Nationalismus Wähler zu gewinnen. Die KPD veröffentlicht ihre „Programmerklärung zur nationalen und sozialen Befreiung des deutschen Volkes“.
+
+Wie setzen wir das Programm ein?
+
+- @soziale_befreiung: Vollen Fokus auf soziale Enteignung der Monopole, Arbeit und Brot!
+- @nationale_losung: Auch nationale Töne gegen Versailles anschlagen, um der NSDAP Wähler abzujagen.
+- @antifaschistischer_wahlkampf: Klare antifaschistische Einheitsfront gegen NSDAP und Notverordnungen.
+
+@soziale_befreiung
+subtitle: +6 Arbeiter-KPD, +5 Erwerbslose-KPD, +4 Streikbereitschaft
+on-arrival: workers_kpd += 6; unemployed_kpd += 5; streikbereitschaft += 4; socialism += 4
+
+Die sozialen Kernforderungen stärken die KPD in den Großstädten erheblich.
+
+@nationale_losung
+subtitle: +4 Neuer Mittelstand-KPD, +3 Landbevölkerung-KPD, -5 SPD-Beziehung, +5 Komintern
+on-arrival: new_middle_kpd += 4; rural_kpd += 3; spd_relation -= 5; komintern_einfluss += 5; linksopposition_dissent += 8
+
+Die KPD erreicht neue Schichten, stößt aber bei Teilen der Linken auf scharfe Kritik.
+
+@antifaschistischer_wahlkampf
+subtitle: +8 SPD-Beziehung, -4 NSDAP, +5 Versöhnler
+on-arrival: spd_relation += 8; workers_nsdap -= 2; new_middle_nsdap -= 2; versoehnler_strength += 5
+
+Der Wahlkampf wird zur geschlossenen Mobilmachung gegen den Faschismus.

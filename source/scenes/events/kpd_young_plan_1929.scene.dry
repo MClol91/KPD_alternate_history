@@ -1,0 +1,35 @@
+title: Young-Plan & Volksbegehren der Rechten
+subtitle: Reparationslasten für das arbeitende Volk?
+new-page: true
+tags: kpd_event
+view-if: year = 1929 and month = 8
+max-visits: 1
+face-image: img/reichstag_2.jpg
+
+= Young-Plan & Volksbegehren der Rechten
+
+Die Reichsregierung handelt den neuen Young-Plan über die deutschen Reparationszahlungen aus. Gleichzeitig starten DNVP, Stahlhelm und NSDAP ein chauvinistisches „Freiheitsgesetz“-Volksbegehren dagegen.
+
+Welche Position bezieht die KPD?
+
+- @gegen_beide: „Gegen Young-Plan und gegen Hakenkreuz!“ – eigenständige Klassenposition.
+- @gegen_rechts_fokus: Hauptstoß gegen die nationalistische Hetze von Hugenberg und Hitler.
+- @sozial_programm_young: Streichung der Reparationen durch Enteignung der Kriegsgewinnler fordern.
+
+@gegen_beide
+subtitle: +4 Arbeiter-KPD, +4 Streikbereitschaft, +4 Thälmann-Linie
+on-arrival: workers_kpd += 4; streikbereitschaft += 4; thaelmann_strength += 4
+
+Die KPD lehnt sowohl die Belastung der Arbeiter durch den Young-Plan als auch die rechte Demagogie ab.
+
+@gegen_rechts_fokus
+subtitle: +6 SPD-Beziehung, -4 NSDAP-Zustimmung, +4 Versöhnler
+on-arrival: spd_relation += 6; workers_nsdap -= 2; rural_nsdap -= 2; versoehnler_strength += 4
+
+Unsere Aufklärung entlarvt das Bündnis von Schwerindustrie und NSDAP.
+
+@sozial_programm_young
+subtitle: +3 Arbeiter-KPD, +3 Erwerbslose-KPD, +4 Sozialismus
+on-arrival: workers_kpd += 3; unemployed_kpd += 3; socialism += 4
+
+„Die Reichen sollen zahlen!“ findet starken Anklang in den Betrieben.

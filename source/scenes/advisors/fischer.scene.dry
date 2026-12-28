@@ -1,0 +1,32 @@
+title: Ruth Fischer
+is-pinned-card: true
+tags: advisor
+card-image: img/portraits/FischerRuth.jpg
+view-if: fischer_advisor = 1
+new-page: true
+
+= Ruth Fischer
+
+Ruth Fischer, Wortführerin der Linksopposition (Leninbund-nah), verbindet scharfe Kapitalismuskritik mit offener Ablehnung der stalinistischen Bürokratisierung in der Komintern.
+
+- @moskau_kritik
+- @rev_betriebsraete
+- @root: Zurück zum Hauptmenü
+
+@moskau_kritik
+title: Kritik am Moskauer Apparat
+subtitle: -12 Komintern-Einfluss, +8 Linksopposition, +6 Thälmann-Dissent.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : Nächste Berateraktion in [+ advisor_action_timer +] Monaten. ?]
+on-arrival: advisor_action_timer = 5; komintern_einfluss -= 12; linksopposition_strength += 8; thaelmann_dissent += 6
+
+In flammenden Reden fordert Fischer die Wiederherstellung innerparteilicher Demokratie und Unabhängigkeit von Moskauer Weisungen.
+
+@rev_betriebsraete
+title: Revolutionäre Betriebsräte
+subtitle: +6 Streikbereitschaft, +3 Arbeiter-KPD.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : Nächste Berateraktion in [+ advisor_action_timer +] Monaten. ?]
+on-arrival: advisor_action_timer = 5; streikbereitschaft += 6; workers_kpd += 3; linksopposition_strength += 4
+
+Rätebasis statt Apparat: Radikale Betriebsräte bereiten eigenständige Arbeitskämpfe vor.

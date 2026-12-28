@@ -1,0 +1,50 @@
+title: Januar 1933: Entscheidung über Deutschland
+subtitle: Hindenburg verhandelt mit Hitler über das Kanzleramt
+new-page: true
+tags: kpd_event
+priority: 3
+view-if: year = 1933 and month >= 1
+max-visits: 1
+face-image: img/reichstag_2.jpg
+
+= Januar 1933: Entscheidung über Deutschland
+
+[? if kpd_in_government == 1 or in_einheitsfront == 1 or in_raeterepublik == 1 : Die Arbeiterbewegung hält die Schalthebel der Macht fest in den Händen. Hitlers Traum von der Diktatur ist gescheitert, die Republik der Werktätigen ist gesichert. ?]
+[? if kpd_in_government == 0 and in_einheitsfront == 0 and in_raeterepublik == 0 : Ende Januar 1933 drängen Großindustrie, Junker und die Kamarilla um Papen Reichspräsident Hindenburg dazu, Adolf Hitler zum Reichskanzler zu ernennen. Es ist die letzte Stunde vor der faschistischen Machtergreifung. ?]
+
+- @sieg_gesichert: Die Arbeiterregierung hat den Faschismus verhindert!
+- @letzter_generalstreik: Letzter Versuch: Landesweiten Generalstreik mit SPD und ADGB ausrufen!
+- @letzter_aufstand: Letzter Versuch: Bewaffneter Aufstand des RFB!
+- @hitler_ernannt: Hitler wird ernannt – Übergang in die Entscheidungsschlacht.
+
+@sieg_gesichert
+view-if: kpd_in_government == 1 or in_einheitsfront == 1 or in_raeterepublik == 1
+on-arrival: einheitsfront_sieg = 1
+go-to: game_over
+
+Gemeinsam haben die Arbeiterorganisationen den Faschismus gestoppt und den Weg in eine sozialistische Zukunft geebnet.
+
+@letzter_generalstreik
+view-if: kpd_in_government == 0 and in_einheitsfront == 0 and in_raeterepublik == 0
+choose-if: streikbereitschaft >= 70 and rgo_adgb_verhaeltnis >= 0
+unavailable-subtitle: Benötigt Streikbereitschaft >= 70% (aktuell [+ streikbereitschaft +]%) und RGO/ADGB >= 0 (aktuell [+ rgo_adgb_verhaeltnis +]).
+on-arrival: generalstreik_sieg = 1
+go-to: game_over
+
+In letzter Minute stehen Millionen Arbeiter in ganz Deutschland auf. Eisenbahnen, Zechen und Fabriken stehen still – Hindenburg muss die Ernennung Hitlers zurückziehen!
+
+@letzter_aufstand
+view-if: kpd_in_government == 0 and in_einheitsfront == 0 and in_raeterepublik == 0
+choose-if: rfb_strength >= 260
+unavailable-subtitle: RFB zu schwach (mind. 260 Tsd. benötigt, aktuell [+ rfb_strength +]).
+on-arrival: in_raeterepublik = 1; raeterepublik_sieg = 1; kpd_position = "Räterepublik"
+go-to: game_over
+
+Der Rotfrontkämpferbund schlägt los, bevor die SA die Macht übernehmen kann. Die Arbeiterräte übernehmen die Führung.
+
+@hitler_ernannt
+view-if: kpd_in_government == 0 and in_einheitsfront == 0 and in_raeterepublik == 0
+on-arrival: chancellor = "Hitler"; chancellor_party = "NSDAP"
+go-to: hitler_takes_power
+
+Hindenburg ernennt Adolf Hitler zum Reichskanzler.

@@ -1,0 +1,29 @@
+title: Konferenz von Lausanne
+subtitle: Das faktische Ende der deutschen Reparationszahlungen
+new-page: true
+tags: kpd_event
+view-if: year = 1932 and month = 6
+max-visits: 1
+on-arrival: reparations = -2;
+face-image: img/reichstag_2.jpg
+
+= Konferenz von Lausanne
+
+Auf der Konferenz von Lausanne werden die deutschen Reparationszahlungen faktisch beendet. Doch die Früchte dieser Entlastung kommen zu spät für die von Arbeitslosigkeit und Notverordnungen zermürbte Bevölkerung.
+
+Wie kommentiert die KPD das Ergebnis?
+
+- @soziale_entlastung: Sofortige Umverteilung der gesparten Milliarden für Erwerbslose und Löhne fordern!
+- @imperialismus_kritik: Den Schuldenabbau als Manöver zur Rettung des deutschen Kapitals entlarven.
+
+@soziale_entlastung
+subtitle: +4 Erwerbslose-KPD, +4 Streikbereitschaft
+on-arrival: unemployed_kpd += 4; streikbereitschaft += 4
+
+Die Forderung „Kein Pfennig für Rüstung – alles für Arbeit und Brot!“ findet starken Zuspruch.
+
+@imperialismus_kritik
+subtitle: +4 Arbeiter-KPD, +4 Komintern-Einfluss
+on-arrival: workers_kpd += 4; komintern_einfluss += 4
+
+Die Parteipresse ordnet die Verhandlungen in die Krise des Weltkapitalismus ein.

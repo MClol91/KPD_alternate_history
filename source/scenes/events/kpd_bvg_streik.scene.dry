@@ -1,0 +1,35 @@
+title: Der Berliner BVG-Streik
+subtitle: Verkehrsstreik in der Reichshauptstadt
+new-page: true
+tags: kpd_event
+view-if: year = 1932 and month = 11
+max-visits: 1
+face-image: img/streikkassen.jpg
+
+= Der Berliner BVG-Streik
+
+Im November 1932 stehen bei den Berliner Verkehrsbetrieben (BVG) massive Lohnkürzungen bevor. Die Belegschaft will streiken, doch der ADGB-Vorstand zögert. Gleichzeitig versucht die nationalsozialistische NSBO, sich an den Streik anzuhängen.
+
+Wie handelt die KPD?
+
+- @adgb_einheit_bvg: Mit den sozialdemokratischen Kollegen für einen gemeinsamen Streik ohne die Nazis kämpfen!
+- @rgo_allein_bvg: RGO-Streik durchziehen – auch wenn die NSBO parallel agiert.
+- @streik_abblasen: Dem Druck der Polizei nachgeben und den Streik abbrechen.
+
+@adgb_einheit_bvg
+subtitle: +10 RGO/ADGB, +8 SPD-Beziehung, +8 Streikbereitschaft, -6 Komintern-Einfluss
+on-arrival: rgo_adgb_verhaeltnis += 10; spd_relation += 8; streikbereitschaft += 8; komintern_einfluss -= 6; versoehnler_strength += 6
+
+Die Streikleitung grenzt die NSBO konsequent aus und gewinnt dadurch viele ADGB-Gewerkschafter für eine geschlossene Abwehrfront.
+
+@rgo_allein_bvg
+subtitle: +6 Streikbereitschaft, +4 Arbeiter-KPD, -10 SPD-Beziehung, -5 Neuer Mittelstand-KPD
+on-arrival: streikbereitschaft += 6; workers_kpd += 4; spd_relation -= 10; new_middle_kpd -= 5; thaelmann_strength += 5
+
+Berlin steht tagelang still, doch die zeitweilige Parallelität mit der NSBO an den Streikposten wird von der bürgerlichen und sozialdemokratischen Presse heftig gegen die KPD ausgeschlachtet.
+
+@streik_abblasen
+subtitle: -6 Streikbereitschaft, -4 Arbeiter-KPD
+on-arrival: streikbereitschaft -= 6; workers_kpd -= 4; thaelmann_dissent += 8
+
+Die Enttäuschung bei den Verkehrsarbeitern ist groß.

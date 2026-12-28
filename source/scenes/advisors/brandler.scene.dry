@@ -1,0 +1,32 @@
+title: Heinrich Brandler
+is-pinned-card: true
+tags: advisor
+card-image: img/portraits/BrandlerHeinrich.jpg
+view-if: brandler_advisor = 1
+new-page: true
+
+= Heinrich Brandler
+
+Heinrich Brandler, Wortführer der Rechten Opposition (KPO), plädiert für pragmatische Gewerkschaftsarbeit, konkrete Übergangsforderungen und ein festes Bündnis mit der SPD gegen den Faschismus.
+
+- @betriebsraete_offensive
+- @adgb_buendnis
+- @root: Zurück zum Hauptmenü
+
+@betriebsraete_offensive
+title: Betriebsräte-Offensive
+subtitle: +6 Streikbereitschaft, +6 RGO/ADGB-Verhältnis, +4 Arbeiter-Zustimmung.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : Nächste Berateraktion in [+ advisor_action_timer +] Monaten. ?]
+on-arrival: advisor_action_timer = 5; streikbereitschaft += 6; rgo_adgb_verhaeltnis += 6; workers_kpd += 4; kpo_strength += 5
+
+Unsere Genossen gewinnen als verlässliche Interessenvertreter der Belegschaften zahlreiche Sitze in den Betriebsräten.
+
+@adgb_buendnis
+title: Bündnis mit dem ADGB
+subtitle: +10 RGO/ADGB-Verhältnis, +8 SPD-Beziehung, -8 Komintern-Einfluss.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : Nächste Berateraktion in [+ advisor_action_timer +] Monaten. ?]
+on-arrival: advisor_action_timer = 5; rgo_adgb_verhaeltnis += 10; spd_relation += 8; komintern_einfluss -= 8; thaelmann_dissent += 6
+
+In den Gewerkschaftshäusern werden gemeinsame Abwehrkomitees vereinbart – sehr zum Missfallen der Moskauer Leitung.

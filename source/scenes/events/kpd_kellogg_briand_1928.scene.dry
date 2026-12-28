@@ -1,0 +1,35 @@
+title: Kellogg-Briand-Pakt & Kriegsgefahr
+subtitle: Imperialistische Diplomatie oder Frieden mit der Sowjetunion?
+new-page: true
+tags: kpd_event
+view-if: year = 1928 and month = 12
+max-visits: 1
+face-image: img/reichstag_2.jpg
+
+= Kellogg-Briand-Pakt & Kriegsgefahr
+
+Die Großmächte unterzeichnen den Kellogg-Briand-Pakt zur Ächtung des Krieges, schließen die Sowjetunion jedoch zunächst aus dem Konzert der Mächte aus, während in Deutschland heimlich weiter gerüstet wird.
+
+Wie bewertet die KPD diesen Vertrag?
+
+- @entlarven_pakt: Als imperialistisches Täuschungsmanöver entlarven und Abrüstung fordern!
+- @udssr_einbindung: Für sofortige diplomatische und wirtschaftliche Öffnung zur UdSSR werben.
+- @pazifismus_fokus: Gemeinsame Antikriegs-Erklärung mit linken Sozialdemokraten verabschieden.
+
+@entlarven_pakt
+subtitle: +5 Komintern-Einfluss, +3 Arbeiter-KPD, +3 Pazifismus
+on-arrival: komintern_einfluss += 5; workers_kpd += 3; pacifism += 3
+
+*Die Rote Fahne* geißelt den Pakt als Deckmantel für neue Rüstungspläne gegen die Sowjetunion.
+
+@udssr_einbindung
+subtitle: +2 Sowjet-Beziehung, +4 Streikbereitschaft
+on-arrival: soviet_relation += 2; streikbereitschaft += 4; workers_kpd += 2
+
+Die Forderung nach friedlicher Zusammenarbeit mit der UdSSR findet Anklang bei Industriearbeitern.
+
+@pazifismus_fokus
+subtitle: +5 SPD-Beziehung, +3 Neuer Mittelstand-KPD, -4 Komintern-Einfluss
+on-arrival: spd_relation += 5; new_middle_kpd += 3; komintern_einfluss -= 4
+
+Pazifisten, *Weltbühne*-Autoren und KPD-Abgeordnete treten gemeinsam gegen den Militarismus auf.

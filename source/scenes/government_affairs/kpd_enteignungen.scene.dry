@@ -1,0 +1,35 @@
+title: Enteignung von Konzernen & Junkern
+new-page: true
+is-card: true
+tags: kpd_govt_affairs
+view-if: (kpd_in_government = 1 or in_einheitsfront = 1) and kpd_enteignungen_timer <= 0
+on-arrival: month_actions += 1; kpd_enteignungen_timer = 5;
+card-image: img/kpd_fuehrung.jpg
+subtitle: Überführung der Schlüsselindustrien und Großgüter in Volkseigentum.
+
+= Enteignung von Konzernen & Junkern
+
+Solange die Montanbarone und ostelbischen Junker ihre wirtschaftliche Macht behalten, droht der Arbeiterregierung jederzeit Sabotage und Putsch.
+
+- @konzerne_enteignen: Schwerindustrie, Großbanken und Rüstungskonzerne verstaatlichen!
+- @junker_enteignen: Ostelbischen Großgrundbesitz enteignen und an Landarbeiter verteilen!
+- @nothing: Vorerst keine Enteignungen
+- @easy_discard
+
+@konzerne_enteignen
+subtitle: +1 Enteignungen, +6 Arbeiter-KPD, +6 Sozialismus, +2 Putschgefahr
+on-arrival: enteignungen += 1; nationalization_progress += 1; workers_kpd += 6; socialism += 6; coup_progress += 2; capital_strike_progress += 2
+
+Krupp, IG Farben und die Großbanken werden in Volkseigentum überführt.
+
+@junker_enteignen
+subtitle: +1 Enteignungen, +10 Landbevölkerung-KPD, +1 Bodenreform
+on-arrival: enteignungen += 1; land_reform += 1; rural_kpd += 10; rural_dnvp -= 5; coup_progress += 1
+
+Die Macht des reaktionären preußischen Adels wird auf dem Land endgültig gebrochen.
+
+@nothing
+
+Wir verzichten vorerst auf Enteignungsdekrete.
+
+- @return: Weiter...

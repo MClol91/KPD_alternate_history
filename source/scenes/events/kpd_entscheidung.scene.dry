@@ -1,0 +1,48 @@
+title: Stunde der Entscheidung
+subtitle: Faschismus und Kapitalismus stehen am Scheideweg
+new-page: true
+tags: kpd_event
+priority: 4
+view-if: kpd_entscheidung_timer <= 0 and (year >= 1932 or (year >= 1931 and unemployed >= 25 and (streikbereitschaft >= 75 or (spd_relation >= 60 and rgo_adgb_verhaeltnis >= 15) or rfb_strength >= 280)))
+max-visits: 3
+face-image: img/rfb_mobilisierung.jpg
+
+= Stunde der Entscheidung
+
+Die Republik von Weimar liegt in den letzten Zügen. Die Betriebe brodeln, die Straßen sind umkämpft, und die faschistische Reaktion drängt nach der Macht. Unsere Vorbereitungen in den Betrieben, im Rotfrontkämpferbund und in den Verhandlungen mit der übrigen Arbeiterbewegung erlauben es jetzt, die historische Wende zu erzwingen.
+
+Welchen Weg schlägt die KPD ein?
+
+- @einheitsfront_regierung: Eine Einheitsfront-Regierung mit Planwirtschaft und Enteignungen bilden!
+- @generalstreik_ausrufen: Den landesweiten Generalstreik gegen den Faschismus ausrufen!
+- @raeterepublik_ausrufen: Den revolutionären Aufstand wagen und die Deutsche Räterepublik ausrufen!
+- @weiterkaempfen: Noch nicht losschlagen – den Kampf in den Betrieben fortsetzen.
+
+@einheitsfront_regierung
+choose-if: spd_relation >= 55 and rgo_adgb_verhaeltnis >= 15 and (kpd_r + spd_r >= 45 or workers_kpd >= 35)
+unavailable-subtitle: Benötigt SPD-Beziehung >= 55 (aktuell [+ spd_relation +]), RGO/ADGB >= 15 (aktuell [+ rgo_adgb_verhaeltnis +]) und KPD+SPD >= 45% oder Arbeiter-KPD >= 35.
+on-arrival: in_einheitsfront = 1; kpd_in_government = 1; planwirtschaft = 1; enteignungen = 1; einheitsfront_sieg = 1; kpd_position = "Einheitsfront-Regierung"
+go-to: game_over
+
+KPD, SPD und freie Gewerkschaften bilden eine geschlossene Arbeiter- und Einheitsfront-Regierung. Per Notverordnung werden die Großbanken, die Schwerindustrie und der Großgrundbesitz der Junker enteignet, die SA zerschlagen und eine demokratische Planwirtschaft eingeleitet. Der Faschismus ist geschlagen.
+
+@generalstreik_ausrufen
+choose-if: streikbereitschaft >= 75 and rgo_adgb_verhaeltnis >= 5 and rfb_strength >= 150
+unavailable-subtitle: Benötigt Streikbereitschaft >= 75% (aktuell [+ streikbereitschaft +]%), RGO/ADGB >= 5 (aktuell [+ rgo_adgb_verhaeltnis +]) und RFB >= 150 Tsd.
+on-arrival: generalstreik_sieg = 1
+go-to: game_over
+
+Aus den Großbetrieben, Häfen und Bergwerken schallt der Ruf zum Generalstreik durch ganz Deutschland. RGO und ADGB stehen Seite an Seite, Eisenbahnen und Kraftwerke stehen still. Ohne Unterstützung bricht der faschistische Putschversuch zusammen – die Arbeiterklasse hat die Republik vor dem Untergang gerettet.
+
+@raeterepublik_ausrufen
+choose-if: rfb_strength >= 280 and rfb_militancy >= 0.7 and streikbereitschaft >= 70 and workers_kpd >= 35
+unavailable-subtitle: Benötigt RFB >= 280 Tsd., RFB-Militanz >= 0.7, Streikbereitschaft >= 70% und Arbeiter-KPD >= 35.
+on-arrival: in_raeterepublik = 1; raeterepublik_sieg = 1; kpd_position = "Räterepublik"
+go-to: game_over
+
+In Berlin, dem Ruhrgebiet und Sachsen übernehmen Arbeiter- und Soldatenräte die Macht. Der stark angewachsene Rotfrontkämpferbund entwaffnet SA und Stahlhelm, während die Belegschaften die Fabriken in eigene Regie nehmen. Auf den Trümmern der alten Ordnung entsteht die Deutsche Räterepublik.
+
+@weiterkaempfen
+on-arrival: kpd_entscheidung_timer = 6
+
+Wir warten noch auf einen günstigeren Moment und bauen unsere Positionen in den nächsten 6 Monaten weiter aus.

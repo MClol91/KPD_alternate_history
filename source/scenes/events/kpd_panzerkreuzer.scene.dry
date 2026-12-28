@@ -1,0 +1,37 @@
+title: Volksbegehren gegen den Panzerkreuzer A
+subtitle: „Kinderspeisung statt Panzerkreuzer!“
+new-page: true
+tags: kpd_event
+view-if: year = 1928 and month >= 8
+max-visits: 1
+face-image: img/rote_fahne.jpg
+
+= Volksbegehren gegen den Panzerkreuzer A
+
+Obwohl die SPD im Wahlkampf noch gegen den Bau neuer Kriegsschiffe geworben hat, stimmt ihre neue Reichsregierung dem Bau des Panzerkreuzers A zu. Die Empörung unter den Arbeiterinnen und Arbeitern ist groß.
+
+Die KPD startet ein Volksbegehren gegen den Panzerkreuzerbau. Wie führen wir die Kampagne?
+
+- @volksbegehren_offensiv: Massive Kampagne „Kinderspeisung statt Panzerkreuzer!“ in allen Betrieben.
+- @spd_basis_einladen: Sozialdemokratische Arbeiter direkt zum gemeinsamen Unterschreiben einladen.
+- @zurueckhaltend: Kampagne nur im eigenen Parteimilieu führen.
+
+@volksbegehren_offensiv
+subtitle: -1 Ressourcen, +5 Arbeiter-KPD, +4 Streikbereitschaft, -5 SPD-Beziehung
+choose-if: resources >= 1
+unavailable-subtitle: Nicht genügend Ressourcen.
+on-arrival: resources -= 1; workers_kpd += 5; streikbereitschaft += 4; spd_relation -= 5; pacifism += 1
+
+Über eine Million Menschen tragen sich ein. Der Wortbruch der SPD-Minister treibt viele enttäuschte Arbeiter zur KPD.
+
+@spd_basis_einladen
+subtitle: +4 SPD-Beziehung, +3 Arbeiter-KPD, +5 RGO/ADGB
+on-arrival: spd_relation += 4; workers_kpd += 3; rgo_adgb_verhaeltnis += 5
+
+Viele sozialdemokratische Gewerkschafter unterstützen unsere Forderung nach Kinderspeisung statt Rüstung.
+
+@zurueckhaltend
+subtitle: +2 Arbeiter-KPD
+on-arrival: workers_kpd += 2
+
+Das Volksbegehren bleibt auf die KPD-Hochburgen beschränkt und erreicht nicht das nötige Quorum.

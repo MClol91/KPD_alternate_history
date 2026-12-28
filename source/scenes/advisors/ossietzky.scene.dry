@@ -1,0 +1,32 @@
+title: Carl von Ossietzky
+is-pinned-card: true
+tags: advisor
+card-image: img/portraits/OssietzkyCarl.jpg
+view-if: ossietzky_advisor = 1
+new-page: true
+
+= Carl von Ossietzky
+
+Carl von Ossietzky, Herausgeber der *Weltbühne*, ist kein Parteimitglied, steht der KPD im Kampf gegen Militarismus und Faschismus aber als mutiger Bündnispartner nahe.
+
+- @reichswehr_enthuellung
+- @appell_intelligenz
+- @root: Zurück zum Hauptmenü
+
+@reichswehr_enthuellung
+title: Geheime Reichswehr-Aufrüstung enthüllen
+subtitle: +1 Aufgedeckte Aufrüstung, -0.05 Reichswehr-Loyalität, +4 Neuer Mittelstand-KPD, +6 SPD-Beziehung.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : Nächste Berateraktion in [+ advisor_action_timer +] Monaten. ?]
+on-arrival: advisor_action_timer = 5; rearmament_exposed += 1; reichswehr_loyalty -= 0.05; new_middle_kpd += 4; spd_relation += 6
+
+Die *Weltbühne* veröffentlicht brisante Recherchen über illegale Rüstungsprojekte der Reichswehr – ein Skandal, der die Linke aufrüttelt.
+
+@appell_intelligenz
+title: Appell an die linke Intelligenz
+subtitle: +5 Neuer Mittelstand-KPD, +5 SPD-Beziehung, -4 Komintern-Einfluss.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : Nächste Berateraktion in [+ advisor_action_timer +] Monaten. ?]
+on-arrival: advisor_action_timer = 5; new_middle_kpd += 5; spd_relation += 5; komintern_einfluss -= 4
+
+Intellektuelle, Juristen und Journalisten schließen sich dem Aufruf zur Verteidigung gegen den Faschismus an.

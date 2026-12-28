@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta prefix="ifiction: http://babel.ifarchive.org/protocol/iFiction/"
         property="ifiction:ifid" content="7FCDF039-2B77-4179-B795-CBAFA65253AA">
-    <title>Social Democracy: An Alternate History - Autumn Chen</title>
+    <title>KPD: Eine alternative Geschichte (1928–1934)</title>
     <link rel="stylesheet" type="text/css" href="game.css">
     <script src="jquery-1.11.1.min.js"></script>
     <script src="d3.v7.min.js"></script>
@@ -27,6 +27,7 @@
         <div class="music_player">
             <h3 id="music_header_text">Music</h3>
             <p><span id="currently_playing_text">Currently playing:</span> <span id="currently_playing"></span></p>
+            <audio id="kpd_audio_el" controls style="width: 100%; margin: 6px 0;"></audio>
             <p><label for="volume" id="volume_label">Volume:</label><input style="vertical-align:-0.25em;" type="range" min="0" max="100" value="100" id="volume" name="volume" oninput="window.setVolume(this.value);"></p>
 
             <!-- icon sources: https://icons.getbootstrap.com/ -->
@@ -43,7 +44,7 @@
         <span id="next_song_text">Next song</span></button>
             </p>
         </div>
-            <h3 id="settings_text">Settings</h3>
+            <h3 id="settings_text">Einstellungen</h3>
             <table>
                 <tr>
                     <td id="language_text">Language (will restart game):</td>
@@ -65,16 +66,16 @@
                 </tr>
                 <tr>
                     <td id="backgrounds_text">
-                        Backgrounds:
+                        Hintergründe:
                     </td>
                     <td>
-                        <label class="label_on" for="backgrounds_yes">On</label>
+                        <label class="label_on" for="backgrounds_yes">An</label>
                     </td>
                     <td>
                         <input type="radio" id="backgrounds_yes" name="backgrounds" value="1" onclick="window.enableBg();">
                     </td>
                     <td>
-                        <label class="label_off" for="backgrounds_no">Off</label>
+                        <label class="label_off" for="backgrounds_no">Aus</label>
                     </td>
                     <td>
                         <input type="radio" id="backgrounds_no" name="backgrounds" value="0" onclick="window.disableBg();">
@@ -85,15 +86,15 @@
                 </tr>
                 <tr>
                     <td id="event_images_text">
-                        Event images:
+                        Ereignisbilder:
                     <td>
-                        <label  class="label_on" for="images_yes">On</label>
+                        <label  class="label_on" for="images_yes">An</label>
                     </td>
                     <td>
                         <input type="radio" id="images_yes" name="images" value="1" onclick="window.enableImages();">
                     </td>
                     <td>
-                        <label class="label_off" for="images_no">Off</label>
+                        <label class="label_off" for="images_no">Aus</label>
                     </td>
                     <td>
                         <input type="radio" id="images_no" name="images" value="0" onclick="window.disableImages();">
@@ -105,16 +106,16 @@
  
                 <tr>
                     <td id="animations_text">
-                        Animations:
+                        Animationen:
                     </td>
                     <td>
-                        <label  class="label_on" for="animate_yes">On</label>
+                        <label  class="label_on" for="animate_yes">An</label>
                     </td>
                     <td>
                         <input type="radio" id="animate_yes" name="animate" value="1" onclick="window.enableAnimate();">
                     </td>
                     <td>
-                        <label class="label_off" for="animate_no">Off</label>
+                        <label class="label_off" for="animate_no">Aus</label>
                     </td>
                     <td>
                         <input type="radio" id="animate_no" name="animate" value="0" onclick="window.disableAnimate();">
@@ -125,16 +126,16 @@
                 </tr>
                 <tr>
                     <td id="music_text">
-                        Music:
+                        Musik:
                     </td>
                     <td>
-                        <label  class="label_on" for="audio_yes">On</label>
+                        <label  class="label_on" for="audio_yes">An</label>
                     </td>
                     <td>
                         <input type="radio" id="audio_yes" name="audio" value="1" onclick="window.enableAudio();">
                     </td>
                     <td>
-                        <label class="label_off" for="audio_no">Off</label>
+                        <label class="label_off" for="audio_no">Aus</label>
                     </td>
                     <td>
                         <input type="radio" id="audio_no" name="audio" value="0" onclick="window.disableAudio();">
@@ -145,16 +146,16 @@
                 </tr>
                 <tr>
                     <td id="color_scheme_text">
-                        Color scheme:
+                        Farbschema:
                     </td>
                     <td>
-                        <label id="light_mode_label" for="light_mode">Light mode</label>
+                        <label id="light_mode_label" for="light_mode">Hell</label>
                     </td>
                     <td>
                         <input type="radio" id="light_mode" name="ld_mode" value="1" onclick="window.enableLightMode();">
                     </td>
                     <td>
-                        <label id="dark_mode_label" for="dark_mode">Dark mode</label>
+                        <label id="dark_mode_label" for="dark_mode">Dunkel</label>
                     </td>
                     <td>
                         <input type="radio" id="dark_mode" name="ld_mode" value="0" onclick="window.enableDarkMode();">
@@ -165,14 +166,14 @@
                 </tr>
                 <tr>
                     <td id="font_size_text">
-                        Font size:
+                        Schriftgröße:
                     </td>
 
                     <td colspan=2>
-                        <button onclick="window.decreaseFontSize();" id="decrease_font_button"><b>-</b> Decrease font size</button>
+                        <button onclick="window.decreaseFontSize();" id="decrease_font_button"><b>-</b> verkleinern</button>
                     </td>
                     <td colspan=2>
-                        <button onclick="window.increaseFontSize();" id="increase_font_button"><b>+</b> Increase font size</button>
+                        <button onclick="window.increaseFontSize();" id="increase_font_button"><b>+</b> vergrößern</button>
                     </td>
                     <td>
                         <span id="font_size_value"></span>
@@ -184,7 +185,7 @@
 
                 <tr>
                     <td>
-                        <button onclick="window.hideOptions();" class="close_button">Close</button>
+                        <button onclick="window.hideOptions();" class="close_button">Schließen</button>
                     </td>
                     <td></td>
                     <td></td>
@@ -357,22 +358,45 @@
     <div id='page'>
         <div id="mid_panel">
             <header>
-                <h1 id="game-title">Social Democracy: An Alternate History</h1>
-                <h2 id="game-author">Autumn Chen</h2>
+                <h1 id="game-title">KPD: Eine alternative Geschichte</h1>
+                <h2 id="game-author">Daniel Johr</h2>
+                <div id="game-inspiration">Fork von „Social Democracy: An Alternate History“ – made by Autumn Chen</div>
 
                 <div id="header-links">
-                    <a id="stats-link" onclick="window.showStats();" href="#">Library</a>
-                    <a id="save-link" onclick="dendryUI.showSaveSlots();" href="#">Save/Load</a>
-                    <a id="options-link"  onclick="window.showOptions();" href="#">Options</a>
+                    <a id="stats-link" onclick="window.showStats();" href="#">Archiv</a>
+                    <a id="save-link" onclick="dendryUI.showSaveSlots();" href="#">Speichern/Laden</a>
+                    <a id="options-link"  onclick="window.showOptions();" href="#">Einstellungen</a>
+                    <a id="music-quick-link" onclick="window.togglePausePlay(); return false;" href="#">♫ Musik</a>
+                    <a id="lang-quick-link" onclick="window.toggleLanguage(); return false;" href="#">EN</a>
                 </div>
             </header>
+            <div id="kpd_music_bar">
+                <div class="kpd_music_row">
+                    <button id="kpd_rew_btn" onclick="window.seekAudio(-10);" title="-10s zurückspulen">⏪</button>
+                    <button id="kpd_play_btn" onclick="window.togglePausePlay();" title="Play / Pause">▶</button>
+                    <button id="kpd_fwd_btn" onclick="window.seekAudio(10);" title="+10s vorspulen">⏩</button>
+                    <select id="kpd_track_select" onchange="window.selectSong(this.value);" aria-label="Lied auswählen">
+                        <option value="music/kpd/Warszawianka_1928.mp3">Warszawianka (1928)</option>
+                        <option value="music/kpd/Zur_Sonne_zur_Freiheit_1928.mp3">Brüder, zur Sonne, zur Freiheit (1928)</option>
+                        <option value="music/kpd/Arbeiter_von_Wien.mp3">Die Arbeiter von Wien</option>
+                        <option value="music/kpd/Internationale_de.ogg">Die Internationale (Deutsch)</option>
+                        <option value="music/kpd/A_las_barricadas.ogg">A las barricadas (Instrumental)</option>
+                    </select>
+                    <button id="kpd_next_btn" onclick="window.shuffle();" title="Nächstes Lied">⏭</button>
+                    <input id="kpd_vol_slider" type="range" min="0" max="100" value="70" oninput="window.setVolume(this.value);" title="Lautstärke">
+                </div>
+                <div class="kpd_music_row">
+                    <input id="kpd_seek_slider" type="range" min="0" max="100" value="0" oninput="window.seekToPercent(this.value);" title="Spulen">
+                    <span id="kpd_time_disp">0:00 / 0:00</span>
+                </div>
+            </div>
             <div id="tools_wrapper">
                 <div id='stats_sidebar' class='tools left'>
                     <div class="tab_container">
-                        <button class="tab_button active" id="main_tab" onclick="window.changeTab('status', 'main_tab');">Main</button>
-                        <button class="tab_button" id="politics_tab" onclick="window.changeTab('status.politics', 'politics_tab');">Politics</button>
-                        <button class="tab_button" id="paramilitary_tab" onclick="window.changeTab('status.paramilitaries', 'paramilitary_tab');">Defense</button>
-                        <button class="tab_button" id="poll_tab" onclick="window.changeTab('status.polls', 'poll_tab');">Polls</button>
+                        <button class="tab_button active" id="main_tab" onclick="window.changeTab('status', 'main_tab');">Status</button>
+                        <button class="tab_button" id="politics_tab" onclick="window.changeTab('status.politics', 'politics_tab');">Politik</button>
+                        <button class="tab_button" id="paramilitary_tab" onclick="window.changeTab('status.paramilitaries', 'paramilitary_tab');">Wehr</button>
+                        <button class="tab_button" id="poll_tab" onclick="window.changeTab('status.polls', 'poll_tab');">Wahlen</button>
                     </div>
                     <div id="qualities">
                     </div>

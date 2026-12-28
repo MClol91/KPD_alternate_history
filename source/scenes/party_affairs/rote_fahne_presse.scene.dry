@@ -1,0 +1,46 @@
+title: Die Rote Fahne & Arbeiterpresse
+new-page: true
+is-card: true
+tags: kpd_party_affairs
+view-if: rote_fahne_presse_timer <= 0
+on-arrival: month_actions += 1; rote_fahne_presse_timer = 4;
+card-image: img/rote_fahne.jpg
+subtitle: Agitation durch Parteipresse, AIZ und Betriebszeitungen.
+
+= Die Rote Fahne & Arbeiterpresse
+
+*Die Rote Fahne* ist das Zentralorgan der Partei, ergänzt durch die *Arbeiter-Illustrierte-Zeitung* (AIZ) und unzählige Betriebszeitungen. Worauf legen wir den Schwerpunkt?
+
+- @massenauflage: Massenauflage für Großbetriebe und Stempelstellen drucken
+- @aiz_angestellte: AIZ-Kampagne für Angestellte, Frauen und Kulturschaffende
+- @sonderausgabe_nsdap: Sonderausgabe gegen Lügen und Terror der NSDAP
+- @nothing: Regulären Vertrieb fortsetzen
+- @easy_discard
+
+@massenauflage
+choose-if: resources > 0
+unavailable-subtitle: Nicht genügend Ressourcen.
+subtitle: -1 Ressourcen, +4 Arbeiter-KPD, +3 Erwerbslose-KPD, +3 Streikbereitschaft
+on-arrival: resources -= 1; workers_kpd += 4*(1 - dissent); unemployed_kpd += 3*(1 - dissent); streikbereitschaft += 3
+
+In den Morgenstunden verteilen Genossen Zehntausende Extrablätter vor den Fabriktoren.
+
+@aiz_angestellte
+choose-if: resources > 0
+unavailable-subtitle: Nicht genügend Ressourcen.
+subtitle: -1 Ressourcen, +4 Neuer Mittelstand-KPD, +3 Arbeiter-KPD
+on-arrival: resources -= 1; new_middle_kpd += 4*(1 - dissent); workers_kpd += 3*(1 - dissent)
+
+Mit Reportagen aus der Sowjetunion und scharfen Fotomontagen gewinnt unsere Presse neue Leser im Mittelstand.
+
+@sonderausgabe_nsdap
+subtitle: +3 Arbeiter-KPD, -3 NSDAP-Zustimmung bei Arbeitern/Erwerbslosen
+on-arrival: workers_kpd += 3*(1 - dissent); workers_nsdap -= 2; unemployed_nsdap -= 2
+
+Enthüllungen über die Finanzierung der NSDAP durch Großindustrielle entlarven Hitlers „Arbeiterpartei“-Propaganda.
+
+@nothing
+
+Die Redaktion arbeitet im gewohnten Rahmen weiter.
+
+- @return: Weiter...

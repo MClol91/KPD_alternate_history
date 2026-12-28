@@ -1,0 +1,32 @@
+title: Heinz Neumann
+is-pinned-card: true
+tags: advisor
+card-image: img/portraits/NeumannHeinz.jpg
+view-if: neumann_advisor = 1
+new-page: true
+
+= Heinz Neumann
+
+Heinz Neumann gehört zum radikal-ultralinken Flügel im Politbüro und prägt die militante Parole „Schlagt die Faschisten, wo ihr sie trefft!“
+
+- @schlagt_faschisten
+- @sozialfaschismus_kurs
+- @root: Zurück zum Hauptmenü
+
+@schlagt_faschisten
+title: „Schlagt die Faschisten, wo ihr sie trefft!“
+subtitle: -20 Tsd. SA-Stärke, +0.06 RFB-Militanz, +2 Arbeiter-KPD.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : Nächste Berateraktion in [+ advisor_action_timer +] Monaten. ?]
+on-arrival: advisor_action_timer = 5; sa_strength -= 20; rfb_militancy += 0.06; workers_kpd += 2
+
+Militante Kampfgruppen drängen SA-Truppen aus den Arbeitervierteln zurück und demonstrieren Entschlossenheit.
+
+@sozialfaschismus_kurs
+title: Angriff auf den „Sozialfaschismus“
+subtitle: -8 SPD-Beziehung, +6 Thälmann-Linie, +6 Komintern-Einfluss.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : Nächste Berateraktion in [+ advisor_action_timer +] Monaten. ?]
+on-arrival: advisor_action_timer = 5; spd_relation -= 8; thaelmann_strength += 6; komintern_einfluss += 6; versoehnler_dissent += 6
+
+Neumann richtet die Hauptstoßrichtung scharf gegen die SPD-Führung – ganz auf Linie der Komintern.

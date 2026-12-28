@@ -1,0 +1,35 @@
+title: Polizei demokratisieren & SA entwaffnen
+new-page: true
+is-card: true
+tags: kpd_govt_affairs
+view-if: (kpd_in_government = 1 or in_einheitsfront = 1) and kpd_polizei_saeuberung_timer <= 0
+on-arrival: month_actions += 1; kpd_polizei_saeuberung_timer = 5;
+card-image: img/rfb_mobilisierung.jpg
+subtitle: Republikanische und proletarische Sicherung der Exekutive.
+
+= Polizei demokratisieren & SA entwaffnen
+
+In Polizei und Innenministerium sitzen noch viele kaisertreue und rechte Offiziere. Gleichzeitig terrorisieren SA und Stahlhelm das Land.
+
+- @sa_entwaffnen: SA und Stahlhelm verbieten und ihre Waffenlager ausheben!
+- @polizei_reformieren: Reaktionäre Polizeiführer entlassen und Arbeiter in den Dienst aufnehmen
+- @nothing: Keine Veränderungen
+- @easy_discard
+
+@sa_entwaffnen
+subtitle: SA & Stahlhelm verboten, -80 Tsd. SA-Stärke, +40 Tsd. RFB
+on-arrival: sa_banned = 1; sh_banned = 1; sa_strength -= 80; sh_strength -= 80; rfb_strength += 40
+
+Polizei und Arbeiterschutzwehren lösen die faschistischen Kampfbünde auf und beschlagnahmen ihre Waffen.
+
+@polizei_reformieren
+subtitle: +0.25 Polizei-Loyalität, +1 Bürokratie-Reform
+on-arrival: prussian_police_loyalty += 0.25; interior_police_loyalty += 0.25; bureaucratic_reform += 1
+
+Verlässliche Demokraten und Arbeiterfunktionäre übernehmen die Führung der Schutzpolizei.
+
+@nothing
+
+Der Polizeiapparat bleibt unverändert.
+
+- @return: Weiter...

@@ -1,0 +1,35 @@
+title: Jahreswechsel 1929: Richtungskampf
+subtitle: Die Spannungen zwischen ZK, Versöhnlern und KPO spitzen sich zu
+new-page: true
+tags: kpd_event
+view-if: year = 1929 and month = 1
+max-visits: 1
+face-image: img/kpd_fuehrung.jpg
+
+= Jahreswechsel 1929: Richtungskampf
+
+Zu Beginn des Jahres 1929 brodelt es in der Partei: Die Rechte Opposition um Heinrich Brandler und August Thalheimer hat die KPO gegründet, während die Versöhnler um Arthur Ewert vor einer Isolierung der KPD warnen.
+
+Wie reagiert die Parteiführung zum Jahresauftakt?
+
+- @ausschluss_kpo: Scharfe Abgrenzung zur KPO – keine Tolerierung rechter Abweichungen!
+- @dialog_kpo: Gesprächsangebot an KPO und Versöhnler zur Wiederherstellung der Einheit.
+- @betriebs_fokus_1929: Debatten beenden und alle Kraft in die Betriebszellen werfen.
+
+@ausschluss_kpo
+subtitle: +8 Thälmann-Linie, +8 Komintern-Einfluss, +12 KPO-Dissent, +6 Versöhnler-Dissent
+on-arrival: thaelmann_strength += 8; komintern_einfluss += 8; kpo_dissent += 12; versoehnler_dissent += 6
+
+Die KPO wird organisatorisch abgetrennt; die Parteiführung schart sich noch enger um Moskau.
+
+@dialog_kpo
+subtitle: -10 KPO-Dissent, -10 Versöhnler-Dissent, +6 RGO/ADGB, -8 Komintern-Einfluss
+on-arrival: kpo_dissent -= 10; versoehnler_dissent -= 10; rgo_adgb_verhaeltnis += 6; komintern_einfluss -= 8; thaelmann_dissent += 6
+
+Durch offene Diskussionen bleiben viele erfahrene Gewerkschafter der Partei erhalten.
+
+@betriebs_fokus_1929
+subtitle: +4 Streikbereitschaft, +3 Arbeiter-KPD
+on-arrival: streikbereitschaft += 4; workers_kpd += 3
+
+Die Basis begrüßt, dass der Blick wieder auf Löhne und Arbeitsbedingungen gerichtet wird.

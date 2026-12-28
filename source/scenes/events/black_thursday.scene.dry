@@ -1,25 +1,36 @@
-title: Black Thursday
-subtitle: The great stock market crash...
+title: Weltwirtschaftskrise (Schwarzer Donnerstag)
+subtitle: Der große Börsenkrach erschüttert das Kapital
 new-page: true
-on-arrival: black_thursday_seen = 1; workers_kpd += 5; workers_nsdap += 3; new_middle_nsdap += 4; old_middle_nsdap += 5; rural_nsdap += 5; unemployed_nsdap += 5; unemployed += 2; budget -= 1 if budget > 0; dues -= 1 if dues > 2; inflation -= 1; economic_growth -= 1;
-tags: event
+on-arrival: black_thursday_seen = 1; workers_kpd += 5; unemployed_kpd += 5; workers_nsdap += 3; new_middle_nsdap += 4; old_middle_nsdap += 5; rural_nsdap += 5; unemployed_nsdap += 5; unemployed += 3; budget -= 1 if budget > 0; dues -= 1 if dues > 2; inflation -= 1; economic_growth -= 2;
+tags: kpd_event
 view-if: year = 1929 and month >= 10
 max-visits: 1
 face-image: img/bankrun.jpg
 
-= Black Thursday
+= Weltwirtschaftskrise (Schwarzer Donnerstag)
 
-The stock market in America has had its biggest crash in history. It is too early to tell what the international effects will be, but it cannot be good. Our economy is already feeling the effects - unemployment will rise even more, and wages will fall. As always, it is the capitalists' crisis, and the workers' burden.
+Der Börsencrash in New York reißt die internationale Finanzwelt in den Abgrund. Amerikanische Kredite werden aus Deutschland abgezogen, Fabriken schließen, und die Erwerbslosigkeit steigt rasant. Während die NSDAP versucht, die Verzweiflung des Mittelstands für sich zu nutzen, stehen die Arbeiter vor der Frage des politischen Weges.
 
+Welche Antwort gibt die KPD auf die Krise des Kapitalismus?
 
-- @cap: It is the nature of capitalism...
-- @do_something: We must do something to stop the suffering...
+- @rgo_offensive: RGO-Offensive: Eigenständige Streiks und „Klasse gegen Klasse“!
+- @einheitsfront_krise: Antifaschistische Einheitsfront & gemeinsames Krisenprogramm mit SPD/ADGB.
+- @sofortprogramm: Sofortprogramm für Erwerbslose, Mieter und Betriebsräte.
 
-@cap
+@rgo_offensive
+subtitle: -12 RGO/ADGB, +10 Komintern-Einfluss, +8 Streikbereitschaft, -10 SPD-Beziehung
+on-arrival: rgo_adgb_verhaeltnis -= 12; komintern_einfluss += 10; streikbereitschaft += 8; spd_relation -= 10; thaelmann_strength += 8; crisis_urgency += 1
 
-Perhaps this is simply one of the periodic crises of capitalism. Perhaps this moment will simply pass.
+Die KPD ruft zu selbstständigen Streiks unter Führung der Revolutionären Gewerkschafts-Opposition auf und greift die „Sozialfaschisten“ scharf an.
 
-@do_something
-on-arrival: crisis_urgency += 1
+@einheitsfront_krise
+subtitle: +12 SPD-Beziehung, +14 RGO/ADGB, +10 Streikbereitschaft, -10 Komintern-Einfluss
+on-arrival: spd_relation += 12; rgo_adgb_verhaeltnis += 14; streikbereitschaft += 10; komintern_einfluss -= 10; versoehnler_strength += 10; crisis_urgency += 2
 
-What can we do to staunch the workers' suffering? It is becoming a hotly debated question.
+Angesichts der drohenden Massenverelendung und des Nazi-Terrors schlägt die KPD der SPD und dem ADGB ein gemeinsames Arbeitsbeschaffungs- und Schutzprogramm vor.
+
+@sofortprogramm
+subtitle: +6 Erwerbslose-KPD, +4 Arbeiter-KPD, +6 Streikbereitschaft
+on-arrival: unemployed_kpd += 6; workers_kpd += 4; streikbereitschaft += 6; crisis_urgency += 1
+
+Mit konkreten Forderungen nach Erwerbslosenunterstützung, Mietenstopp und Sechsstundentag gewinnt die KPD starken Zulauf in den Arbeitervierteln.
