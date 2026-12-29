@@ -355,11 +355,23 @@
         <div class="sprite" id="bottomRightSprite"></div>
     </div>
 
+    <div id="partei_easteregg_overlay" class="overlay" style="display: none;" onclick="if(event.target===this) window.hideParteiEasterEgg();">
+        <div id="partei_easteregg_card" class="overlay_top">
+            <h3 id="partei_ee_title">EILMELDUNG: DIE PARTEI!</h3>
+            <img id="partei_ee_img" src="img/die_partei_easteregg.jpg" alt="Die PARTEI – Sie ist sehr gut">
+            <p id="partei_ee_text">Inhalte überwinden – 100 % + X! Wählt Die PARTEI, denn sie ist sehr gut.</p>
+            <p id="partei_ee_note">(Rein satirisches Easter Egg – hat keinerlei Einfluss auf das Spiel.)</p>
+            <p style="text-align: center; margin-bottom: 0;">
+                <button id="partei_ee_close" onclick="window.hideParteiEasterEgg();">Schließen (sehr gut)</button>
+            </p>
+        </div>
+    </div>
+
     <div id='page'>
         <div id="mid_panel">
             <header>
                 <h1 id="game-title">KPD: Eine alternative Geschichte</h1>
-                <h2 id="game-author">McLol</h2>
+                <h2 id="game-author" onclick="window.showParteiEasterEgg();" title="Klicken für eine sehr gute Nachricht">McLol</h2>
                 <div id="game-inspiration">Fork von „Social Democracy: An Alternate History“ – made by Autumn Chen</div>
 
                 <div id="header-links">

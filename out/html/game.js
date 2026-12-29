@@ -63,8 +63,15 @@
           "decrease_font_button": "- verkleinern",
           "increase_font_button": "+ vergrößern",
           // save/load menu
-          "import_save_label": "Speicherstand importieren:"
+          "import_save_label": "Speicherstand importieren:",
+          // Die PARTEI Easter Egg
+          "partei_ee_title": "EILMELDUNG: DIE PARTEI!",
+          "partei_ee_text": "Inhalte überwinden – 100 % + X! Wählt Die PARTEI, denn sie ist sehr gut.",
+          "partei_ee_note": "(Rein satirisches Easter Egg – hat keinerlei Einfluss auf das Spiel.)",
+          "partei_ee_close": "Schließen (sehr gut)"
       };
+      var authorElDe = document.getElementById('game-author');
+      if (authorElDe) authorElDe.title = "Klicken für eine sehr gute Nachricht";
       var text_label_map_classes = {
           "delete_button": "Löschen",
           "export_button": "Exportieren",
@@ -120,8 +127,15 @@
           "decrease_font_button": "- decrease",
           "increase_font_button": "+ increase",
           // save/load menu
-          "import_save_label": "Import save file:"
+          "import_save_label": "Import save file:",
+          // Die PARTEI Easter Egg
+          "partei_ee_title": "BREAKING NEWS: DIE PARTEI!",
+          "partei_ee_text": "Overcome content – 100% + X! Vote Die PARTEI, for it is very good.",
+          "partei_ee_note": "(Purely satirical Easter Egg – has no effect on gameplay.)",
+          "partei_ee_close": "Close (very good)"
       };
+      var authorElEn = document.getElementById('game-author');
+      if (authorElEn) authorElEn.title = "Click for a very good message";
       var text_label_map_classes = {
           "delete_button": "Delete",
           "export_button": "Export",
@@ -605,6 +619,32 @@
         document.getElementById('font_size_value').textContent = (window.dendryUI.font_size || 1.1).toFixed(1) + "em";
         window.dendryUI.saveSettings();
   }
+
+  // =========================================================================
+  // Die PARTEI Easter Egg (rein kosmetisch, per Klick auf McLol oder "sehrgut")
+  // =========================================================================
+  window.showParteiEasterEgg = function() {
+      var el = document.getElementById('partei_easteregg_overlay');
+      if (el) el.style.display = 'block';
+  };
+  window.hideParteiEasterEgg = function() {
+      var el = document.getElementById('partei_easteregg_overlay');
+      if (el) el.style.display = 'none';
+  };
+  (function() {
+      var secretBuf = '';
+      document.addEventListener('keydown', function(e) {
+          var tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
+          if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+          if (e.key && e.key.length === 1) {
+              secretBuf = (secretBuf + e.key.toLowerCase()).slice(-7);
+              if (secretBuf === 'sehrgut') {
+                  window.showParteiEasterEgg();
+                  secretBuf = '';
+              }
+          }
+      });
+  })();
 
   window.onload = function() {
     window.dendryUI.loadSettings({show_portraits: false});
