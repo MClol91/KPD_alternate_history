@@ -15,6 +15,10 @@ Hier findest du Hintergrundinformationen zur Weimarer Republik, der Geschichte d
 - @factions: Interne Fraktionen der KPD & Kernmechaniken
 - @parties: Parteien der Weimarer Republik
 - @paramilitaries: Paramilitärs & Staatsgewalt
+- @biographies: Schlüsselpersonen & Führung
+- @economy_weimar: Wirtschaft, Reparationen & Weltwirtschaftskrise
+- @glossary: Glossar der Weimarer Arbeiterbewegung
+- @strategy_guide: Strategie- & Endings-Leitfaden
 - @figures: Diagramme & Statistiken
 - @backSpecialScene: Archiv verlassen.
 
@@ -265,3 +269,63 @@ if (window && d3) {
 = Wirtschaftsentwicklung
 
 {!<svg id="economic_history" style="width: 500px; height: 300px;"> </svg>!}
+
+@biographies
+go-to: menu
+
+= Schlüsselpersonen & Führung
+
+**KPD-Führung & Berater**
+* **Ernst Thälmann (1886–1944)**: Hamburger Transportarbeiter, seit 1925 Vorsitzender der KPD und des Rotfrontkämpferbundes (RFB). Steht für enge Anbindung an Moskau („Thälmann-Linie“).
+* **Clara Zetkin (1857–1933)**: Mitbegründerin der KPD und der internationalen Frauenbewegung. Alterspräsidentin des Reichstags 1932; mahnt stets zur proletarischen Einheitsfront.
+* **Arthur Ewert (1890–1959)**: Führender Kopf der „Versöhnler“, tritt gegen die selbstisolierende RGO-Politik für Bündnisse mit sozialdemokratischen Arbeitern ein.
+* **Heinrich Brandler (1881–1967)**: KPD-Vorsitzender 1921–1924, später Mitbegründer der KPO. Plädiert für realistische Übergangsforderungen und Verankerung im ADGB.
+* **Willi Münzenberg (1889–1940)**: Medienorganisator und Gründer der Internationalen Arbeiterhilfe (IAH); baut ein riesiges Netzwerk aus Zeitungen, Verlagen und Filmen auf.
+* **Walter Ulbricht (1893–1973)**: Organisator der Berliner Betriebszellen, zentraler Apparat-Stratege der ZK-Mehrheit.
+* **Ruth Fischer (1895–1961)**: Wortführerin der Linksopposition gegen Bürokratisierung und taktische Kompromisse.
+* **Carl von Ossietzky (1889–1938)**: Pazifistischer Publizist (*Die Weltbühne*), deckt die geheime Aufrüstung der Reichswehr auf.
+
+**Gegenspieler in der Republik**
+* **Paul von Hindenburg**: Reichspräsident (ab 1925), stützt ab 1930 autoritäre Präsidialkabinette per Artikel 48.
+* **Heinrich Brüning / Franz von Papen / Kurt von Schleicher**: Kanzler der Präsidialkabinette (1930–1933), die Sozialabbau und die Aushöhlung des Parlaments vorantreiben.
+* **Adolf Hitler**: Führer der NSDAP, nutzt Massenarbeitslosigkeit und Unterstützung von Teilen der Schwerindustrie für den Weg zur Diktatur.
+
+@economy_weimar
+go-to: menu
+
+= Wirtschaft, Reparationen & Weltwirtschaftskrise
+
+* **Scheinstabilität (1924–1928)**: Nach der Hyperinflation 1923 stabilisieren amerikanische Kredite (Dawes-Plan) die Industrie. Rationalisierung erhöht jedoch den Leistungsdruck in den Betrieben.
+* **Young-Plan (1929)**: Regelt die Reparationen neu, wird aber von DNVP und NSDAP als „Versklavung“ bekämpft – während die KPD die Belastung der Arbeiterschaft kritisiert.
+* **Schwarzer Donnerstag (Oktober 1929)**: Der New Yorker Börsencrash entzieht Deutschland US-Kredite. Die Arbeitslosigkeit steigt von rund 8,6 % (1928) auf über 30–40 % (1932).
+* **Brünings Deflationspolitik (1930–1932)**: Kürzung von Löhnen, Renten und Arbeitslosenversicherung verschärft die Krise massiv und treibt Verzweifelte in Massenstreiks oder zur NSDAP.
+* **Bankenkrach (1931) & BVG-Streik (1932)**: Zusammenbruch der Danat-Bank; in Berlin legen Verkehrsarbeiter im November 1932 gemeinsam den Nahverkehr lahm.
+
+@glossary
+go-to: menu
+
+= Glossar der Weimarer Arbeiterbewegung
+
+* **Artikel 48 WRV**: Notverordnungsparagraf des Reichspräsidenten; ermöglicht Regieren ohne Reichstagsmehrheit und den Einsatz der Reichsexekution gegen Länder.
+* **RGO (Revolutionäre Gewerkschafts-Opposition)**: Ab 1929 verfolgter Kurs eigener roter Gewerkschaften, der oft zur Spaltung vom sozialdemokratischen **ADGB** führte.
+* **Sozialfaschismus-These**: Komintern-Doktrin ab 1928/29, welche die SPD als Hauptfeind einstufte und eine gemeinsame Abwehrfront gegen die NSDAP erschwerte.
+* **Einheitsfront**: Bündnis der Arbeiterparteien (KPD, SPD, Gewerkschaften) auf parlamentarischer und betrieblicher Ebene gegen Lohnabbau und Faschismus.
+* **Preußenschlag (20. Juli 1932)**: Verfassungswidrige Absetzung der geschäftsführenden preußischen Staatsregierung durch Reichskanzler von Papen.
+* **Betriebszellen**: KPD-Gruppen direkt in Fabriken, Zechen und Verkehrsbetrieben als Basis für Streiks und politische Mobilisierung.
+
+@strategy_guide
+go-to: menu
+
+= Strategie- & Endings-Leitfaden
+
+**Kernwerte im Blick behalten**
+* **Komintern-Einfluss**: Werte >= 80 % bringen halbjährlich `+1` Ressource aus Moskau, verschlechtern aber automatisch die Beziehungen zu SPD und ADGB. Werte <= 25 % verärgern die Thälmann-Linie.
+* **Streikbereitschaft & RGO/ADGB**: Hohe Streikbereitschaft (>= 70 %) und ein positiver ADGB-Draht sind entscheidend für einen erfolgreichen Generalstreik oder eine Einheitsfront-Regierung.
+* **RFB-Stärke & Militanz**: Schützen Arbeiterviertel vor der SA und bilden das Rückgrat im Kampf gegen Staatsstreiche.
+* **Dissent**: Bleibt die innere Abweichung unter der Schwelle (30–45 %), verliert die Partei keine Arbeiterstimmen.
+
+**Wege zu den 7 Endings**
+* **Einheitsfront-Regierung**: SPD-Beziehung & RGO/ADGB stärken, Mehrheit mit SPD bilden und Planwirtschaft/Enteignungen durchsetzen.
+* **Triumph des Generalstreiks**: Streikbereitschaft und Gewerkschaftseinheit maximieren, um eine faschistische Machtergreifung durch Massenstreik zu stoppen.
+* **Deutsche Räterepublik**: Starke Betriebszellen, hohe Streikbereitschaft und schlagkräftiger RFB.
+* **Demokratische Rettung / Illegalität / Niederlage**: Je nach Verlauf der Krisen 1932–1934.
