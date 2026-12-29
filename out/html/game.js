@@ -71,7 +71,7 @@
           "partei_ee_text": "Inhalte überwinden – 100 % + X! Wählt Die PARTEI, denn sie ist sehr gut.",
           "partei_ee_close": "Schließen (sehr gut)"
       };
-      var authorElDe = document.getElementById('game-author');
+      var authorElDe = document.getElementById('game-author-lol');
       if (authorElDe) authorElDe.title = "Klicken für eine sehr gute Nachricht";
       var text_label_map_classes = {
           "delete_button": "Löschen",
@@ -136,7 +136,7 @@
           "partei_ee_text": "Overcome content – 100% + X! Vote Die PARTEI, for it is very good.",
           "partei_ee_close": "Close (very good)"
       };
-      var authorElEn = document.getElementById('game-author');
+      var authorElEn = document.getElementById('game-author-lol');
       if (authorElEn) authorElEn.title = "Click for a very good message";
       var text_label_map_classes = {
           "delete_button": "Delete",

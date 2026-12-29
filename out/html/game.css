@@ -685,12 +685,11 @@ table {
 }
 
 /* Die PARTEI Easter Egg (rein kosmetisch) */
-#game-author {
+#game-author-lol {
     cursor: pointer;
-    display: inline-block;
     transition: color 0.15s ease;
 }
-#game-author:hover {
+#game-author-lol:hover {
     color: #8b1111;
     text-decoration: underline dotted;
 }
