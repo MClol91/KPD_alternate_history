@@ -33,6 +33,7 @@
       dendryUI.language = "de";
       document.documentElement.lang = "de";
       localStorage['kpd_language'] = "de";
+      window.pinnedCardsDescription = "Beraterkarten – Aktionen sind nur alle 6 Monate nutzbar.";
       document.title = "KPD: Eine alternative Geschichte (1928–1934)";
       var text_label_map_ids = {
           'game-title': "KPD: Eine alternative Geschichte",
@@ -74,6 +75,8 @@
       };
       var authorElDe = document.getElementById('game-author-lol');
       if (authorElDe) authorElDe.title = "Klicken für eine sehr gute Nachricht";
+      var musicTitlesDe = {'kpd_rew_btn':'-10s zurückspulen','kpd_play_btn':'Play / Pause','kpd_fwd_btn':'+10s vorspulen','kpd_next_btn':'Nächstes Lied','kpd_vol_slider':'Lautstärke','kpd_seek_slider':'Spulen'};
+      for (var mk in musicTitlesDe) { var mel = document.getElementById(mk); if (mel) mel.title = musicTitlesDe[mk]; }
       var text_label_map_classes = {
           "delete_button": "Löschen",
           "export_button": "Exportieren",
@@ -99,6 +102,7 @@
       dendryUI.language = "en";
       document.documentElement.lang = "en";
       localStorage['kpd_language'] = "en";
+      window.pinnedCardsDescription = "Advisor cards – actions are only usable once per 6 months.";
       document.title = "KPD: An Alternate History (1928–1934)";
       var text_label_map_ids = {
           'game-title': "KPD: An Alternate History",
@@ -140,6 +144,8 @@
       };
       var authorElEn = document.getElementById('game-author-lol');
       if (authorElEn) authorElEn.title = "Click for a very good message";
+      var musicTitlesEn = {'kpd_rew_btn':'Rewind -10s','kpd_play_btn':'Play / Pause','kpd_fwd_btn':'Forward +10s','kpd_next_btn':'Next track','kpd_vol_slider':'Volume','kpd_seek_slider':'Seek'};
+      for (var mk in musicTitlesEn) { var mel = document.getElementById(mk); if (mel) mel.title = musicTitlesEn[mk]; }
       var text_label_map_classes = {
           "delete_button": "Delete",
           "export_button": "Export",
@@ -562,7 +568,7 @@
 
   window.changeTab = function(newTab, tabId) {
       if (tabId == 'poll_tab' && dendryUI.dendryEngine.state.qualities.historical_mode) {
-          window.alert('Polls are not available in historical mode.');
+          window.alert(dendryUI.language === 'en' ? 'Polls are not available in historical mode.' : 'Umfragen sind im Historischen Modus deaktiviert.');
           return;
       }
       var tabButton = document.getElementById(tabId);
@@ -679,7 +685,9 @@
         document.getElementById("stats_sidebar").setAttribute("style", "font-size: " + sidebar_fs + "em;");
     }
     document.getElementById('font_size_value').textContent = (window.dendryUI.font_size || 1.1).toFixed(1) + "em";
-    window.pinnedCardsDescription = "Advisor cards - actions are only usable once per 6 months.";
+    window.pinnedCardsDescription = (window.dendryUI.language === "en")
+        ? "Advisor cards – actions are only usable once per 6 months."
+        : "Beraterkarten – Aktionen sind nur alle 6 Monate nutzbar.";
   };
 
 }());

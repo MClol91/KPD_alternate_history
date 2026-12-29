@@ -10,6 +10,12 @@ import os
 
 SRC = os.path.join("out", "html", "game.json")
 DST = os.path.join("out", "html", "game-en.json")
+EXACT_PATH = os.path.join("scripts", "en_translations.json")
+
+EXACT_TRANSLATIONS = {}
+if os.path.exists(EXACT_PATH):
+    with open(EXACT_PATH, "r", encoding="utf-8") as _ef:
+        EXACT_TRANSLATIONS = json.load(_ef)
 
 QDISPLAYS_EN = {
     "month": [
@@ -453,6 +459,13 @@ REPLACEMENTS.sort(key=lambda x: len(x[0]), reverse=True)
 def translate_text(s: str) -> str:
     if not isinstance(s, str) or not s:
         return s
+    if s in EXACT_TRANSLATIONS:
+        return EXACT_TRANSLATIONS[s]
+    stripped = s.strip()
+    if stripped in EXACT_TRANSLATIONS:
+        lead = s[:len(s) - len(s.lstrip())]
+        trail = s[len(s.rstrip()):]
+        return lead + EXACT_TRANSLATIONS[stripped] + trail
     out = s
     for de, en in REPLACEMENTS:
         if de in out:
