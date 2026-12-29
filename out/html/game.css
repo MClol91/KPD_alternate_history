@@ -69,15 +69,20 @@ header {
 #header-links {
   text-align: center;
   float: none;
-  display: inline-block;
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.3em 0.85em;
   margin: 0.2em auto 0.5em auto;
-  padding: 0.25em 0.8em;
-  border-bottom: 2px solid #8b1111;
+  padding: 0.35em 0.9em;
+  border-bottom: 2px solid var(--link-color);
   box-shadow: 2px 2px 12px rgba(0, 0, 0, 0.2);
   background-color: var(--content-bg-color);
 }
 #header-links a {
-  padding-right: 1em;
+  white-space: nowrap;
+  padding-right: 0;
 }
 header h1, header h2 {
   display: inline-block;

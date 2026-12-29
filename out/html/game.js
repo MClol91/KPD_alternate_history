@@ -44,6 +44,7 @@
           'stats-link': "Archiv",
           'save-link': "Speichern/Laden",
           'options-link': "Einstellungen",
+          'restart-link': "↺ Neustart",
           'music-quick-link': "♫ Musik",
           'lang-quick-link': "EN",
           'donate-link': "☕ Spenden",
@@ -107,6 +108,7 @@
           'stats-link': "Archive",
           'save-link': "Save/Load",
           'options-link': "Options",
+          'restart-link': "↺ Restart",
           'music-quick-link': "♫ Music",
           'lang-quick-link': "DE",
           'donate-link': "☕ Donate",
@@ -159,6 +161,18 @@
           window.loadGerman();
       } else {
           window.loadEnglish();
+      }
+  };
+
+  window.restartGame = function() {
+      var isEn = (window.dendryUI && window.dendryUI.language == "en");
+      var msg = isEn
+          ? "Really restart the game? Unsaved progress will be lost."
+          : "Spiel wirklich neu starten? Ungespeicherter Fortschritt geht verloren.";
+      if (!window.confirm(msg)) return;
+      window.statusTab = "status";
+      if (window.dendryUI) {
+          window.dendryUI.loadGame(isEn ? 'game-en.json' : 'game.json');
       }
   };
 
