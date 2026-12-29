@@ -403,6 +403,9 @@ REPLACEMENTS = [
     ("Keine Sonderaktion", "No special action"),
     ("Keine Aktion", "No action"),
     ("Keine Kampagne", "No campaign"),
+    ("Kuratierte Mods:", "Curated mods:"),
+    ("URL einer Mod eingeben:", "Enter a mod's URL:"),
+    ('<button id="submit">Laden</button>', '<button id="submit">Submit</button>'),
     ("Ja – zu den Waffen!", "Yes — to arms!"),
     ("Wir sind nicht stark genug.", "We are not strong enough."),
 
