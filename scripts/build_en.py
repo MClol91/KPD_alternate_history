@@ -402,6 +402,38 @@ REPLACEMENTS = [
     ("Keine Kampagne", "No campaign"),
     ("Ja – zu den Waffen!", "Yes — to arms!"),
     ("Wir sind nicht stark genug.", "We are not strong enough."),
+
+    # Remaining KPD event/card/achievement translations
+    ("Die Mehrheit des Zentralkomitees weist die Einmischung zurück. Die KPD wird zu einer unabhängigen deutschen Arbeiterpartei, was eine breite Einheitsfront deutlich erleichtert.", "The Central Committee majority rejects the interference. The KPD becomes an independent German workers' party, making a broad United Front much easier."),
+    ("Entgegen dem Zögern der Reformisten schließen sich SPD-Basis, ADGB-Gewerkschaften und KPD-Betriebszellen zum sofortigen Generalstreik zusammen. Preußen steht still, Papens Staatsstreich bricht zusammen – die Arbeiterklasse stoppt die Konterrevolution!", "Defying reformist hesitation, the SPD rank-and-file, ADGB unions, and KPD factory cells unite in an immediate general strike. Prussia stands still, Papen's coup collapses — the working class stops the counterrevolution!"),
+    ("Gemeinsame Kundgebungen von KPD und SAPD stärken die Einheitsfrontbewegung.", "Joint rallies by the KPD and SAPD strengthen the United Front movement."),
+    ("Aus den Großbetrieben, Häfen und Bergwerken schallt der Ruf zum Generalstreik durch ganz Deutschland. RGO und ADGB stehen Seite an Seite, Eisenbahnen und Kraftwerke stehen still. Ohne Unterstützung bricht der faschistische Putschversuch zusammen – die Arbeiterklasse hat die Republik vor dem Untergang gerettet.", "From the major factories, ports, and mines, the call for a general strike echoes across Germany. RGO and ADGB stand side by side; railways and power plants grind to a halt. Deprived of support, the fascist coup attempt collapses — the working class has saved the republic from ruin."),
+    ("Ihr Vermächtnis der proletarischen Einheitsfront gegen den Faschismus hochhalten!", "Uphold her legacy of the proletarian United Front against fascism!"),
+    ("Im Juni 1933 stirbt Clara Zetkin im Alter von 75 Jahren. Ihr Leben lang kämpfte sie für Frauenemanzipation, Frieden und die Einheit der Arbeiterklasse gegen Krieg und Faschismus.", "In June 1933, Clara Zetkin dies at the age of 75. Throughout her life she fought for women's emancipation, peace, and the unity of the working class against war and fascism."),
+    ("Antifaschistische Einheitsfront & gemeinsames Krisenprogramm mit SPD/ADGB.", "Anti-fascist United Front & joint crisis program with SPD/ADGB."),
+    ("Sofortige Bewaffnung des Selbstschutzes und Einheitsfront-Appell an Reichsbanner & SPD!", "Immediate arming of self-defense units and a United Front appeal to the Reichsbanner & SPD!"),
+    ("Scharfe Abgrenzung zur KPO – keine Tolerierung rechter Abweichungen!", "Sharp demarcation from the KPO — no toleration of right-wing deviations!"),
+    ("Alle Kräfte für die „Antifaschistische Aktion“ und Einheitsfront bündeln!", "Unite all forces for \"Antifascist Action\" and the United Front!"),
+    ("Über sechs Millionen Menschen sind ohne Arbeit. Die Wirtschaft liegt am Boden, die Notverordnungen treiben Millionen in die Verzweiflung. 1932 wird entscheiden, ob der Faschismus oder die Arbeiterklasse siegt.", "Over six million people are unemployed. The economy is in ruins, and emergency decrees drive millions into despair. 1932 will decide whether fascism or the working class prevails."),
+    ("Klare antifaschistische Einheitsfront gegen NSDAP und Notverordnungen.", "Clear anti-fascist United Front against the NSDAP and emergency decrees."),
+    ("Die SAPD als Bündnispartner für die antifaschistische Einheitsfront gewinnen!", "Win the SAPD as an ally for the anti-fascist United Front!"),
+    ("Den ADGB vor Schleichers Fallen warnen und stattdessen das Einheitsfront-Angebot erneuern!", "Warn the ADGB against Schleicher's traps and renew the United Front offer instead!"),
+    ("Kurskorrektur: Keine Spaltung der Gewerkschaften, Einheitsfront in den Betrieben!", "Course correction: No splitting the unions, United Front in the factories!"),
+    ("Die Macht der Arbeiterklasse liegt in den Fabriken, Zechen und Verkehrsbetrieben. Wie sollen unsere Betriebszellen in diesem Monat vorgehen?", "The power of the working class lies in the factories, mines, and transport depots. How should our factory cells proceed this month?"),
+    ("„Einheitsfront von unten“ – Appell direkt an die SPD-Basis", "\"United Front from below\" — appeal directly to the SPD rank-and-file"),
+    ("Ideologische Ausrichtung der Partei zwischen Moskau, Einheitsfront und Opposition.", "Ideological orientation of the party between Moscow, the United Front, and the opposition."),
+    ("Gramsci/Zetkin-Linie – breite Hegemonie und Einheitsfront", "Gramsci/Zetkin line — broad hegemony and United Front"),
+    ("Ein geschlossener Generalstreik von RGO, ADGB und den Betriebszellen hat die faschistische Machtergreifung im Keim erstickt. Die organisierte Arbeiterklasse hat ihre Macht bewiesen und den Weg für tiefgreifende soziale Umwälzungen geöffnet.", "A united general strike by RGO, ADGB, and the factory cells has nipped the fascist seizure of power in the bud. The organized working class has proven its strength and opened the path for profound social transformation."),
+    ("Sieg für die Einheitsfront", "Victory for the United Front"),
+    ("Einheitsfront-Regierung", "United Front Government"),
+    ("Einheitsfront", "United Front"),
+    ("Räterepublik", "Council Republic"),
+    ("Arbeiterklasse", "working class"),
+    ("Betriebszellen", "factory cells"),
+    ("Streikbereitschaft", "strike readiness"),
+    ("Komintern-Einfluss", "Comintern influence"),
+    ("Abweichung", "dissent"),
+
     ("RGO/ADGB", "RGO/ADGB"),
     ("Sozialismus", "Socialism"),
     ("Dissent", "Dissent"),
@@ -425,6 +457,9 @@ def translate_text(s: str) -> str:
 def walk_and_translate(node):
     if isinstance(node, dict):
         for k, v in list(node.items()):
+            # Never touch JS logic expressions or condition predicates
+            if k in ("$code", "viewIf", "chooseIf", "stateDependencies"):
+                continue
             # Only translate display text fields, never scene/option IDs or logic expressions
             if k in ("title", "subtitle", "unavailableSubtitle", "content", "legend", "name"):
                 if isinstance(v, str):
