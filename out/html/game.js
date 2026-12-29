@@ -16,7 +16,7 @@
     // Add your custom code here.
   };
 
-  var TITLE = "Social Democracy: An Alternate History" + '_' + "Autumn Chen";
+  var TITLE = "KPD: Eine alternative Geschichte" + '_' + "McLol";
 
   // the url is a link to game.json
   // test url: https://aucchen.github.io/social_democracy_mods/v0.1.json
@@ -31,6 +31,7 @@
   window.loadGerman = function() {
       ui.loadGame('game.json');
       dendryUI.language = "de";
+      document.documentElement.lang = "de";
       localStorage['kpd_language'] = "de";
       document.title = "KPD: Eine alternative Geschichte (1928–1934)";
       var text_label_map_ids = {
@@ -95,6 +96,7 @@
   window.loadEnglish = function() {
       ui.loadGame('game-en.json');
       dendryUI.language = "en";
+      document.documentElement.lang = "en";
       localStorage['kpd_language'] = "en";
       document.title = "KPD: An Alternate History (1928–1934)";
       var text_label_map_ids = {
