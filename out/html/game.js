@@ -67,7 +67,6 @@
           // Die PARTEI Easter Egg
           "partei_ee_title": "EILMELDUNG: DIE PARTEI!",
           "partei_ee_text": "Inhalte überwinden – 100 % + X! Wählt Die PARTEI, denn sie ist sehr gut.",
-          "partei_ee_note": "(Rein satirisches Easter Egg – hat keinerlei Einfluss auf das Spiel.)",
           "partei_ee_close": "Schließen (sehr gut)"
       };
       var authorElDe = document.getElementById('game-author');
@@ -131,7 +130,6 @@
           // Die PARTEI Easter Egg
           "partei_ee_title": "BREAKING NEWS: DIE PARTEI!",
           "partei_ee_text": "Overcome content – 100% + X! Vote Die PARTEI, for it is very good.",
-          "partei_ee_note": "(Purely satirical Easter Egg – has no effect on gameplay.)",
           "partei_ee_close": "Close (very good)"
       };
       var authorElEn = document.getElementById('game-author');

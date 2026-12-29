@@ -713,12 +713,7 @@ table {
 }
 #partei_ee_text {
     font-weight: bold;
-    margin: 0.4em 0;
-}
-#partei_ee_note {
-    font-size: 0.82em;
-    opacity: 0.78;
-    margin: 0.2em 0 0.9em 0;
+    margin: 0.4em 0 0.9em 0;
 }
 #partei_ee_close {
     background-color: #8b1111;
