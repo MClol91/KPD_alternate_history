@@ -51,6 +51,7 @@
           'donate-link': "☕ Spenden",
           // options
           "currently_playing_text": "Momentan spielt:",
+          "language_text": "Sprache (startet Spiel neu):",
           "music_header_text": "Musik",
           "next_song_text": "Nächstes Lied",
           "settings_text": "Einstellungen",
@@ -116,6 +117,7 @@
           'donate-link': "☕ Donate",
           // options
           "currently_playing_text": "Currently playing:",
+          "language_text": "Language (will restart game):",
           "music_header_text": "Music",
           "next_song_text": "Next song",
           "settings_text": "Settings",
@@ -661,7 +663,7 @@
   })();
 
   window.onload = function() {
-    window.dendryUI.loadSettings({show_portraits: false});
+    window.dendryUI.loadSettings({show_portraits: true});
     if (localStorage['kpd_language'] == "en") {
         window.loadEnglish();
     } else {
