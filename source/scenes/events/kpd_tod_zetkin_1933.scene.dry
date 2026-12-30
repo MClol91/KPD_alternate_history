@@ -5,7 +5,7 @@ tags: kpd_event
 view-if: year = 1933 and month = 6
 max-visits: 1
 on-arrival: zetkin_advisor = 0;
-face-image: img/portraits/ZetkinClara.jpg
+face-image: img/reichstag_eroeffnung_1932.jpg
 
 = Tod von Clara Zetkin
 

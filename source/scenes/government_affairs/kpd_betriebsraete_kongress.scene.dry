@@ -4,7 +4,7 @@ is-card: true
 tags: kpd_govt_affairs
 view-if: kpd_betriebsraete_kongress_timer <= 0
 on-arrival: month_actions += 1; kpd_betriebsraete_kongress_timer = 5;
-card-image: img/betriebszellen.jpg
+card-image: img/raetekongress_1918.jpg
 subtitle: Koordinierung von Betriebsräten, Streikleitungen und Kontrollausschüssen.
 
 = Reichsbetriebsräte-Kongress

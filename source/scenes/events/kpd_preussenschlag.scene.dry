@@ -4,7 +4,7 @@ new-page: true
 tags: kpd_event
 view-if: year = 1932 and month = 7 and chancellor = "Papen"
 max-visits: 1
-face-image: img/rfb_mobilisierung.jpg
+face-image: img/preussenschlag_1932.jpg
 
 = Der Preußenschlag
 

@@ -4,7 +4,7 @@ is-card: true
 tags: kpd_party_affairs
 view-if: reichswehr_agitation_timer <= 0
 on-arrival: month_actions += 1; reichswehr_agitation_timer = 6;
-card-image: img/blutmai.jpg
+card-image: img/reichswehr_manoever_1930.jpg
 subtitle: Zersetzungsarbeit und Aufklärung in den bewaffneten Organen.
 
 = Agitation in Polizei & Reichswehr

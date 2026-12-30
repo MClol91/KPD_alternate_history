@@ -4,7 +4,7 @@ is-card: true
 tags: kpd_party_affairs
 view-if: frauenarbeit_kpd_timer <= 0
 on-arrival: month_actions += 1; frauenarbeit_kpd_timer = 5;
-card-image: img/portraits/ZetkinClara.jpg
+card-image: img/zetkin_kollontai_1921.jpg
 subtitle: Kampf für gleichen Lohn, § 218-Abschaffung und Arbeiterinnenrechte.
 
 = Proletarische Frauenbewegung

@@ -4,7 +4,7 @@ new-page: true
 tags: kpd_event
 view-if: year = 1931 and month = 8
 max-visits: 1
-face-image: img/einheitsfront.jpg
+face-image: img/volksentscheid_preussen_1931.jpg
 
 = Volksentscheid in Preußen 1931
 

@@ -4,7 +4,7 @@ new-page: true
 tags: kpd_event
 view-if: komintern_einfluss <= 20 and year >= 1929
 max-visits: 1
-face-image: img/kpd_fuehrung.jpg
+face-image: img/komintern_gruendung_1919.jpg
 
 = Ultimatum aus Moskau
 

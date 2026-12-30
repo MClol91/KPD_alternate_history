@@ -4,7 +4,7 @@ is-card: true
 tags: kpd_govt_affairs
 view-if: kpd_antimilitarismus_timer <= 0
 on-arrival: month_actions += 1; kpd_antimilitarismus_timer = 5;
-card-image: img/rote_fahne.jpg
+card-image: img/kollwitz_nie_wieder_krieg.jpg
 subtitle: Kampf gegen geheime Aufrüstung, Reichswehr-Putschpläne und Kriegsgefahr.
 
 = Antimilitaristische Kampagne

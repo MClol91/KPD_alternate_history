@@ -4,7 +4,7 @@ new-page: true
 tags: kpd_event
 view-if: year = 1931 and month = 5
 max-visits: 1
-face-image: img/betriebszellen.jpg
+face-image: img/bauer_pflug.jpg
 
 = Das Bauernhilfsprogramm
 

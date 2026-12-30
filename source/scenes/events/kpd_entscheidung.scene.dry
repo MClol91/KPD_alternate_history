@@ -5,7 +5,7 @@ tags: kpd_event
 priority: 4
 view-if: kpd_entscheidung_timer <= 0 and (year >= 1932 or (year >= 1931 and unemployed >= 25 and (streikbereitschaft >= 75 or (spd_relation >= 60 and rgo_adgb_verhaeltnis >= 15) or rfb_strength >= 280)))
 max-visits: 3
-face-image: img/rfb_mobilisierung.jpg
+face-image: img/streikunruhen_1932.jpg
 
 = Stunde der Entscheidung
 

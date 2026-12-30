@@ -5,7 +5,7 @@ tags: kpd_event
 view-if: year = 1931 and month = 10
 max-visits: 1
 on-arrival: sapd_formed = 1; sapd_r = 2; workers_spd -= 3;
-face-image: img/einheitsfront.jpg
+face-image: img/seydewitz_1924.jpg
 
 = Gründung der SAPD
 

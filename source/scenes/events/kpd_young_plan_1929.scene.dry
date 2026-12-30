@@ -4,7 +4,7 @@ new-page: true
 tags: kpd_event
 view-if: year = 1929 and month = 8
 max-visits: 1
-face-image: img/reichstag_2.jpg
+face-image: img/young_plan_plakat_1929.jpg
 
 = Young-Plan & Volksbegehren der Rechten
 

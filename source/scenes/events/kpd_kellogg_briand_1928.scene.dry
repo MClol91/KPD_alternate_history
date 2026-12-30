@@ -4,7 +4,7 @@ new-page: true
 tags: kpd_event
 view-if: year = 1928 and month = 12
 max-visits: 1
-face-image: img/reichstag_2.jpg
+face-image: img/kellogg_briand_pakt_1928.jpg
 
 = Kellogg-Briand-Pakt & Kriegsgefahr
 

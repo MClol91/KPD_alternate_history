@@ -4,7 +4,7 @@ is-card: true
 tags: kpd_party_affairs
 view-if: kjvd_jugend_timer <= 0
 on-arrival: month_actions += 1; kjvd_jugend_timer = 4;
-card-image: img/rfb_mobilisierung.jpg
+card-image: img/kommunistische_jugend_1925.jpg
 subtitle: Mobilisierung der Arbeiterjugend und Lehrlinge.
 
 = KJVD & Rote Jungfront

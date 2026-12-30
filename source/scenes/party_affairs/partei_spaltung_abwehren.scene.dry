@@ -4,7 +4,7 @@ is-card: true
 tags: kpd_party_affairs
 view-if: partei_spaltung_abwehren_timer <= 0
 on-arrival: month_actions += 1; partei_spaltung_abwehren_timer = 5;
-card-image: img/kpd_fuehrung.jpg
+card-image: img/liebknecht_haus_1930.jpg
 subtitle: Innerparteiliche Spannungen abbauen und Ausschlüsse verhindern.
 
 = Fraktionskämpfe schlichten

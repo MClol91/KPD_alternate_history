@@ -4,7 +4,7 @@ is-card: true
 tags: kpd_party_affairs
 view-if: einheitsfront_verhandlungen_timer <= 0
 on-arrival: month_actions += 1; einheitsfront_verhandlungen_timer = 5;
-card-image: img/einheitsfront.jpg
+card-image: img/eiserne_front_1932.jpg
 subtitle: Wie hält es die KPD mit der Sozialdemokratie?
 
 = Einheitsfront-Verhandlungen

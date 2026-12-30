@@ -4,7 +4,7 @@ new-page: true
 tags: kpd_event
 view-if: year = 1931 and month = 11
 max-visits: 1
-face-image: img/einheitsfront.jpg
+face-image: img/werner_best.jpg
 
 = Die Boxheimer Dokumente
 
