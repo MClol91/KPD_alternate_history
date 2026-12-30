@@ -2,7 +2,7 @@ title: Programm zur nationalen und sozialen Befreiung
 subtitle: Wahlkampf-Offensive gegen NSDAP und Young-Plan
 new-page: true
 tags: kpd_event
-view-if: year = 1930 and month = 8
+view-if: year = 1930 and month = 8 and kpd_in_government = 0
 max-visits: 1
 face-image: img/rote_fahne.jpg
 

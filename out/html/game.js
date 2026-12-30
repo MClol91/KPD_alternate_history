@@ -33,7 +33,7 @@
       dendryUI.language = "de";
       document.documentElement.lang = "de";
       localStorage['kpd_language'] = "de";
-      window.pinnedCardsDescription = "Beraterkarten – Aktionen sind nur alle 6 Monate nutzbar.";
+      window.pinnedCardsDescription = "Beraterkarten – Aktionen sind nur alle 5 Monate nutzbar.";
       document.title = "KPD: Eine alternative Geschichte (1928–1934)";
       var text_label_map_ids = {
           'game-title': "KPD: Eine alternative Geschichte",
@@ -102,7 +102,7 @@
       dendryUI.language = "en";
       document.documentElement.lang = "en";
       localStorage['kpd_language'] = "en";
-      window.pinnedCardsDescription = "Advisor cards – actions are only usable once per 6 months.";
+      window.pinnedCardsDescription = "Advisor cards – actions are only usable once per 5 months.";
       document.title = "KPD: An Alternate History (1928–1934)";
       var text_label_map_ids = {
           'game-title': "KPD: An Alternate History",
@@ -180,7 +180,7 @@
           ? "Really restart the game? Unsaved progress will be lost."
           : "Spiel wirklich neu starten? Ungespeicherter Fortschritt geht verloren.";
       if (!window.confirm(msg)) return;
-      window.statusTab = "status";
+      window.changeTab('status', 'main_tab');
       if (window.dendryUI) {
           window.dendryUI.loadGame(isEn ? 'game-en.json' : 'game.json');
       }
@@ -686,8 +686,8 @@
     }
     document.getElementById('font_size_value').textContent = (window.dendryUI.font_size || 1.1).toFixed(1) + "em";
     window.pinnedCardsDescription = (window.dendryUI.language === "en")
-        ? "Advisor cards – actions are only usable once per 6 months."
-        : "Beraterkarten – Aktionen sind nur alle 6 Monate nutzbar.";
+        ? "Advisor cards – actions are only usable once per 5 months."
+        : "Beraterkarten – Aktionen sind nur alle 5 Monate nutzbar.";
   };
 
 }());

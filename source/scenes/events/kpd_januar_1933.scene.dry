@@ -13,6 +13,7 @@ face-image: img/reichstag_2.jpg
 [? if kpd_in_government == 0 and in_einheitsfront == 0 and in_raeterepublik == 0 : Ende Januar 1933 drängen Großindustrie, Junker und die Kamarilla um Papen Reichspräsident Hindenburg dazu, Adolf Hitler zum Reichskanzler zu ernennen. Es ist die letzte Stunde vor der faschistischen Machtergreifung. ?]
 
 - @sieg_gesichert: Die Arbeiterregierung hat den Faschismus verhindert!
+- @weiter_regieren: Die Arbeiterregierung führt den Kampf weiter – Kurs auf 1934!
 - @letzter_generalstreik: Letzter Versuch: Landesweiten Generalstreik mit SPD und ADGB ausrufen!
 - @letzter_aufstand: Letzter Versuch: Bewaffneter Aufstand des RFB!
 - @hitler_ernannt: Hitler wird ernannt – Übergang in die Entscheidungsschlacht.
@@ -24,10 +25,17 @@ go-to: game_over
 
 Gemeinsam haben die Arbeiterorganisationen den Faschismus gestoppt und den Weg in eine sozialistische Zukunft geebnet.
 
+@weiter_regieren
+view-if: kpd_in_government == 1 or in_einheitsfront == 1 or in_raeterepublik == 1
+subtitle: Das Spiel geht weiter; +4 Streikbereitschaft, +20 Tsd. RFB-Stärke
+on-arrival: streikbereitschaft += 4; rfb_strength += 20
+
+Noch ist die Reaktion nicht endgültig geschlagen. Die Arbeiterregierung bleibt im Amt und sichert ihre Errungenschaften in den Betrieben und auf der Straße ab.
+
 @letzter_generalstreik
 view-if: kpd_in_government == 0 and in_einheitsfront == 0 and in_raeterepublik == 0
 choose-if: streikbereitschaft >= 70 and rgo_adgb_verhaeltnis >= 0
-unavailable-subtitle: Benötigt Streikbereitschaft >= 70% (aktuell [+ streikbereitschaft +]%) und RGO/ADGB >= 0 (aktuell [+ rgo_adgb_verhaeltnis +]).
+unavailable-subtitle: Benötigt Streikbereitschaft >= 70% (aktuell [+ streikbereitschaft_akt +]%) und RGO/ADGB >= 0 (aktuell [+ rgo_adgb_akt +]).
 on-arrival: generalstreik_sieg = 1
 go-to: game_over
 
@@ -36,7 +44,7 @@ In letzter Minute stehen Millionen Arbeiter in ganz Deutschland auf. Eisenbahnen
 @letzter_aufstand
 view-if: kpd_in_government == 0 and in_einheitsfront == 0 and in_raeterepublik == 0
 choose-if: rfb_strength >= 260
-unavailable-subtitle: RFB zu schwach (mind. 260 Tsd. benötigt, aktuell [+ rfb_strength +]).
+unavailable-subtitle: RFB zu schwach (mind. 260 Tsd. benötigt, aktuell [+ rfb_strength_akt +]).
 on-arrival: in_raeterepublik = 1; raeterepublik_sieg = 1; kpd_position = "Räterepublik"
 go-to: game_over
 

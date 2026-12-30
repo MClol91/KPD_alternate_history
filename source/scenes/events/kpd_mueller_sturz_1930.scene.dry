@@ -2,7 +2,7 @@ title: Bruch der Großen Koalition
 subtitle: Streit um die Arbeitslosenversicherung stürzt die Regierung Müller
 new-page: true
 tags: kpd_event
-view-if: year = 1930 and month = 3
+view-if: year = 1930 and month = 3 and chancellor = "Müller" and kpd_in_government = 0
 max-visits: 1
 on-arrival: spd_in_government = 0; in_grand_coalition = 0; chancellor = "Brüning"; chancellor_party = "Z"; z_in_government = 1;
 face-image: img/reichstag_2.jpg

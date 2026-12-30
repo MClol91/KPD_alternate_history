@@ -2,7 +2,7 @@ title: Jahreswechsel 1931: Notverordnungen & Terror
 subtitle: Die NSDAP ist zweitstärkste Kraft – der Straßenkampf eskaliert
 new-page: true
 tags: kpd_event
-view-if: year = 1931 and month = 1
+view-if: year = 1931 and month = 1 and kpd_in_government = 0
 max-visits: 1
 face-image: img/rfb_mobilisierung.jpg
 

@@ -555,6 +555,19 @@ if (Q.month_actions >= 1) {
         }
     }
 }
+// Loyalitäten sind Anteile zwischen 0 und 1
+for (var loyalty of ['reichswehr_loyalty', 'prussian_police_loyalty']) {
+    if (Q[loyalty] < 0) Q[loyalty] = 0;
+    if (Q[loyalty] > 1) Q[loyalty] = 1;
+}
+
+// Gerundete Anzeigewerte für Bedingungstexte. Abgerundet, damit ein knapp
+// verfehlter Schwellenwert nicht als erreicht angezeigt wird.
+Q.streikbereitschaft_akt = Math.floor(Q.streikbereitschaft);
+Q.rfb_strength_akt = Math.floor(Q.rfb_strength);
+Q.spd_relation_akt = Math.floor(Q.spd_relation);
+Q.rgo_adgb_akt = Math.floor(Q.rgo_adgb_verhaeltnis);
+
 Q.has_event = 0;
 // check if there are any cards in #event, and then go to main if not.
 var scene = this.game.scenes['post_event.events_choice'];
@@ -562,7 +575,7 @@ var choices = this._compileChoices(scene);
 if (choices && choices[0].title != "Continue...") {
     Q.has_event = 1;
 } else {
-    has_event = 0;
+    Q.has_event = 0;
 }
 // pre-load all of the event images
 if (this.ui && this.ui.show_portraits) {
@@ -578,7 +591,7 @@ if (this.ui && this.ui.show_portraits) {
 if (typeof window !== "undefined" && window.generateBar) {
 }
 !}
-go-to: events_choice if has_event = 1; main if has_event = 0 and (difficulty = 0 or difficulty = 1 or hand_size == 3); main.main_easy if has_event = 0 and (difficulty < 0 or hand_size == 4)
+go-to: events_choice if has_event = 1; main if has_event = 0 and hand_size != 4; main.main_easy if has_event = 0 and hand_size = 4
 
 = [+ month : month +] [+ year +]
 

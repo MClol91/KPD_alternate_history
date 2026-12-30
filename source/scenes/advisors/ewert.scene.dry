@@ -39,11 +39,7 @@ choose-if: advisor_action_timer = 0
 unavailable-subtitle: [? if advisor_action_timer > 0 : Nächste Berateraktion in [+ advisor_action_timer +] Monaten. ?]
 on-arrival: {!
 Q.advisor_action_timer = 5;
-if (Q.difficulty >= 0) {
-    window.dendryUI.dendryEngine.state.currentHands['main'] = [];
-} else {
-    window.dendryUI.dendryEngine.state.currentHands['main.main_easy'] = [];
-}
+this.state.currentHands[(Q.hand_size == 4) ? 'main.main_easy' : 'main'] = [];
 !}
 
 Alle bisherigen Tagesordnungspunkte wurden von der Hand entfernt.

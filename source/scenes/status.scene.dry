@@ -25,7 +25,7 @@ Q.dissent_percent = Math.round((Q.dissent || 0) * 100);
 
 Verfügbare Ressourcen: [+ resources +]
 
-KPD-Position: [+ kpd_position +]
+KPD-Position: [? if kpd_position == "Opposition" : Opposition ?][? if kpd_position == "Einheitsfront-Regierung" : Einheitsfront-Regierung ?][? if kpd_position == "Räterepublik" : Räterepublik ?]
 
 Interne Abweichung (Dissent): [+ dissent_percent : dissent +]
 
@@ -83,9 +83,9 @@ Wirtschaftswachstum: [+ economic_growth_2 +]%
 
 {!<span class="tooltip-text" title="Deutsche Volkspartei">DVP</span>!}: [+ dvp_relation : relationships +]
 
-{!<span class="tooltip-text" title="Deutschnationale Volkspartei">DNVP</span>!}: [+ dnvp_relation : relationships +]
+{!<span class="tooltip-text" title="Deutschnationale Volkspartei">DNVP</span>!}: [+ DNVP_relation : relationships +]
 
-{!<span class="tooltip-text" title="Nationalsozialistische Deutsche Arbeiterpartei">NSDAP</span>!}: [+ nsdap_relation : relationships +]
+{!<span class="tooltip-text" title="Nationalsozialistische Deutsche Arbeiterpartei">NSDAP</span>!}: [+ NSDAP_relation : relationships +]
 
 = Interne Fraktionen der KPD
 

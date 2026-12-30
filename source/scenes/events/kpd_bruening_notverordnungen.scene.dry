@@ -2,7 +2,7 @@ title: Brünings Notverordnungen & Reichstagsauflösung
 subtitle: Beginn der Präsidialdiktatur per Artikel 48
 new-page: true
 tags: kpd_event
-view-if: year = 1930 and month = 7
+view-if: year = 1930 and month = 7 and kpd_in_government = 0
 max-visits: 1
 on-arrival: chancellor = "Brüning"; chancellor_party = "Z"; spd_in_government = 0; in_grand_coalition = 0; z_in_government = 1; next_election_year = 1930; next_election_month = 9;
 face-image: img/reichstag_2.jpg

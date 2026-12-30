@@ -34,7 +34,7 @@ on-arrival: resources -= 1; new_middle_kpd += 4*(1 - dissent); workers_kpd += 3*
 Mit Reportagen aus der Sowjetunion und scharfen Fotomontagen gewinnt unsere Presse neue Leser im Mittelstand.
 
 @sonderausgabe_nsdap
-subtitle: +3 Arbeiter-KPD, -3 NSDAP-Zustimmung bei Arbeitern/Erwerbslosen
+subtitle: +3 Arbeiter-KPD, -2 NSDAP-Zustimmung bei Arbeitern/Erwerbslosen
 on-arrival: workers_kpd += 3*(1 - dissent); workers_nsdap -= 2; unemployed_nsdap -= 2
 
 Enthüllungen über die Finanzierung der NSDAP durch Großindustrielle entlarven Hitlers „Arbeiterpartei“-Propaganda.

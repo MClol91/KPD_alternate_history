@@ -232,8 +232,8 @@ data = data.concat([
     },
     {
         "id": "z",
-        "legend": "Center",
-        "name": "Center",
+        "legend": "Zentrum",
+        "name": "Zentrum",
         "seats": Math.round((Q.z_r - 3)*5),
     },
     {
@@ -250,8 +250,8 @@ data = data.concat([
     },
     {
         "id": "other",
-        "legend": "Other",
-        "name": "Other",
+        "legend": "Sonstige",
+        "name": "Sonstige",
         "seats": Math.round(Q.other_r*5),
     },
     {
@@ -334,6 +334,7 @@ Faschistisch-reaktionärer Block (NSDAP + DNVP): [+ far_right_coalition +]%
 - @kpd_einheitsfront_angebot
 - @kpd_opposition_hart
 - @kpd_opposition_basisdruck
+- @kpd_basisdruck_praesidial
 
 @kpd_alleinmehrheit
 title: Die KPD gewinnt die absolute Mehrheit im Reichstag!
@@ -348,13 +349,13 @@ title: Der SPD eine Arbeiter-Einheitsfront-Regierung (KPD + SPD) anbieten.
 subtitle: KPD + SPD ([+ left_coalition +]%)
 view-if: left_coalition >= 50 and kpd_r < 50
 choose-if: spd_relation >= 45
-unavailable-subtitle: SPD-Beziehung zu niedrig (mind. 45 benötigt, aktuell [+ spd_relation +]).
+unavailable-subtitle: SPD-Beziehung zu niedrig (mind. 45 benötigt, aktuell [+ spd_relation_akt +]).
 on-arrival: kpd_in_government = 1; in_einheitsfront = 1; spd_in_government = 1; chancellor = "Thälmann"; chancellor_party = "KPD"; kpd_position = "Einheitsfront-Regierung";
 
 Auf Druck der Betriebe und nach intensiven Verhandlungen bilden KPD und SPD eine gemeinsame Arbeiter-Einheitsfront-Regierung unter Kanzler Ernst Thälmann.
 
 @kpd_opposition_hart
-title: In kompromissloser Opposition bleiben – die bürgerlichen Parteien und die SPD bilden die Regierung.
+title: In kompromissloser Opposition bleiben – die Regierungsbildung den anderen Parteien überlassen.
 subtitle: Die KPD lehnt jede Beteiligung an einer bürgerlichen Koalition ab (+3 Streikbereitschaft, +2 Arbeiter-KPD).
 on-arrival: {!
 Q.kpd_in_government = 0;
@@ -366,6 +367,10 @@ if (Q.far_right_coalition >= 50) {
     Q.chancellor = "Hitler";
     Q.chancellor_party = "NSDAP";
     Q.nsdap_in_government = 1;
+} else if (Q.year >= 1930 && ["Brüning", "Papen", "Schleicher"].includes(Q.chancellor)) {
+    // Das Präsidialkabinett bleibt mit Notverordnungen im Amt
+    Q.spd_in_government = 0;
+    Q.in_grand_coalition = 0;
 } else if (Q.grand_coalition >= 50) {
     Q.chancellor = "Müller";
     Q.chancellor_party = "SPD";
@@ -384,15 +389,23 @@ if (Q.far_right_coalition >= 50) {
 }
 !}
 
-[? if chancellor == "Müller" : Die SPD unter Hermann Müller bildet eine Große Koalition mit Zentrum, DDP und DVP. Die KPD geht in scharfe Opposition und mobilisiert die Betriebe gegen die bürgerliche Regierungspolitik. ?][? if chancellor == "Brüning" : Heinrich Brüning (Zentrum) bildet eine bürgerlich-rechte Regierung. Die KPD bereitet außerparlamentarischen Widerstand vor. ?][? if chancellor == "Hitler" : Die Rechtsradikalen übernehmen die Regierung – die Stunde des antifaschistischen Widerstands hat geschlagen! ?]
+[? if chancellor == "Müller" : Die SPD unter Hermann Müller bildet eine Große Koalition mit Zentrum, DDP und DVP. Die KPD geht in scharfe Opposition und mobilisiert die Betriebe gegen die bürgerliche Regierungspolitik. ?][? if chancellor == "Brüning" and year < 1930 : Heinrich Brüning (Zentrum) bildet eine bürgerlich-rechte Regierung. Die KPD bereitet außerparlamentarischen Widerstand vor. ?][? if year >= 1930 and (chancellor == "Brüning" or chancellor == "Papen" or chancellor == "Schleicher") : Das Präsidialkabinett bleibt im Amt und regiert weiter mit Notverordnungen. Die KPD bereitet außerparlamentarischen Widerstand vor. ?][? if chancellor == "Hitler" : Die Rechtsradikalen übernehmen die Regierung – die Stunde des antifaschistischen Widerstands hat geschlagen! ?]
 
 @kpd_opposition_basisdruck
 title: Aus der Opposition heraus Einheitsfront-Druck auf die SPD-Basis ausüben.
 subtitle: SPD bildet Große Koalition; KPD wirbt um sozialdemokratische Arbeiter (+5 SPD-Beziehung, +5 RGO/ADGB, +4 Versöhnler).
-view-if: grand_coalition >= 50 and left_coalition < 50
+view-if: grand_coalition >= 50 and left_coalition < 50 and chancellor != "Brüning" and chancellor != "Papen" and chancellor != "Schleicher"
 on-arrival: chancellor = "Müller"; chancellor_party = "SPD"; spd_in_government = 1; in_grand_coalition = 1; kpd_in_government = 0; in_einheitsfront = 0; kpd_position = "Opposition"; spd_relation += 5; rgo_adgb_verhaeltnis += 5; versoehnler_strength += 4;
 
 Hermann Müller (SPD) führt eine Große Koalition mit den bürgerlichen Parteien. Unsere Genossen kritisieren den Koalitionskurs, halten aber die Tür für gemeinsame Aktionen mit der SPD-Basis offen.
+
+@kpd_basisdruck_praesidial
+title: Aus der Opposition heraus Einheitsfront-Druck auf die SPD-Basis ausüben.
+subtitle: Das Präsidialkabinett bleibt im Amt; KPD wirbt um sozialdemokratische Arbeiter (+5 SPD-Beziehung, +5 RGO/ADGB, +4 Versöhnler).
+view-if: left_coalition < 50 and far_right_coalition < 50 and (chancellor == "Brüning" or chancellor == "Papen" or chancellor == "Schleicher")
+on-arrival: spd_in_government = 0; in_grand_coalition = 0; kpd_in_government = 0; in_einheitsfront = 0; kpd_position = "Opposition"; spd_relation += 5; rgo_adgb_verhaeltnis += 5; versoehnler_strength += 4;
+
+Die SPD toleriert das Präsidialkabinett, um Schlimmeres zu verhüten. Unsere Genossen kritisieren diesen Kurs, halten aber die Tür für gemeinsame Aktionen mit der SPD-Basis offen.
 
 @coalition_menu
 

@@ -14,7 +14,7 @@ Ein historisches Strategiespiel auf Basis von **DendryNexus**, gespielt aus der 
 - **Zweisprachig (DE / EN):** Sofortige Umschaltung zwischen Deutsch (`game.json`) und Englisch (`game-en.json`) oben in der Leiste.
 - **KPD-Führung & Berater (10):** Ernst Thälmann, Arthur Ewert, Clara Zetkin, Heinrich Brandler, Wilhelm Pieck, Willi Münzenberg, Heinz Neumann, Walter Ulbricht, Ruth Fischer, Carl von Ossietzky (+ Kabinett bei Regierungsbeteiligung).
 - **Aktionskarten:** 20 Parteiarbeits-Karten (`Die Rote Fahne`) und 12 Parlaments- & Massenarbeit-Karten.
-- **Historische Events (42):** Wittorf-Affäre, Panzerkreuzer A, Blutmai 1929, Weltwirtschaftskrise, Brüning-Notverordnungen, BVG-Streik, Preußenschlag u. v. m. bis hin zu **7 Endings** (Einheitsfront-Regierung mit Planwirtschaft, Generalstreik, Deutsche Räterepublik u. a.).
+- **Historische Events (42):** Wittorf-Affäre, Panzerkreuzer A, Blutmai 1929, Weltwirtschaftskrise, Brüning-Notverordnungen, BVG-Streik, Preußenschlag u. v. m. bis hin zu **6 Endings** (Einheitsfront-Regierung mit Planwirtschaft, Generalstreik, Deutsche Räterepublik u. a.).
 - **Integrierter Musikplayer:** Historische Arbeiterlieder der Weimarer Zeit mit Track-Auswahl, Play/Pause, Vor-/Zurückspulen (±10 s), Zeitleiste und Lautstärkeregler.
 
 ---
@@ -30,6 +30,7 @@ Ein historisches Strategiespiel auf Basis von **DendryNexus**, gespielt aus der 
 - `source/scenes/government_affairs/` – Parlaments- & Regierungskarten (`#kpd_govt_affairs`)
 - `source/scenes/events/` – Ereignisse (`#kpd_event`)
 - `source/scenes/game_over.scene.dry` – Endings (`#kpd_endings`) und Erfolge
+- `scripts/build.py` – Baut das Spiel komplett neu und erhält dabei die Anpassungen in `out/html/core.js`
 - `scripts/build_en.py` – Erzeugt `out/html/game-en.json` aus `out/html/game.json` und prüft die Szenenstruktur
 - `out/html/` – Spielfertige Web-Ausgabe (`index.html`, `game.css`, `game.js`, `img/`, `music/kpd/`, `game.json`, `game-en.json`)
 
@@ -43,7 +44,7 @@ Ein historisches Strategiespiel auf Basis von **DendryNexus**, gespielt aus der 
    ```
 2. Spiel für Deutsch **und** Englisch sauber neu bauen:
    ```powershell
-   Remove-Item out\game.json -ErrorAction SilentlyContinue; npx dendrynexus make-html && Copy-Item out\game.json out\html\game.json -Force && python scripts/build_en.py
+   python scripts/build.py
    ```
 3. Lokalen Webserver starten und im Browser `http://localhost:8080` öffnen:
    ```powershell
