@@ -1,9 +1,8 @@
-title: Shuffle Leadership
-view-if: (difficulty < 0 or shuffle_leadership_enabled = 1)
-new-page: true
-is-card: true
+title: ZK-Führung umbilden
+subtitle: Zusammensetzung der KPD-Berater im Zentralkomitee anpassen.
 is-pinned-card: true
-on-arrival: month_activities += 1; shuffle_leadership_timer = 6;
-card-image: img/vorwarts_2.jpg
-go-to: shuffle_leadership.rm_main
-
+tags: advisor
+view-if: shuffle_leadership_enabled = 1 and kpd_fuehrung_timer <= 0
+on-arrival: last_advisor_action = 1
+card-image: img/kpd_fuehrung.jpg
+go-to: kpd_fuehrung

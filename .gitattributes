@@ -1,0 +1,3 @@
+# DendryNexus setzt aufeinanderfolgende Zeilen nur bei CRLF als eigene Absätze.
+# Feste Zeilenenden sorgen dafür, dass jeder Build gleich aussieht.
+*.dry text eol=crlf

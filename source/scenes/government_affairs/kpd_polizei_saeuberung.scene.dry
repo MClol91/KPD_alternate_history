@@ -1,7 +1,7 @@
 title: Polizei demokratisieren & SA entwaffnen
 new-page: true
 is-card: true
-tags: kpd_govt_affairs
+tags: kpd_govt_affairs, kpd_regierung
 view-if: (kpd_in_government = 1 or in_einheitsfront = 1) and kpd_polizei_saeuberung_timer <= 0
 on-arrival: month_actions += 1; kpd_polizei_saeuberung_timer = 5;
 card-image: img/rfb_mobilisierung.jpg

@@ -6,7 +6,7 @@ go-to: post_event if started = 1; start_menu if started = 0
 new-page: true
 go-to: start_menu_2
 
-= KPD: An Alternate History
+= KPD: Eine alternative Geschichte
 
 @start_menu_2
 
@@ -408,6 +408,7 @@ Q.catholics_other = 12;
 Q.spd_r = 26;
 Q.kpd_r = 9;
 Q.z_r = 17;
+Q.z_minus_bvp_r = Q.z_r - 3;
 Q.ddp_r = 6;
 Q.dvp_r = 10;
 Q.dnvp_r = 20;

@@ -20,7 +20,7 @@ Welchen Weg schlägt die KPD ein?
 
 @einheitsfront_regierung
 choose-if: spd_relation >= 55 and rgo_adgb_verhaeltnis >= 15 and (kpd_r + spd_r >= 45 or workers_kpd >= 35)
-unavailable-subtitle: Benötigt SPD-Beziehung >= 55 (aktuell [+ spd_relation +]), RGO/ADGB >= 15 (aktuell [+ rgo_adgb_verhaeltnis +]) und KPD+SPD >= 45% oder Arbeiter-KPD >= 35.
+unavailable-subtitle: Benötigt SPD-Beziehung >= 55 (aktuell [+ spd_relation_akt +]), RGO/ADGB >= 15 (aktuell [+ rgo_adgb_akt +]) und KPD+SPD >= 45% oder Arbeiter-KPD >= 35.
 on-arrival: in_einheitsfront = 1; kpd_in_government = 1; planwirtschaft = 1; enteignungen = 1; einheitsfront_sieg = 1; kpd_position = "Einheitsfront-Regierung"
 go-to: game_over
 
@@ -28,7 +28,7 @@ KPD, SPD und freie Gewerkschaften bilden eine geschlossene Arbeiter- und Einheit
 
 @generalstreik_ausrufen
 choose-if: streikbereitschaft >= 75 and rgo_adgb_verhaeltnis >= 5 and rfb_strength >= 150
-unavailable-subtitle: Benötigt Streikbereitschaft >= 75% (aktuell [+ streikbereitschaft +]%), RGO/ADGB >= 5 (aktuell [+ rgo_adgb_verhaeltnis +]) und RFB >= 150 Tsd.
+unavailable-subtitle: Benötigt Streikbereitschaft >= 75% (aktuell [+ streikbereitschaft_akt +]%), RGO/ADGB >= 5 (aktuell [+ rgo_adgb_akt +]) und RFB >= 150 Tsd.
 on-arrival: generalstreik_sieg = 1
 go-to: game_over
 

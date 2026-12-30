@@ -29,20 +29,20 @@ go-to: menu
 
 Die Weimarer Republik ist eine parlamentarische Republik mit einem starken Reichstag (Verhältniswahlrecht ohne Sperrklausel) und einem direkt auf sieben Jahre gewählten Reichspräsidenten.
 
-* **Reichstag & Reichskanzler**: Der Reichstag beschließt Gesetze und kann Kanzler und Kabinett durch Misstrauensvotum stürzen.
-* **Reichspräsident (Artikel 48)**: Der Präsident (seit 1925 Paul von Hindenburg) kann per Notverordnung am Parlament vorbei regieren, den Reichstag auflösen und Kanzler ohne Mehrheit einsetzen.
-* **Preußen**: Das mit Abstand größte Land des Reiches verfügt über eine eigene Polizei von rund 90.000 Mann – eine Schlüsselstellung für die reale Machtfrage.
+• **Reichstag & Reichskanzler**: Der Reichstag beschließt Gesetze und kann Kanzler und Kabinett durch Misstrauensvotum stürzen.
+• **Reichspräsident (Artikel 48)**: Der Präsident (seit 1925 Paul von Hindenburg) kann per Notverordnung am Parlament vorbei regieren, den Reichstag auflösen und Kanzler ohne Mehrheit einsetzen.
+• **Preußen**: Das mit Abstand größte Land des Reiches verfügt über eine eigene Polizei von rund 90.000 Mann – eine Schlüsselstellung für die reale Machtfrage.
 
 @weimar_timeline
 go-to: menu
 
 = Geschichte der KPD & Arbeiterbewegung (1914–1928)
 
-* **1914–1917**: Nach der Zustimmung der SPD-Mehrheit zu den Kriegskrediten 1914 formieren Rosa Luxemburg, Karl Liebknecht, Clara Zetkin und Franz Mehring die Gruppe Internationale bzw. den Spartakusbund. 1917 spaltet sich die USPD ab.
-* **Novemberrevolution 1918**: Arbeiter- und Soldatenräte stürzen die Monarchie. Die SPD-Führung unter Ebert und Scheidemann verbündet sich jedoch mit der Obersten Heeresleitung gegen eine Rätedemokratie.
-* **Jahreswende 1918/19**: Gründung der **KPD** (30. Dezember 1918 – 1. Januar 1919). Nach dem Spartakusaufstand werden Rosa Luxemburg und Karl Liebknecht von Freikorps ermordet – eine tiefe Wunde, die das Verhältnis zur SPD dauerhaft belastet.
-* **1920–1923**: Generalstreik gegen den Kapp-Putsch (1920), Vereinigung mit dem linken Flügel der USPD zur Massenpartei, „Deutscher Oktober“ 1923 und Reichsexekution gegen die SPD-KPD-Arbeiterregierungen in Sachsen und Thüringen.
-* **1924–1928**: Gründung des **Rotfrontkämpferbundes (RFB)** (1924) unter Ernst Thälmann. Nach dem Scheitern des Volksentscheids zur Fürstenenteignung (1926) bereitet sich die KPD 1928 auf neue Klassenkämpfe vor.
+• **1914–1917**: Nach der Zustimmung der SPD-Mehrheit zu den Kriegskrediten 1914 formieren Rosa Luxemburg, Karl Liebknecht, Clara Zetkin und Franz Mehring die Gruppe Internationale bzw. den Spartakusbund. 1917 spaltet sich die USPD ab.
+• **Novemberrevolution 1918**: Arbeiter- und Soldatenräte stürzen die Monarchie. Die SPD-Führung unter Ebert und Scheidemann verbündet sich jedoch mit der Obersten Heeresleitung gegen eine Rätedemokratie.
+• **Jahreswende 1918/19**: Gründung der **KPD** (30. Dezember 1918 – 1. Januar 1919). Nach dem Spartakusaufstand werden Rosa Luxemburg und Karl Liebknecht von Freikorps ermordet – eine tiefe Wunde, die das Verhältnis zur SPD dauerhaft belastet.
+• **1920–1923**: Generalstreik gegen den Kapp-Putsch (1920), Vereinigung mit dem linken Flügel der USPD zur Massenpartei, „Deutscher Oktober“ 1923 und Reichsexekution gegen die SPD-KPD-Arbeiterregierungen in Sachsen und Thüringen.
+• **1924–1928**: Gründung des **Rotfrontkämpferbundes (RFB)** (1924) unter Ernst Thälmann. Nach dem Scheitern des Volksentscheids zur Fürstenenteignung (1926) bereitet sich die KPD 1928 auf neue Klassenkämpfe vor.
 
 @curr_gov
 go-to: menu
@@ -53,57 +53,57 @@ Reichspräsident: [+ president +]
 
 Reichskanzler: [+ chancellor +] ([+ chancellor_party +])
 
-KPD-Position: [+ kpd_position +]
+KPD-Position: [? if kpd_position == "Opposition" : Opposition ?][? if kpd_position == "Einheitsfront-Regierung" : Einheitsfront-Regierung ?][? if kpd_position == "Räterepublik" : Räterepublik ?]
 
 Reichstagszusammensetzung:
 
-* **KPD**: [+ kpd_r +]%
-* **SPD**: [+ spd_r +]%
-[? if sapd_formed and sapd_r > 0: * **SAPD**: [+ sapd_r +]% ?]
-* **Z + BVP**: [+ z_r +]%
-* **[+ ddp_name +]**: [+ ddp_r +]%
-* **DVP**: [+ dvp_r +]%
-* **DNVP**: [+ dnvp_r +]%
-* **NSDAP**: [+ nsdap_r +]%
-* **Sonstige**: [+ other_r +]%
+• **KPD**: [+ kpd_r +]%
+• **SPD**: [+ spd_r +]%
+[? if sapd_formed and sapd_r > 0: • **SAPD**: [+ sapd_r +]% ?]
+• **Z + BVP**: [+ z_r +]%
+• **[+ ddp_name +]**: [+ ddp_r +]%
+• **DVP**: [+ dvp_r +]%
+• **DNVP**: [+ dnvp_r +]%
+• **NSDAP**: [+ nsdap_r +]%
+• **Sonstige**: [+ other_r +]%
 
 @factions
 go-to: menu
 
 = Interne Fraktionen der KPD & Kernmechaniken
 
-* **Thälmann-Linie (ZK-Mehrheit)**: Moskau-nahe Führung um Ernst Thälmann, Walter Ulbricht und Heinz Neumann. Setzt auf Betriebszellen, RFB und eine scharfe Abgrenzung zur SPD („Klasse gegen Klasse“ / RGO).
-* **Versöhnler**: Strömung um Arthur Ewert und Ernst Meyer. Warnt vor Selbstisolation und sucht die Einheitsfront mit sozialdemokratischen Arbeitern und Gewerkschaften.
-* **KPO / Rechte Opposition**: Flügel um Heinrich Brandler und August Thalheimer. Plädiert für realistische Übergangsforderungen und feste Verankerung im ADGB.
-* **Linksopposition**: Flügel um Ruth Fischer und Arkadi Maslow (Leninbund-nah). Kritisiert die stalinistische Bürokratisierung und setzt auf eigenständige Arbeiterräte.
+• **Thälmann-Linie (ZK-Mehrheit)**: Moskau-nahe Führung um Ernst Thälmann, Walter Ulbricht und Heinz Neumann. Setzt auf Betriebszellen, RFB und eine scharfe Abgrenzung zur SPD („Klasse gegen Klasse“ / RGO).
+• **Versöhnler**: Strömung um Arthur Ewert und Ernst Meyer. Warnt vor Selbstisolation und sucht die Einheitsfront mit sozialdemokratischen Arbeitern und Gewerkschaften.
+• **KPO / Rechte Opposition**: Flügel um Heinrich Brandler und August Thalheimer. Plädiert für realistische Übergangsforderungen und feste Verankerung im ADGB.
+• **Linksopposition**: Flügel um Ruth Fischer und Arkadi Maslow (Leninbund-nah). Kritisiert die stalinistische Bürokratisierung und setzt auf eigenständige Arbeiterräte.
 
 **Kernmechaniken**:
-* **Komintern-Einfluss**: Hoher Einfluss (≥ 80%) bringt halbjährlich Ressourcen aus Moskau, verschärft aber automatisch den Konflikt mit SPD und ADGB. Sehr geringer Einfluss (≤ 25%) führt zu Spannungen mit der Thälmann-Linie.
-* **Streikbereitschaft & RGO/ADGB-Verhältnis**: Entscheiden über den Erfolg von Arbeitskämpfen, den Generalstreik gegen den Faschismus und eine mögliche Einheitsfront-Regierung.
-* **RFB-Stärke & Militanz**: Schützen Arbeiterviertel vor der SA und bilden das Rückgrat für eine revolutionäre Räterepublik.
+• **Komintern-Einfluss**: Hoher Einfluss (≥ 80%) bringt halbjährlich Ressourcen aus Moskau, verschärft aber automatisch den Konflikt mit SPD und ADGB. Sehr geringer Einfluss (≤ 25%) führt zu Spannungen mit der Thälmann-Linie.
+• **Streikbereitschaft & RGO/ADGB-Verhältnis**: Entscheiden über den Erfolg von Arbeitskämpfen, den Generalstreik gegen den Faschismus und eine mögliche Einheitsfront-Regierung.
+• **RFB-Stärke & Militanz**: Schützen Arbeiterviertel vor der SA und bilden das Rückgrat für eine revolutionäre Räterepublik.
 
 @parties
 go-to: menu
 
 = Parteien der Weimarer Republik
 
-* **KPD**: Kommunistische Partei Deutschlands – deine Partei. Ziel: Faschismus und Kapitalismus überwinden.
-* **SPD**: Sozialdemokratische Partei Deutschlands – stärkste Kraft im Reichstag 1928. Zerrissen zwischen Koalitionspolitik mit dem Bürgertum und ihrer Arbeiterbasis.
-* **Zentrum (Z) & BVP**: Politische Vertretung des Katholizismus, Schlüsselmacht in bürgerlichen Koalitionen.
-* **DDP (später DStP) & DVP**: Links- bzw. rechtsliberale Parteien des Bürgertums und der Großindustrie.
-* **DNVP**: Deutschnationale Volkspartei – monarchistisch, antirepublikanisch, eng verbunden mit Junkern und Schwerindustrie.
-* **NSDAP**: Nationalsozialistische Deutsche Arbeiterpartei unter Adolf Hitler – faschistische Massenbewegung mit der Schlägertruppe SA.
+• **KPD**: Kommunistische Partei Deutschlands – deine Partei. Ziel: Faschismus und Kapitalismus überwinden.
+• **SPD**: Sozialdemokratische Partei Deutschlands – stärkste Kraft im Reichstag 1928. Zerrissen zwischen Koalitionspolitik mit dem Bürgertum und ihrer Arbeiterbasis.
+• **Zentrum (Z) & BVP**: Politische Vertretung des Katholizismus, Schlüsselmacht in bürgerlichen Koalitionen.
+• **DDP (später DStP) & DVP**: Links- bzw. rechtsliberale Parteien des Bürgertums und der Großindustrie.
+• **DNVP**: Deutschnationale Volkspartei – monarchistisch, antirepublikanisch, eng verbunden mit Junkern und Schwerindustrie.
+• **NSDAP**: Nationalsozialistische Deutsche Arbeiterpartei unter Adolf Hitler – faschistische Massenbewegung mit der Schlägertruppe SA.
 
 @paramilitaries
 go-to: menu
 
 = Paramilitärs & Staatsgewalt
 
-* **RFB (Rotfrontkämpferbund)**: Proletarischer Wehr- und Schutzverband der KPD.
-* **Reichsbanner Schwarz-Rot-Gold**: Republikanischer Schutzverband, überwiegend SPD-nah.
-* **Stahlhelm**: Rechtsgerichteter Frontsoldatenbund im Umfeld der DNVP.
-* **SA (Sturmabteilung)**: Faschistische Bürgerkriegsarmee der NSDAP.
-* **Reichswehr & Preußische Polizei**: Bewaffnete Staatsorgane mit stark konservativem Offizierskorps.
+• **RFB (Rotfrontkämpferbund)**: Proletarischer Wehr- und Schutzverband der KPD.
+• **Reichsbanner Schwarz-Rot-Gold**: Republikanischer Schutzverband, überwiegend SPD-nah.
+• **Stahlhelm**: Rechtsgerichteter Frontsoldatenbund im Umfeld der DNVP.
+• **SA (Sturmabteilung)**: Faschistische Bürgerkriegsarmee der NSDAP.
+• **Reichswehr & Preußische Polizei**: Bewaffnete Staatsorgane mit stark konservativem Offizierskorps.
 
 @figures
 go-to: menu
@@ -206,7 +206,7 @@ if (window && d3) {
         d3.select("#election_history").datum(Q.election_records).call(lines);
     }
 
-    if (!Q.historical_mode || Q.game_over) {
+    if ((!Q.historical_mode || Q.game_over) && Q.party_support_records.length > 0) {
         var lines_2 = d3.linegraph(true, true,
             Q.parties,
             {'spd': '#E3000F', 'kpd': '#8B0000', 'ddp': '#DCCA4A', 'z': '#000', 'dvp': '#D5AC27', 'dnvp': '#3f7bc1', 'nsdap': '#954B00', 'other': '#a0a0a0', 'sapd': '#c40000', 'srpd': '#F4A460'},
@@ -215,14 +215,16 @@ if (window && d3) {
         d3.select("#party_support_history").datum(Q.party_support_records).call(lines_2);
     }
 
-    var minInflation = d3.min(Q.economic_records, d => d.inflation);
-    var maxUnemployment = d3.max(Q.economic_records, d => d.unemployment);
-    var lines_3 = d3.linegraph(true, true, ['inflation', 'unemployment'],
-            {'inflation': '#0000FF', 'unemployment': '#8B0000'},
-            {'inflation': 'Inflation', 'unemployment': 'Arbeitslosigkeit'},
-            maxUnemployment + 5, minInflation - 5, 21);
-    lines_3.width(width).height(300);
-    d3.select("#economic_history").datum(Q.economic_records).call(lines_3);
+    if (Q.economic_records.length > 0) {
+        var minInflation = d3.min(Q.economic_records, d => d.inflation);
+        var maxUnemployment = d3.max(Q.economic_records, d => d.unemployment);
+        var lines_3 = d3.linegraph(true, true, ['inflation', 'unemployment'],
+                {'inflation': '#0000FF', 'unemployment': '#8B0000'},
+                {'inflation': 'Inflation', 'unemployment': 'Arbeitslosigkeit'},
+                maxUnemployment + 5, minInflation - 5, 21);
+        lines_3.width(width).height(300);
+        d3.select("#economic_history").datum(Q.economic_records).call(lines_3);
+    }
 }
 !}
 
@@ -276,42 +278,42 @@ go-to: menu
 = Schlüsselpersonen & Führung
 
 **KPD-Führung & Berater**
-* **Ernst Thälmann (1886–1944)**: Hamburger Transportarbeiter, seit 1925 Vorsitzender der KPD und des Rotfrontkämpferbundes (RFB). Steht für enge Anbindung an Moskau („Thälmann-Linie“).
-* **Clara Zetkin (1857–1933)**: Mitbegründerin der KPD und der internationalen Frauenbewegung. Alterspräsidentin des Reichstags 1932; mahnt stets zur proletarischen Einheitsfront.
-* **Arthur Ewert (1890–1959)**: Führender Kopf der „Versöhnler“, tritt gegen die selbstisolierende RGO-Politik für Bündnisse mit sozialdemokratischen Arbeitern ein.
-* **Heinrich Brandler (1881–1967)**: KPD-Vorsitzender 1921–1924, später Mitbegründer der KPO. Plädiert für realistische Übergangsforderungen und Verankerung im ADGB.
-* **Willi Münzenberg (1889–1940)**: Medienorganisator und Gründer der Internationalen Arbeiterhilfe (IAH); baut ein riesiges Netzwerk aus Zeitungen, Verlagen und Filmen auf.
-* **Walter Ulbricht (1893–1973)**: Organisator der Berliner Betriebszellen, zentraler Apparat-Stratege der ZK-Mehrheit.
-* **Ruth Fischer (1895–1961)**: Wortführerin der Linksopposition gegen Bürokratisierung und taktische Kompromisse.
-* **Carl von Ossietzky (1889–1938)**: Pazifistischer Publizist (*Die Weltbühne*), deckt die geheime Aufrüstung der Reichswehr auf.
+• **Ernst Thälmann (1886–1944)**: Hamburger Transportarbeiter, seit 1925 Vorsitzender der KPD und des Rotfrontkämpferbundes (RFB). Steht für enge Anbindung an Moskau („Thälmann-Linie“).
+• **Clara Zetkin (1857–1933)**: Mitbegründerin der KPD und der internationalen Frauenbewegung. Alterspräsidentin des Reichstags 1932; mahnt stets zur proletarischen Einheitsfront.
+• **Arthur Ewert (1890–1959)**: Führender Kopf der „Versöhnler“, tritt gegen die selbstisolierende RGO-Politik für Bündnisse mit sozialdemokratischen Arbeitern ein.
+• **Heinrich Brandler (1881–1967)**: KPD-Vorsitzender 1921–1924, später Mitbegründer der KPO. Plädiert für realistische Übergangsforderungen und Verankerung im ADGB.
+• **Willi Münzenberg (1889–1940)**: Medienorganisator und Gründer der Internationalen Arbeiterhilfe (IAH); baut ein riesiges Netzwerk aus Zeitungen, Verlagen und Filmen auf.
+• **Walter Ulbricht (1893–1973)**: Organisator der Berliner Betriebszellen, zentraler Apparat-Stratege der ZK-Mehrheit.
+• **Ruth Fischer (1895–1961)**: Wortführerin der Linksopposition gegen Bürokratisierung und taktische Kompromisse.
+• **Carl von Ossietzky (1889–1938)**: Pazifistischer Publizist (*Die Weltbühne*), deckt die geheime Aufrüstung der Reichswehr auf.
 
 **Gegenspieler in der Republik**
-* **Paul von Hindenburg**: Reichspräsident (ab 1925), stützt ab 1930 autoritäre Präsidialkabinette per Artikel 48.
-* **Heinrich Brüning / Franz von Papen / Kurt von Schleicher**: Kanzler der Präsidialkabinette (1930–1933), die Sozialabbau und die Aushöhlung des Parlaments vorantreiben.
-* **Adolf Hitler**: Führer der NSDAP, nutzt Massenarbeitslosigkeit und Unterstützung von Teilen der Schwerindustrie für den Weg zur Diktatur.
+• **Paul von Hindenburg**: Reichspräsident (ab 1925), stützt ab 1930 autoritäre Präsidialkabinette per Artikel 48.
+• **Heinrich Brüning / Franz von Papen / Kurt von Schleicher**: Kanzler der Präsidialkabinette (1930–1933), die Sozialabbau und die Aushöhlung des Parlaments vorantreiben.
+• **Adolf Hitler**: Führer der NSDAP, nutzt Massenarbeitslosigkeit und Unterstützung von Teilen der Schwerindustrie für den Weg zur Diktatur.
 
 @economy_weimar
 go-to: menu
 
 = Wirtschaft, Reparationen & Weltwirtschaftskrise
 
-* **Scheinstabilität (1924–1928)**: Nach der Hyperinflation 1923 stabilisieren amerikanische Kredite (Dawes-Plan) die Industrie. Rationalisierung erhöht jedoch den Leistungsdruck in den Betrieben.
-* **Young-Plan (1929)**: Regelt die Reparationen neu, wird aber von DNVP und NSDAP als „Versklavung“ bekämpft – während die KPD die Belastung der Arbeiterschaft kritisiert.
-* **Schwarzer Donnerstag (Oktober 1929)**: Der New Yorker Börsencrash entzieht Deutschland US-Kredite. Die Arbeitslosigkeit steigt von rund 8,6 % (1928) auf über 30–40 % (1932).
-* **Brünings Deflationspolitik (1930–1932)**: Kürzung von Löhnen, Renten und Arbeitslosenversicherung verschärft die Krise massiv und treibt Verzweifelte in Massenstreiks oder zur NSDAP.
-* **Bankenkrach (1931) & BVG-Streik (1932)**: Zusammenbruch der Danat-Bank; in Berlin legen Verkehrsarbeiter im November 1932 gemeinsam den Nahverkehr lahm.
+• **Scheinstabilität (1924–1928)**: Nach der Hyperinflation 1923 stabilisieren amerikanische Kredite (Dawes-Plan) die Industrie. Rationalisierung erhöht jedoch den Leistungsdruck in den Betrieben.
+• **Young-Plan (1929)**: Regelt die Reparationen neu, wird aber von DNVP und NSDAP als „Versklavung“ bekämpft – während die KPD die Belastung der Arbeiterschaft kritisiert.
+• **Schwarzer Donnerstag (Oktober 1929)**: Der New Yorker Börsencrash entzieht Deutschland US-Kredite. Die Arbeitslosigkeit steigt von rund 8,6 % (1928) auf über 30–40 % (1932).
+• **Brünings Deflationspolitik (1930–1932)**: Kürzung von Löhnen, Renten und Arbeitslosenversicherung verschärft die Krise massiv und treibt Verzweifelte in Massenstreiks oder zur NSDAP.
+• **Bankenkrach (1931) & BVG-Streik (1932)**: Zusammenbruch der Danat-Bank; in Berlin legen Verkehrsarbeiter im November 1932 gemeinsam den Nahverkehr lahm.
 
 @glossary
 go-to: menu
 
 = Glossar der Weimarer Arbeiterbewegung
 
-* **Artikel 48 WRV**: Notverordnungsparagraf des Reichspräsidenten; ermöglicht Regieren ohne Reichstagsmehrheit und den Einsatz der Reichsexekution gegen Länder.
-* **RGO (Revolutionäre Gewerkschafts-Opposition)**: Ab 1929 verfolgter Kurs eigener roter Gewerkschaften, der oft zur Spaltung vom sozialdemokratischen **ADGB** führte.
-* **Sozialfaschismus-These**: Komintern-Doktrin ab 1928/29, welche die SPD als Hauptfeind einstufte und eine gemeinsame Abwehrfront gegen die NSDAP erschwerte.
-* **Einheitsfront**: Bündnis der Arbeiterparteien (KPD, SPD, Gewerkschaften) auf parlamentarischer und betrieblicher Ebene gegen Lohnabbau und Faschismus.
-* **Preußenschlag (20. Juli 1932)**: Verfassungswidrige Absetzung der geschäftsführenden preußischen Staatsregierung durch Reichskanzler von Papen.
-* **Betriebszellen**: KPD-Gruppen direkt in Fabriken, Zechen und Verkehrsbetrieben als Basis für Streiks und politische Mobilisierung.
+• **Artikel 48 WRV**: Notverordnungsparagraf des Reichspräsidenten; ermöglicht Regieren ohne Reichstagsmehrheit und den Einsatz der Reichsexekution gegen Länder.
+• **RGO (Revolutionäre Gewerkschafts-Opposition)**: Ab 1929 verfolgter Kurs eigener roter Gewerkschaften, der oft zur Spaltung vom sozialdemokratischen **ADGB** führte.
+• **Sozialfaschismus-These**: Komintern-Doktrin ab 1928/29, welche die SPD als Hauptfeind einstufte und eine gemeinsame Abwehrfront gegen die NSDAP erschwerte.
+• **Einheitsfront**: Bündnis der Arbeiterparteien (KPD, SPD, Gewerkschaften) auf parlamentarischer und betrieblicher Ebene gegen Lohnabbau und Faschismus.
+• **Preußenschlag (20. Juli 1932)**: Verfassungswidrige Absetzung der geschäftsführenden preußischen Staatsregierung durch Reichskanzler von Papen.
+• **Betriebszellen**: KPD-Gruppen direkt in Fabriken, Zechen und Verkehrsbetrieben als Basis für Streiks und politische Mobilisierung.
 
 @strategy_guide
 go-to: menu
@@ -319,13 +321,13 @@ go-to: menu
 = Strategie- & Endings-Leitfaden
 
 **Kernwerte im Blick behalten**
-* **Komintern-Einfluss**: Werte >= 80 % bringen halbjährlich `+1` Ressource aus Moskau, verschlechtern aber automatisch die Beziehungen zu SPD und ADGB. Werte <= 25 % verärgern die Thälmann-Linie.
-* **Streikbereitschaft & RGO/ADGB**: Hohe Streikbereitschaft (>= 70 %) und ein positiver ADGB-Draht sind entscheidend für einen erfolgreichen Generalstreik oder eine Einheitsfront-Regierung.
-* **RFB-Stärke & Militanz**: Schützen Arbeiterviertel vor der SA und bilden das Rückgrat im Kampf gegen Staatsstreiche.
-* **Dissent**: Bleibt die innere Abweichung unter der Schwelle (30–45 %), verliert die Partei keine Arbeiterstimmen.
+• **Komintern-Einfluss**: Werte >= 80 % bringen halbjährlich `+1` Ressource aus Moskau, verschlechtern aber automatisch die Beziehungen zu SPD und ADGB. Werte <= 25 % verärgern die Thälmann-Linie.
+• **Streikbereitschaft & RGO/ADGB**: Hohe Streikbereitschaft (>= 70 %) und ein positiver ADGB-Draht sind entscheidend für einen erfolgreichen Generalstreik oder eine Einheitsfront-Regierung.
+• **RFB-Stärke & Militanz**: Schützen Arbeiterviertel vor der SA und bilden das Rückgrat im Kampf gegen Staatsstreiche.
+• **Dissent**: Bleibt die innere Abweichung unter der Schwelle (30–45 %), verliert die Partei keine Arbeiterstimmen.
 
-**Wege zu den 7 Endings**
-* **Einheitsfront-Regierung**: SPD-Beziehung & RGO/ADGB stärken, Mehrheit mit SPD bilden und Planwirtschaft/Enteignungen durchsetzen.
-* **Triumph des Generalstreiks**: Streikbereitschaft und Gewerkschaftseinheit maximieren, um eine faschistische Machtergreifung durch Massenstreik zu stoppen.
-* **Deutsche Räterepublik**: Starke Betriebszellen, hohe Streikbereitschaft und schlagkräftiger RFB.
-* **Demokratische Rettung / Illegalität / Niederlage**: Je nach Verlauf der Krisen 1932–1934.
+**Wege zu den 6 Endings**
+• **Einheitsfront-Regierung**: SPD-Beziehung & RGO/ADGB stärken, Mehrheit mit SPD bilden und Planwirtschaft/Enteignungen durchsetzen.
+• **Triumph des Generalstreiks**: Streikbereitschaft und Gewerkschaftseinheit maximieren, um eine faschistische Machtergreifung durch Massenstreik zu stoppen.
+• **Deutsche Räterepublik**: Starke Betriebszellen, hohe Streikbereitschaft und schlagkräftiger RFB.
+• **Demokratische Rettung / Illegalität / Niederlage**: Je nach Verlauf der Krisen 1932–1934.

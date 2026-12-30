@@ -35,10 +35,10 @@ Der Rotfrontkämpferbund tritt zum bewaffneten Gegenstoß an und besetzt gemeins
 
 Uns ist bewusst, dass dies den offenen Bürgerkrieg gegen Staatsapparat und SA bedeutet.
 
-- @kpd_buergerkrieg: Ja – zu den Waffen!
+- @zu_den_waffen: Ja – zu den Waffen!
 - @give_up: Wir sind nicht stark genug.
 
-@kpd_buergerkrieg
+@zu_den_waffen
 go-to: kpd_buergerkrieg
 
 @give_up

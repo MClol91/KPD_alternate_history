@@ -2,7 +2,7 @@ title: Der Preußenschlag
 subtitle: Papens Staatsstreich gegen die preußische Regierung
 new-page: true
 tags: kpd_event
-view-if: year = 1932 and month = 7
+view-if: year = 1932 and month = 7 and chancellor = "Papen"
 max-visits: 1
 face-image: img/rfb_mobilisierung.jpg
 
@@ -18,7 +18,7 @@ Die KPD bietet SPD und ADGB sofort den Generalstreik an. Kommt die Arbeiterbeweg
 
 @generalstreik_preussen
 choose-if: streikbereitschaft >= 65 and spd_relation >= 50 and rgo_adgb_verhaeltnis >= 5
-unavailable-subtitle: Benötigt Streikbereitschaft >= 65% (aktuell [+ streikbereitschaft +]%), SPD-Beziehung >= 50 (aktuell [+ spd_relation +]) und RGO/ADGB >= 5.
+unavailable-subtitle: Benötigt Streikbereitschaft >= 65% (aktuell [+ streikbereitschaft_akt +]%), SPD-Beziehung >= 50 (aktuell [+ spd_relation_akt +]) und RGO/ADGB >= 5.
 subtitle: Löst das Generalstreiks-Sieg-Ending aus!
 on-arrival: generalstreik_sieg = 1
 go-to: game_over

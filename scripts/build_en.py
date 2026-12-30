@@ -100,6 +100,45 @@ QDISPLAYS_EN = {
 
 # Exact / longest-first phrase replacements for German UI, scenes, cards, advisors, events, and endings
 REPLACEMENTS = [
+    # Begriffe aus Effektangaben: vor den kürzeren Ersetzungen weiter unten
+    ("Arbeiter/Erwerbslose-KPD", "Workers/Unemployed KPD"),
+    ("Arbeiter-Zustimmung", "worker support"),
+    ("NSDAP-Zustimmung", "NSDAP support"),
+    ("NSDAP-Erwerbslose", "NSDAP support among the unemployed"),
+    ("RFB-Verbot droht", "risk of an RFB ban"),
+    ("RFB wieder legal", "RFB legal again"),
+    ("SA & Stahlhelm verboten", "SA & Stahlhelm banned"),
+    ("Keine Veränderungen", "No changes"),
+    ("Wirtschaftswachstum", "Economic Growth"),
+    ("Arbeitslosigkeit,", "Unemployment,"),
+    ("Sowjet-Beziehung", "Soviet relation"),
+    ("Frauenrechte", "Women's Rights"),
+    ("Wohlfahrt", "Welfare"),
+    ("Justizreform", "Judicial Reform"),
+    ("Bodenreform", "Land Reform"),
+    ("Putschgefahr", "Coup Risk"),
+    ("+1 Enteignungen", "+1 Expropriations"),
+    ("+1 Planwirtschaft", "+1 Planned Economy"),
+    ("Pazifismus", "Pacifism"),
+    ("(ZK-Mehrheit)", "(CC Majority)"),
+    ("Ruth Fischer (Linksopposition) berufen", "Appoint Ruth Fischer (Left Opposition)"),
+    ("Kommunistische Partei Deutschlands", "Communist Party of Germany"),
+    ("Sozialdemokratische Partei Deutschlands", "Social Democratic Party of Germany"),
+    ("Deutsche Demokratische Partei", "German Democratic Party"),
+    ("Deutsche Volkspartei", "German People's Party"),
+    ("Deutschnationale Volkspartei", "German National People's Party"),
+    ("Nationalsozialistische Deutsche Arbeiterpartei", "National Socialist German Workers' Party"),
+    ('title="Zentrum + BVP"', 'title="Center Party + BVP"'),
+    ('title="Zentrum"', 'title="Center Party"'),
+    ("0.04 Militanz", "0.04 Militancy"),
+    ("0.05 Militanz", "0.05 Militancy"),
+    ("0.06 Militanz", "0.06 Militancy"),
+    ("0.08 Militanz", "0.08 Militancy"),
+    ("RFB-Stärke & Militanz", "RFB Strength & Militancy"),
+    ("Deutsche Räterepublik", "German Council Republic"),
+    ("+5 Komintern-Einfluss", "+5 Comintern Influence"),
+    ("-5 Komintern", "-5 Comintern"),
+    ("+5 Komintern", "+5 Comintern"),
     # Titles & Menus
     ("KPD: Eine alternative Geschichte", "KPD: An Alternate History"),
     ("KPD: An Alternate History (1928–1934)", "KPD: An Alternate History (1928–1934)"),
@@ -456,6 +495,27 @@ REPLACEMENTS = [
 REPLACEMENTS.sort(key=lambda x: len(x[0]), reverse=True)
 
 
+# Sichtbare Texte, die innerhalb von JavaScript-Blöcken stehen (Beraterleiste, Diagramme)
+CODE_REPLACEMENTS = [
+    ("'Berater – eine Aktion ist verfügbar.'", "'Advisors – an action is available.'"),
+    ("'Berater – nächste Aktion in 1 Monat.'", "'Advisors – next action in 1 month.'"),
+    ("'Berater – nächste Aktion in '", "'Advisors – next action in '"),
+    ("' Monaten.'", "' months.'"),
+    ('"legend": "Zentrum"', '"legend": "Center"'),
+    ('"name": "Zentrum"', '"name": "Center"'),
+    ('"legend": "Sonstige"', '"legend": "Others"'),
+    ('"name": "Sonstige"', '"name": "Others"'),
+    ("'other': 'Sonstige'", "'other': 'Others'"),
+    ("'unemployment': 'Arbeitslosigkeit'", "'unemployment': 'Unemployment'"),
+]
+
+
+def translate_code(code):
+    for de, en in CODE_REPLACEMENTS:
+        code = code.replace(de, en)
+    return code
+
+
 def translate_text(s: str) -> str:
     if not isinstance(s, str) or not s:
         return s
@@ -476,6 +536,10 @@ def translate_text(s: str) -> str:
 def walk_and_translate(node):
     if isinstance(node, dict):
         for k, v in list(node.items()):
+            # In JS-Blöcken nur die bekannten Anzeigetexte ersetzen, nie die Logik
+            if k == "$code" and isinstance(v, str):
+                node[k] = translate_code(v)
+                continue
             # Never touch JS logic expressions or condition predicates
             if k in ("$code", "viewIf", "chooseIf", "stateDependencies"):
                 continue
@@ -486,8 +550,9 @@ def walk_and_translate(node):
                 else:
                     walk_and_translate(v)
             elif k in ("onArrival", "onDeparture", "onDisplay"):
-                if isinstance(v, str) and "pinnedCardsDescription" in v:
-                    node[k] = translate_text(v)
+                for action in v if isinstance(v, list) else [v]:
+                    if isinstance(action, dict):
+                        walk_and_translate(action)
             elif k in ("options", "sections", "paragraphs", "children", "content"):
                 walk_and_translate(v)
             else:
