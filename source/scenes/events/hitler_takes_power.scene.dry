@@ -2,7 +2,7 @@ title: Hitler ergreift die Macht
 subtitle: Der Kampf um alles oder nichts
 view-if: chancellor == "Hitler" or president == "Hitler" or chancellor_party == "NSDAP"
 on-arrival: spd_in_government = 0; kpd_in_government = 0
-face-image: img/reichstag_2.jpg
+face-image: img/reichstagsbrand_1933.jpg
 tags: kpd_event
 new-page: true
 

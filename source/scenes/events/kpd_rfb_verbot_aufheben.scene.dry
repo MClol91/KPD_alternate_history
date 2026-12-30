@@ -4,7 +4,7 @@ new-page: true
 tags: kpd_event
 view-if: rfb_banned = 1 and (kpd_in_government = 1 or spd_relation >= 55 or streikbereitschaft >= 60)
 max-visits: 1
-face-image: img/rfb_mobilisierung.jpg
+face-image: img/rfb_pfingsttreffen_a_1928.jpg
 
 = Aufhebung des RFB-Verbots
 

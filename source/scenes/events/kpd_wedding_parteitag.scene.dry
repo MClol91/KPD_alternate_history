@@ -4,7 +4,7 @@ new-page: true
 tags: kpd_event
 view-if: year = 1929 and month = 6
 max-visits: 1
-face-image: img/kpd_fuehrung.jpg
+face-image: img/mai_unruhen_1929.jpg
 
 = 12. Parteitag in Berlin-Wedding
 

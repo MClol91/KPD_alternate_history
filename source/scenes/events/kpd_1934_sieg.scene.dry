@@ -6,7 +6,7 @@ priority: 2
 view-if: year = 1934 and month >= 8
 max-visits: 1
 on-arrival: kpd_1934_ueberlebt = 1;
-face-image: img/rfb_mobilisierung.jpg
+face-image: img/rfb_pfingsttreffen_b_1928.jpg
 
 = 1934: Ein neues Kapitel für Deutschland
 

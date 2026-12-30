@@ -4,7 +4,7 @@ new-page: true
 tags: kpd_event
 view-if: capital_strike_progress >= 5 and (kpd_in_government = 1 or in_einheitsfront = 1)
 max-visits: 1
-face-image: img/bankrun.jpg
+face-image: img/thyssen_1928.jpg
 
 = Kapitalstreik & Unternehmer-Sabotage
 

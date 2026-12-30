@@ -4,7 +4,7 @@ new-page: true
 tags: kpd_event
 view-if: year = 1928 and month >= 8
 max-visits: 1
-face-image: img/rote_fahne.jpg
+face-image: img/panzerkreuzer_stapellauf_1931.jpg
 
 = Volksbegehren gegen den Panzerkreuzer A
 

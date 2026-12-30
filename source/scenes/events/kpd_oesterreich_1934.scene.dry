@@ -4,7 +4,7 @@ new-page: true
 tags: kpd_event
 view-if: year = 1934 and month = 2
 max-visits: 1
-face-image: img/blutmai.jpg
+face-image: img/wien_februarkaempfe_1934.jpg
 
 = Februarkämpfe in Österreich 1934
 

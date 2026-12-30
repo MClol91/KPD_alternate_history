@@ -5,7 +5,7 @@ tags: kpd_event
 view-if: year = 1932 and month = 12 and kpd_in_government = 0
 max-visits: 1
 on-arrival: chancellor = "Schleicher"; chancellor_party = "I";
-face-image: img/reichstag_2.jpg
+face-image: img/schleicher_1932.jpg
 
 = Kabinett Schleicher & Querfront-Pläne
 

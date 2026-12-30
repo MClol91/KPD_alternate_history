@@ -157,6 +157,7 @@ The SPD is still in government, under Chancellor [+ chancellor +]. Given the cir
 
 @kpd_einheitsfront_sieg
 title: Sieg der Einheitsfront-Regierung: Planwirtschaft und Enteignungen
+face-image: img/eiserne_front_1932.jpg
 view-if: einheitsfront_sieg = 1
 tags: kpd_endings
 go-to: eg_menu
@@ -165,6 +166,7 @@ Durch die Überwindung der Spaltung in der Arbeiterbewegung haben KPD, SPD und G
 
 @kpd_generalstreik_sieg
 title: Triumph des Generalstreiks: Faschismus gestoppt
+face-image: img/kapp_putsch_generalstreik_1920.jpg
 view-if: generalstreik_sieg = 1
 tags: kpd_endings
 go-to: eg_menu
@@ -173,6 +175,7 @@ Ein geschlossener Generalstreik von RGO, ADGB und den Betriebszellen hat die fas
 
 @kpd_raeterepublik_sieg
 title: Die Deutsche Räterepublik
+face-image: img/raetekongress_1918.jpg
 view-if: raeterepublik_sieg = 1
 tags: kpd_endings
 go-to: eg_menu
@@ -181,6 +184,7 @@ Arbeiter- und Soldatenräte sowie der Rotfrontkämpferbund haben die alte Ordnun
 
 @kpd_buergerkrieg_lang
 title: Langanhaltender Bürgerkrieg gegen den Faschismus
+face-image: img/spartakusaufstand_1919.jpg
 view-if: long_war = 1
 tags: kpd_endings
 go-to: eg_menu
@@ -189,6 +193,7 @@ RFB, Arbeiterwehren und antifaschistische Kräfte leisten der faschistischen Rea
 
 @kpd_1934_ueberlebt
 title: 1934: Der Faschismus wurde aufgehalten
+face-image: img/rfb_pfingsttreffen_b_1928.jpg
 view-if: kpd_1934_ueberlebt = 1 and kpd_verboten = 0
 tags: kpd_endings
 go-to: eg_menu
@@ -197,6 +202,7 @@ Die kritischen Krisenjahre 1929–1934 sind überstanden, ohne dass Hitler die M
 
 @kpd_niederlage
 title: Faschistische Diktatur und Verbot der KPD
+face-image: img/reichstagsbrand_1933.jpg
 view-if: (kpd_verboten = 1 or chancellor == "Hitler" or president == "Hitler") and einheitsfront_sieg = 0 and generalstreik_sieg = 0 and raeterepublik_sieg = 0 and long_war = 0
 tags: kpd_endings
 go-to: eg_menu

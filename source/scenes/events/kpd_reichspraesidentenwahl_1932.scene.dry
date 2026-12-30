@@ -4,7 +4,7 @@ new-page: true
 tags: kpd_event
 view-if: year = 1932 and month = 3
 max-visits: 1
-face-image: img/portraits/ThaelmannErnst.jpg
+face-image: img/waehlt_thaelmann_1932.jpg
 
 = Reichspräsidentenwahl 1932
 

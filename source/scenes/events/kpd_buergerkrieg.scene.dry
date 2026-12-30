@@ -27,7 +27,7 @@ if (Q.kpd_force >= Q.right_force * 1.15) {
     Q.kpd_verboten = 1;
 }
 !}
-face-image: img/blutmai.jpg
+face-image: img/kapp_putsch_truppen_1920.jpg
 
 = Bürgerkrieg in Deutschland
 

@@ -5,7 +5,7 @@ tags: kpd_event
 view-if: year = 1931 and month = 7
 max-visits: 1
 on-arrival: unemployed += 4; economic_growth -= 2; workers_kpd += 4; unemployed_kpd += 5;
-face-image: img/bankrun.jpg
+face-image: img/bankenkrach_1931.jpg
 
 = Deutsche Bankenkrise 1931
 

@@ -4,7 +4,7 @@ new-page: true
 tags: kpd_event
 view-if: coup_progress >= 8 and (kpd_in_government = 1 or in_einheitsfront = 1)
 max-visits: 1
-face-image: img/blutmai.jpg
+face-image: img/kapp_putsch_1920.jpg
 
 = Putsch der Reaktion!
 

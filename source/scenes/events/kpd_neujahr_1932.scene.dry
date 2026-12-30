@@ -4,7 +4,7 @@ new-page: true
 tags: kpd_event
 view-if: year = 1932 and month = 1
 max-visits: 1
-face-image: img/streikkassen.jpg
+face-image: img/kinderspeisung_1931.jpg
 
 = Jahreswechsel 1932: 6 Millionen Erwerbslose
 
